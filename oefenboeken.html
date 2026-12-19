@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Oefenboeken rekenen, Nederlands en Engels | Goedgeleerd</title>
-<meta name="description" content="Oefenboeken van Goedgeleerd voor rekenen, Nederlands en Engels, voor groep 1 t/m 8, vmbo, havo en vwo. Uitleg in gewone taal, veel oefeningen en alle antwoorden. Als PDF, om thuis te printen.">
+<meta name="description" content="Oefenboeken van Goedgeleerd voor rekenen, Nederlands en Engels, voor groep 1 t/m 8, vmbo, havo en vwo, plus examentraining en de doorstroomtoets. Uitleg in gewone taal, veel oefeningen en alle antwoorden. Als PDF, om thuis te printen.">
 <link rel="canonical" href="https://goedgeleerd.pages.dev/oefenboeken">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -84,6 +84,8 @@ h3{font:400 clamp(22px,2vw,28px)/1.15 var(--serif)}
 .b3 .kaft::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 35%,transparent 70%,rgba(0,0,0,.14));pointer-events:none}
 .kaft small{font:600 clamp(9px,.8vw,12px)/1.2 "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
 .kaft b{display:block;font:400 clamp(18px,1.9vw,30px)/1 var(--serif);text-wrap:balance;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.kaft.exk::before{content:"EXAMEN";position:absolute;z-index:1;top:16%;right:-30%;width:90%;transform:rotate(40deg);background:var(--yel);color:var(--ink);text-align:center;font:600 clamp(8px,.7vw,11px)/2.2 "Instrument Sans",sans-serif;letter-spacing:.2em;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.kaft.exk[style*="ffd23f"]::before,.kaart[data-vak=engels] .kaft.exk::before{background:var(--paper)}
 .kaft b.lang{font-size:clamp(15px,1.5vw,24px)}
 .kaft b[lang=en]{hyphens:manual;-webkit-hyphens:manual}
 .kaft .tek{font:400 clamp(40px,5vw,74px)/1 var(--serif);align-self:flex-end;opacity:.95}
@@ -160,11 +162,13 @@ details[open] p{animation:in .4s var(--ease)}
 
 /* niveaukiezer */
 .niveau{background:var(--soft);border-radius:14px;padding:clamp(22px,3vw,40px);margin-bottom:clamp(36px,7vh,70px)}
-.school{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;margin:18px 0 16px;padding:5px;background:var(--paper);border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(31,28,20,.2)}
+.school{position:relative;display:inline-grid;grid-template-columns:1fr 1fr 1fr;margin:18px 0 16px;padding:5px;background:var(--paper);border-radius:999px;box-shadow:inset 0 0 0 1.5px rgba(31,28,20,.2)}
 .school button{position:relative;z-index:1;min-height:48px;padding:0 clamp(12px,2vw,26px);white-space:nowrap;border:0;background:none;color:var(--ink);font:600 16px "Instrument Sans",sans-serif;cursor:pointer;border-radius:999px;transition:color .35s}
 .school button[aria-selected="true"]{color:#fff}
-.school .pil{position:absolute;top:5px;bottom:5px;left:5px;width:calc(50% - 5px);background:var(--ink);border-radius:999px;transition:transform .45s var(--ease)}
-.school.vo .pil{transform:translateX(100%)}
+.school .pil{position:absolute;top:5px;bottom:5px;left:5px;width:calc((100% - 10px) / 3);background:var(--ink);border-radius:999px;transition:transform .45s var(--ease)}
+.school[data-s=vo] .pil{transform:translateX(100%)}
+.school[data-s=ex] .pil{transform:translateX(200%)}
+.kaart .examen{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--ink);color:var(--yel)}
 .niv{display:flex;flex-wrap:wrap;gap:8px}
 .niv button{min-height:48px;padding:0 18px;border:1.5px solid #857d68;border-radius:999px;background:#fff;color:var(--ink);font:500 16px "Instrument Sans",sans-serif;cursor:pointer;transition:background .25s,border-color .25s,transform .25s var(--ease);animation:pop .45s var(--ease) backwards}
 .niv button:hover{border-color:var(--ink);transform:translateY(-2px)}
@@ -235,7 +239,7 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
 }
 @media(max-width:760px){
  .hero{padding-top:96px}
- .school{display:grid;width:100%}.school button{padding:0 8px;font-size:15px}
+ .school{display:grid;width:100%}.school button{padding:0 4px;font-size:15px}.school .lg{display:none}
  .hero .wrap{grid-template-columns:minmax(0,1fr)}
  .stapel{height:260px;margin-top:6px}
  .stapel .boek{width:120px}
@@ -269,7 +273,7 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
     <div>
       <h1>Oefenboeken die het <em>wél</em> uitleggen</h1>
       <p class="sub">Voor rekenen, Nederlands en Engels, van groep 1 tot het vwo. Eerst een heldere uitleg in gewone taal, dan veel oefenen, en achterin alle antwoorden. Als PDF, om thuis te printen.</p>
-      <div class="knoppen"><a class="btn" href="#boeken">Kies je niveau</a><a class="btn lijn" href="#bundel">Alle drie voordelig</a></div>
+      <div class="knoppen"><a class="btn" href="#boeken">Kies je niveau</a><a class="btn lijn" href="#boeken" id="naarExamen">Examentraining</a></div>
     </div>
     <div class="stapel" id="stapel" aria-hidden="true"></div>
   </div>
@@ -282,7 +286,8 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
       <h2>Kies je niveau</h2>
       <div class="school" role="tablist" aria-label="Schoolsoort">
         <button type="button" role="tab" data-s="basis">Basisschool</button>
-        <button type="button" role="tab" data-s="vo">Middelbare school</button>
+        <button type="button" role="tab" data-s="vo">Middelbare<span class="lg"> school</span></button>
+        <button type="button" role="tab" data-s="ex">Eindexamen</button>
         <span class="pil" aria-hidden="true"></span>
       </div>
       <div class="niv" id="niv" role="group" aria-label="Niveau"></div>
@@ -326,9 +331,10 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
     <h2 data-in>Vragen over de boeken</h2>
     <div class="faq" data-in>
       <details><summary>Is het een papieren boek?</summary><p>Nee, je krijgt een PDF. Die kun je printen of op een tablet gebruiken. Zo is hij meteen bij je en kun je oefeningen opnieuw printen.</p></details>
-      <details><summary>Voor welk niveau zijn de boeken?</summary><p>Er is een boek voor elke groep van de basisschool, en voor vmbo basis, kader, gt, havo en vwo in de onderbouw. Kies bovenaan je niveau. Twijfel je? Stuur een berichtje, dan denk ik mee.</p></details>
+      <details><summary>Voor welk niveau zijn de boeken?</summary><p>Er is een boek voor elke groep van de basisschool, en voor vmbo basis, kader, gt, havo en vwo in de onderbouw. Voor groep 8 en de examenklas is er ook examentraining. Kies bovenaan je niveau. Twijfel je? Stuur een berichtje, dan denk ik mee.</p></details>
       <details><summary>Zitten de antwoorden erbij?</summary><p>Ja, achterin elk boek staan alle antwoorden, met bij de lastige opgaven een korte uitleg waarom.</p></details>
       <details><summary>Heb ik bijles nodig om het boek te gebruiken?</summary><p>Nee. De boeken zijn gemaakt om zelf mee te werken. Volg je ook bijles? Dan gebruiken we het boek in de les.</p></details>
+      <details><summary>Zijn dit de echte examens?</summary><p>Nee. De examentraining is opgebouwd zoals de echte centrale examens en de doorstroomtoets, met dezelfde soort vragen. De opgaven zijn zelf geschreven. Oude examens oefen je er gratis naast op examenblad.nl.</p></details>
       <details><summary>Hoe snel krijg ik het boek?</summary><p>Zodra je betaald hebt, meestal dezelfde dag. Uiterlijk de volgende dag staat de PDF in je mail.</p></details>
       <details><summary>Mag ik het boek delen?</summary><p>Je mag het printen voor jezelf en je eigen gezin. Doorsturen naar anderen mag niet. Zo kan ik nieuwe boeken blijven maken.</p></details>
     </div>
@@ -387,7 +393,13 @@ const NIVEAUS=[
   {id:'vmbo-k',naam:'vmbo kader',kort:'vmbo kader',school:'vo',prijs:12.5,blz:52},
   {id:'vmbo-gt',naam:'vmbo gt / mavo',kort:'vmbo gt en mavo',school:'vo',prijs:14.95,blz:56},
   {id:'havo',naam:'havo',kort:'havo',school:'vo',prijs:14.95,blz:60},
-  {id:'vwo',naam:'vwo',kort:'vwo',school:'vo',prijs:14.95,blz:64}
+  {id:'vwo',naam:'vwo',kort:'vwo',school:'vo',prijs:14.95,blz:64},
+  {id:'ex-doorstroom',naam:'Doorstroomtoets groep 8',kort:'de doorstroomtoets',school:'ex',prijs:14.95,blz:64},
+  {id:'ex-vmbo-b',naam:'vmbo basis',kort:'vmbo basis',school:'ex',prijs:16.95,blz:72},
+  {id:'ex-vmbo-k',naam:'vmbo kader',kort:'vmbo kader',school:'ex',prijs:16.95,blz:72},
+  {id:'ex-vmbo-gt',naam:'vmbo gt / mavo',kort:'vmbo gt en mavo',school:'ex',prijs:17.95,blz:80},
+  {id:'ex-havo',naam:'havo',kort:'havo',school:'ex',prijs:19.95,blz:96},
+  {id:'ex-vwo',naam:'vwo',kort:'vwo',school:'ex',prijs:19.95,blz:104}
 ];
 const VAKKEN={
   rekenen:{naam:'Rekenen',vo:'Wiskunde',kl:'#2340d0',kt:'#fffefb',bg:'#e7ebfb'},
@@ -441,6 +453,35 @@ const INHOUD={
  }
 };
 
+// Examentraining: per vak en niveau. Velden: titel | teken | examentip | hoofdstukken (;) | oefenvragen (;) | zo ziet het examen eruit
+// Opgebouwd naar de vorm van echte examens (examenblad.nl) en de doorstroomtoets, met eigen oefenvragen.
+const EXAMEN={
+ rekenen:{
+  'ex-doorstroom':'Doorstroomtoets rekenen|1S|Rekenen in de toets gaat bijna altijd over echte situaties: winkelen, recepten, kaarten. Schrijf je tussenstappen op kladpapier.|Zo werkt de doorstroomtoets;Getallen en bewerkingen;Verhoudingen en procenten;Meten en meetkunde;Tabellen en grafieken;Proeftoets 1F en 1S;Uitwerkingen|Een recept voor 4 personen gebruikt 300 g bloem. Hoeveel bloem heb je nodig voor 6 personen?;Een spel kost € 48. In de uitverkoop gaat er 25% af. Wat kost het nu?;Hoeveel minuten zitten er tussen 09:45 en 11:20?;Op een kaart met schaal 1 : 50 000 is een fietspad 6 cm lang. Hoeveel km is dat?;Welk getal ligt precies in het midden tussen 2,4 en 3?|Oefen op 1F- en 1S-niveau, zoals in de doorstroomtoets',
+  'ex-vmbo-b':'Examentraining wiskunde vmbo basis|CE|Lees bij elke opgave eerst de vraag en kijk dan pas naar de plaatjes en tabellen. Daar staat vaak al de helft van het antwoord.|Zo werkt het digitale examen;Rekenen met geld en tijd;Verhoudingen en procenten;Meten: oppervlakte en inhoud;Tabellen, grafieken en formules;Proefexamen;Uitwerkingen|Een tegel is 30 bij 30 cm. Hoeveel tegels heb je nodig voor een vloer van 3 bij 2,4 m?;Een abonnement kost € 12,50 per maand plus € 0,10 per sms. Wat betaal je bij 40 sms’jes?;Het is −6 °C en later 9 °C. Hoeveel graden is het warmer geworden?;Een zak chips van 200 g kost € 1,60. Wat is de prijs per 100 g?;Een fiets van € 450 krijgt 20% korting. Wat is de nieuwe prijs?|Digitaal centraal examen met opgaven uit het dagelijks leven',
+  'ex-vmbo-k':'Examentraining wiskunde vmbo kader|CE|Bij een formule vul je eerst de getallen in en reken je pas daarna uit. Schrijf de ingevulde formule op, dat geeft vaak al punten.|Zo werkt het digitale examen;Formules en grafieken;Procenten en groei;Pythagoras;Oppervlakte en inhoud;Proefexamen;Uitwerkingen|Kosten = 35 + 0,25 × km. Bereken de kosten voor 120 km.;Een ladder van 5 m staat 1,4 m van de muur. Hoe hoog komt hij? Rond af op cm.;Bereken de inhoud van een cilinder met straal 4 cm en hoogte 10 cm.;Een scooter van € 2 400 wordt 15% minder waard. Wat is hij daarna waard?;Maak een tabel bij y = 3x − 2 voor x = 0 tot en met 4.|Digitaal centraal examen met contexten, formules en meetkunde',
+  'ex-vmbo-gt':'Examentraining wiskunde vmbo gt / mavo|tan|Bij “toon aan” moet je je hele berekening opschrijven. Alleen het antwoord geeft dan geen punten.|Zo werkt het centraal examen;Lineaire en kwadratische verbanden;Pythagoras en goniometrie;Ruimtemeetkunde;Schaal en vergroten;Proefexamen met normering;Uitwerkingen|Een weg stijgt 12 m over 80 m. Bereken de hellingshoek in graden.;Los op: 3(x − 4) = 2x + 5;h = −5t² + 20t is de hoogte van een bal. Na hoeveel seconden is hij weer op de grond?;Een piramide heeft een grondvlak van 6 bij 6 m en is 4 m hoog. Bereken de inhoud.;Toon aan dat een driehoek met zijden 9, 12 en 15 rechthoekig is.|Centraal examen met opgaven rond één context per opgave',
+  'ex-havo':'Examentraining wiskunde A havo|A|Schrijf bij elke berekening met de rekenmachine op welke functie of welk menu je gebruikt. Alleen een getal geeft vaak maar een deel van de punten.|Zo werkt het centraal examen;Formules en grafieken;Exponentiële groei;Statistiek en de normale verdeling;Kansrekening en combinatoriek;Proefexamen met normering;Uitwerkingen|Een stad groeit met 3% per jaar. Na hoeveel jaar is ze twee keer zo groot?;Een quiz heeft 5 vragen met 4 opties. Hoe groot is de kans dat je alles goed gokt?;Hoeveel pincodes van 4 cijfers zijn er als geen cijfer twee keer voorkomt?;Lengtes zijn normaal verdeeld met μ = 175 cm en σ = 7 cm. Hoeveel procent is langer dan 189 cm?;Bereken het snijpunt van y = 2 · 1,05ˣ en y = 3.|Centraal examen met open vragen bij steeds een nieuwe context',
+  'ex-vwo':'Examentraining wiskunde A vwo|Σ|Lees bij een toets-vraag eerst wat H₀ is. Wie die verkeerd opschrijft, verliest de rest van de punten vaak ook.|Zo werkt het centraal examen;Differentiëren en optimaliseren;Exponentiële en logaritmische groei;Kansverdelingen;Hypothesetoetsen;Proefexamen met normering;Uitwerkingen|Differentieer f(x) = 4x³ − 2x + 7.;q = 800 − 20p. Bij welke prijs p is de opbrengst p · q het grootst?;De kans op succes is 0,3. Bereken P(X ≥ 4) bij 10 pogingen.;Een hoeveelheid halveert elke 8 jaar. Bereken de groeifactor per jaar in 3 decimalen.;Bij 100 worpen valt 62 keer kop. Is de munt eerlijk bij α = 0,05?|Centraal examen met open vragen, modelleren en toetsen'
+ },
+ nederlands:{
+  'ex-doorstroom':'Doorstroomtoets lezen en taal|Aa|Lees eerst de vraag, dan pas de tekst. Zo weet je waar je op moet letten.|Zo werkt de doorstroomtoets;Begrijpend lezen;Woordenschat;Spelling en werkwoorden;Leestekens en zinsbouw;Proeftoets 1F en 2F;Uitwerkingen|Welke is goed: Hij vind het leuk of Hij vindt het leuk?;Welk woord past: Ik ben groter … mijn broer. (als / dan);Waar hoort een komma: Toen ik thuiskwam was de taart al op.;Wat betekent “aarzelen” in: Ze aarzelde voordat ze sprong.;Welk signaalwoord geeft een tegenstelling: omdat, maar of daarna?|Lezen en taalverzorging op 1F- en 2F-niveau',
+  'ex-vmbo-b':'Examentraining Nederlands vmbo basis|CE|Zoek bij elke vraag eerst de alinea waar het over gaat. Het antwoord staat bijna altijd letterlijk in de tekst.|Zo werkt het digitale examen;Waarom is de tekst geschreven?;Informatie opzoeken;Signaalwoorden;Feiten en meningen;Proefexamen;Uitwerkingen|Wat is het doel van een tekst die eindigt met “Meld je nu aan!”?;Welk verband geeft “daardoor” aan?;Feit of mening: Sporten is het leukste wat er is.;Waar staat in een folder meestal hoe laat iets begint?;Wat betekent “gratis” in: De toegang is gratis.|Digitaal centraal examen leesvaardigheid',
+  'ex-vmbo-k':'Examentraining Nederlands vmbo kader|CE|Twijfel je tussen twee antwoorden? Zoek in de tekst de zin die het ene antwoord uitsluit.|Zo werkt het digitale examen;Tekstdoelen en tekstsoorten;Hoofdgedachte en kernzinnen;Signaalwoorden en verbanden;Argumenten herkennen;Proefexamen;Uitwerkingen|Welk tekstdoel heeft een recept?;In welke zin van een alinea staat vaak de kern?;Welk verband: Het regende hard. Toch gingen we fietsen.;Is dit een argument: Telefoons in de klas leiden af.;Wat betekent “verplicht” in: Een helm is verplicht.|Digitaal centraal examen leesvaardigheid',
+  'ex-vmbo-gt':'Examentraining Nederlands vmbo gt / mavo|CE|Let op het aantal woorden of zinnen dat een vraag vraagt. Schrijf je meer, dan kan dat punten kosten.|Zo werkt het centraal examen;Tekstsoorten en tekstdoelen;Hoofdgedachte formuleren;Tekstverbanden;Argumentatie;Proefexamen met normering;Uitwerkingen|Formuleer de hoofdgedachte van een alinea in één zin.;Welk verband geeft “kortom” aan?;Is “Volgens onderzoekers slapen jongeren te weinig” een feit of een mening?;Wat is het verschil tussen een uiteenzetting en een betoog?;Noem twee kenmerken van een zakelijke e-mail.|Centraal examen leesvaardigheid met open en gesloten vragen',
+  'ex-havo':'Examentraining Nederlands havo|§|Tel bij open vragen je woorden. Wie over het maximum gaat, kan punten verliezen, ook als de inhoud klopt.|Zo werkt het centraal examen;Tekstverbanden en signaalwoorden;Argumentatie en drogredenen;Hoofdgedachte formuleren;De samenvattingsopdracht;Proefexamen met normering;Uitwerkingen|Alinea 4 begint met “Toch”. Welk verband heeft die met alinea 3?;Welke drogreden: Die onderzoeker rookt zelf, dus zijn onderzoek naar roken klopt niet.;Formuleer de hoofdgedachte in maximaal 20 woorden.;Wat is het verschil tussen een uiteenzetting en een beschouwing?;Vat samen: het standpunt, twee argumenten en één tegenargument.|Centraal examen leesvaardigheid met open en gesloten vragen en een samenvatting',
+  'ex-vwo':'Examentraining Nederlands vwo|»|Op het vwo-examen zijn de meeste vragen open. Antwoord kort en in je eigen woorden, maar gebruik de begrippen uit de tekst.|Zo werkt het centraal examen;Argumentatiestructuren;Drogredenen herkennen;Tekstverbanden;Betoog en beschouwing;Open vragen beknopt beantwoorden;Proefexamen met normering;Uitwerkingen|Welke argumentatiestructuur heeft: A, want B en C, en bovendien D?;Welke drogreden: Als we dit toestaan, mag straks alles.;Leg in maximaal 25 woorden uit waarom de schrijver een voorbeeld gebruikt.;Welke functie heeft alinea 2: uitleg, voorbeeld of tegenwerping?;Is de tekst een betoog of een beschouwing? Geef één kenmerk uit de tekst.|Centraal examen leesvaardigheid, vooral met open vragen'
+ },
+ engels:{
+  'ex-vmbo-b':'Examentraining Engels vmbo basis|CE|De vragen zijn in het Nederlands, de teksten in het Engels. Lees eerst de vraag, en zoek dan pas in de tekst.|Zo werkt het digitale examen;Scannen: snel iets opzoeken;Woorden raden uit de zin;Advertenties, mails en folders;Korte artikelen;Proefexamen;Uitwerkingen|“Closed on Mondays.” Op welke dag kun je er niet heen?;Wat betekent “free entry”?;Je zoekt de prijs in een advertentie. Lees je de hele tekst of scan je?;Wat betekent “Please reply before Friday”?;Welk woord betekent hetzelfde als “buy”: sell, purchase, borrow?|Digitaal centraal examen leesvaardigheid',
+  'ex-vmbo-k':'Examentraining Engels vmbo kader|CE|Weet je een woord niet? Lees de zin ervoor en erna. Vaak snap je het dan toch.|Zo werkt het digitale examen;Skimmen en scannen;Woorden uit de context;Signaalwoorden;Artikelen en interviews;Proefexamen;Uitwerkingen|Wat betekent “however” aan het begin van een zin?;“The museum is closed on Mondays, except in July.” Kun je op een maandag in juli?;Wat bedoelt iemand met “It was a piece of cake”?;Welk woord past: I was tired, … I went to bed early. (so / but);Wat is het doel van een tekst met “Book now and save 20%”?|Digitaal centraal examen leesvaardigheid',
+  'ex-vmbo-gt':'Examentraining Engels vmbo gt / mavo|CE|Bij meerkeuzevragen klopt een fout antwoord vaak half. Kies het antwoord dat helemaal klopt met de tekst.|Zo werkt het centraal examen;Hoofdgedachte en details;Signaalwoorden;Mening van de schrijver;Verschillende soorten teksten;Proefexamen met normering;Uitwerkingen|Welk signaalwoord past: The phone is cheap. …, it breaks easily. (Moreover / However);Wat betekent “to look forward to”?;Wat vindt de schrijver als hij schrijft “What a waste of money”?;Waar staat in een nieuwsbericht meestal de belangrijkste informatie?;Kies: enthusiastic, angry of neutral bij “I can’t wait to see it!”|Centraal examen leesvaardigheid, vooral meerkeuze',
+  'ex-havo':'Examentraining Engels havo|Rd|Een vraag naar de mening van de schrijver gaat over de hele tekst. Let vooral op de eerste en de laatste alinea.|Zo werkt het centraal examen;Hoofdgedachte en schrijversdoel;Toon en houding van de schrijver;Gatenteksten en signaalwoorden;Open vragen in het Nederlands;Proefexamen met normering;Uitwerkingen|Welke toon: “Oh great, another app that will change our lives.” (enthousiast / sarcastisch / neutraal);Kies: The plan was cheap. …, nobody wanted it. (Moreover / Nevertheless / Therefore);Leg in het Nederlands uit wat “to move the goalposts” betekent.;Welk woord past bij de schrijver: critical, indifferent of admiring?;Wat is het doel van de laatste alinea: samenvatten, waarschuwen of overtuigen?|Centraal examen leesvaardigheid met teksten uit kranten en tijdschriften',
+  'ex-vwo':'Examentraining Engels vwo|if|Bij een gatentekst past vaak meer dan één zin goed op zich. Kijk naar wat er direct na het gat komt.|Zo werkt het centraal examen;Schrijversdoel en houding;Tekstverbanden en zinsvolgorde;Gatenteksten;Open vragen in het Nederlands;Proefexamen met normering;Uitwerkingen|Wat is de functie van “Admittedly” aan het begin van een alinea?;Leg in het Nederlands uit wat “a double-edged sword” betekent.;Welke houding: “One can only applaud such boldness, if not its results.”;Kies: The data seemed clear. …, later studies told another story. (Hence / Yet / Thus);Noemt de tekst dit wel of niet: kosten, gezondheid, milieu?|Centraal examen leesvaardigheid: ongeveer 40 vragen bij een stuk of 12 teksten, 2,5 uur'
+ }
+};
+for(const v in EXAMEN)Object.assign(INHOUD[v],EXAMEN[v]);
+
 // ---- Opbouw ----
 const $=s=>document.querySelector(s),e=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
 const euro=p=>'€ '+p.toFixed(2).replace('.',',').replace(',00',',-');
@@ -448,13 +489,15 @@ const calm=matchMedia('(prefers-reduced-motion: reduce)');
 document.documentElement.classList.add('js');
 
 function maakBoek(vak,niv){
-  const [titel,tek,uitleg,hs,oef]=INHOUD[vak][niv.id].split('|'),v=VAKKEN[vak];
+  const [titel,tek,uitleg,hs,oef,examen]=INHOUD[vak][niv.id].split('|'),v=VAKKEN[vak],ex=niv.school==='ex';
   const inhoud=hs.split(';'),n=inhoud.length,stap=Math.floor((niv.blz-6)/(n-1));
-  const vaknaam=niv.school==='vo'&&v.vo?v.vo:v.naam,klein=niv.id==='groep-1-2'||niv.id==='groep-3';
-  return {id:vak+'/'+niv.id,vak,vaknaam,titel,tek,uitleg,niveau:niv.naam,niv,blz:niv.blz,prijs:niv.prijs,kl:v.kl,kt:v.kt,bg:v.bg,betaallink:BETAALLINKS[vak+'/'+niv.id]||'',
+  let vaknaam=niv.school!=='basis'&&niv.id!=='ex-doorstroom'&&v.vo?v.vo:v.naam;
+  if(vak==='rekenen'&&(niv.id==='ex-havo'||niv.id==='ex-vwo'))vaknaam='Wiskunde A';
+  const klein=niv.id==='groep-1-2'||niv.id==='groep-3';
+  return {id:vak+'/'+niv.id,vak,vaknaam,titel,tek,uitleg,ex,niveau:niv.naam,niv,blz:niv.blz,prijs:niv.prijs,kl:v.kl,kt:v.kt,bg:v.bg,betaallink:BETAALLINKS[vak+'/'+niv.id]||'',
     inhoud:inhoud.map((h,i)=>[h,i===n-1?niv.blz-5:3+i*stap]),oef:oef.split(';'),
-    wat:'Over '+inhoud.slice(0,3).join(', ').toLowerCase()+' en meer.',
-    punten:[klein?'Grote letters en veel plaatjes':'Uitleg in gewone taal met voorbeelden',Math.round(niv.blz*4.2)+' oefeningen',klein?'Om samen met een ouder te doen':'Alle antwoorden achterin']};
+    wat:ex?examen+'.':'Over '+inhoud.slice(0,3).join(', ').toLowerCase()+' en meer.',
+    punten:ex?['Uitleg per soort examenvraag','Een volledig proefexamen'+(niv.id==='ex-doorstroom'?'':' met normering'),'Uitwerkingen bij elke vraag']:[klein?'Grote letters en veel plaatjes':'Uitleg in gewone taal met voorbeelden',Math.round(niv.blz*4.2)+' oefeningen',klein?'Om samen met een ouder te doen':'Alle antwoorden achterin']};
 }
 let niveau=NIVEAUS.find(n=>'#'+n.id===location.hash)||NIVEAUS[6],boeken=[],bundel={};
 
@@ -462,9 +505,11 @@ function boek(b,klein){
   const w=e('div','boek'),b3=e('div','b3');
   w.style.setProperty('--kl',b.kl);w.style.setProperty('--kt',b.kt);
   const kaft=e('div','kaft');
-  const tt=e('b',null,b.titel);if(b.vak==='engels')tt.lang='en';
-  const top=e('div');if(b.titel.length>20)tt.className='lang';top.append(e('small',null,b.vaknaam),tt);
-  kaft.append(top,e('span','tek',b.tek),e('span','merk','Goedgeleerd · '+b.niv.kort));
+  const kt=b.ex?b.titel.replace(/^Examentraining (\w)/,(m,c)=>c.toUpperCase()):b.titel;
+  const tt=e('b',null,kt);if(b.vak==='engels'&&!b.ex)tt.lang='en';
+  if(b.ex)kaft.classList.add('exk');
+  const top=e('div');if(kt.length>20)tt.className='lang';top.append(e('small',null,b.vaknaam),tt);
+  kaft.append(top,e('span','tek',b.tek),e('span','merk','Goedgeleerd · '+(b.niv.id==='ex-doorstroom'?'groep 8':b.niv.kort)));
   const binnen=e('div','binnen');for(let i=0;i<9;i++)binnen.append(e('i'));
   b3.append(e('div','achter'),e('div','rug'),e('div','zij'),binnen,kaft);
   w.append(b3);if(!klein)w.append(e('span','schaduw'));
@@ -478,7 +523,7 @@ function toonStapel(){stapel.replaceChildren(...boeken.map(b=>{const z=boek(b,tr
 // ---- Niveaukiezer ----
 const school=$('.school'),schoolKnop=[...school.querySelectorAll('button')],niv=$('#niv');
 function toonNiveaus(s,anim){
-  school.classList.toggle('vo',s==='vo');
+  school.dataset.s=s;
   schoolKnop.forEach(k=>k.setAttribute('aria-selected',k.dataset.s===s));
   niv.replaceChildren(...NIVEAUS.filter(n=>n.school===s).map((n,i)=>{
     const k=e('button',null,n.naam);k.type='button';k.dataset.n=n.id;k.setAttribute('aria-pressed',n===niveau);
@@ -487,7 +532,7 @@ function toonNiveaus(s,anim){
 }
 schoolKnop.forEach(k=>k.addEventListener('click',()=>{
   if(niveau.school===k.dataset.s)return;
-  kiesNiveau(NIVEAUS.find(n=>n.school===k.dataset.s&&(k.dataset.s==='vo'?n.id==='havo':n.id==='groep-6')),true);
+  kiesNiveau(NIVEAUS.find(n=>n.school===k.dataset.s&&n.id===({basis:'groep-6',vo:'havo',ex:'ex-havo'})[k.dataset.s]),true);
 }));
 niv.addEventListener('click',ev=>{const k=ev.target.closest('button');if(k)kiesNiveau(NIVEAUS.find(n=>n.id===k.dataset.n))});
 
@@ -495,21 +540,25 @@ const rij=$('#rij');let filter='alle';
 function kiesNiveau(n,nieuweSchool){
   niveau=n;history.replaceState(null,'','#'+n.id);
   toonNiveaus(n.school,nieuweSchool);
-  boeken=Object.keys(VAKKEN).map(v=>maakBoek(v,n));
+  boeken=Object.keys(VAKKEN).filter(v=>INHOUD[v][n.id]).map(v=>maakBoek(v,n));
+  if(!boeken.some(b=>b.vak===filter)&&filter!=='alle')document.querySelector('.filter [data-f=alle]').click();
+  document.querySelector('.filter [data-f=engels]').hidden=!boeken.some(b=>b.vak==='engels');
   const los=boeken.reduce((a,b)=>a+b.prijs,0),bp=Math.round(los*.78);
-  bundel={id:'bundel',titel:'Alle drie voor '+n.kort,prijs:bp,los,betaallink:BETAALLINKS['bundel/'+n.id]||''};
-  const voor=$('#voor');voor.replaceChildren('Oefenboeken voor ',Object.assign(e('em'),{textContent:n.kort}));
-  $('#voorsub').textContent=n.school==='vo'?'Voor de onderbouw: klas 1 en 2. Elk boek volgt dezelfde aanpak als de bijles: eerst snappen, dan oefenen.':'Elk boek volgt dezelfde aanpak als de bijles: eerst snappen waar het misgaat, dan pas oefenen.';
-  $('#f-rek').textContent=n.school==='vo'?'Wiskunde':'Rekenen';
+  const ex=n.school==='ex';
+  bundel={id:'bundel',titel:ex?'Examenbundel '+(n.id==='ex-doorstroom'?'doorstroomtoets':n.kort):'Alle drie voor '+n.kort,prijs:bp,los,betaallink:BETAALLINKS['bundel/'+n.id]||''};
+  const voor=$('#voor');voor.replaceChildren(ex?'Examentraining voor ':'Oefenboeken voor ',Object.assign(e('em'),{textContent:n.kort}));
+  $('#voorsub').textContent=ex?(n.id==='ex-doorstroom'?'Rekenen, lezen en taalverzorging: de drie onderdelen van de doorstroomtoets. Met een proeftoets en uitwerkingen.':'Opgebouwd zoals het echte centraal examen, met dezelfde soort vragen, tips per vraagsoort en een proefexamen met normering.'):n.school==='vo'?'Voor de onderbouw: klas 1 en 2. Elk boek volgt dezelfde aanpak als de bijles: eerst snappen, dan oefenen.':'Elk boek volgt dezelfde aanpak als de bijles: eerst snappen waar het misgaat, dan pas oefenen.';
+  $('#f-rek').textContent=boeken[0].vaknaam;
   $('#btitel').textContent=bundel.titel;
-  $('#btekst').textContent=(n.school==='vo'?'Wiskunde':'Rekenen')+', Nederlands en Engels voor '+n.kort+' in één keer. Je bespaart '+euro(los-bp)+'.';
+  const namen=boeken.map(b=>b.vaknaam);
+  $('#btekst').textContent=namen.slice(0,-1).join(', ')+' en '+namen.at(-1)+(ex?' samen, om in één keer goed voorbereid te zijn.':' voor '+n.kort+' in één keer.')+' Je bespaart '+euro(los-bp)+'.';
   $('#bprijs').replaceChildren(e('s',null,euro(los)),euro(bp));
   toonKaarten();toonStapel();
 }
 function toonKaarten(){
   rij.replaceChildren(...boeken.map((b,i)=>{
     const k=e('article','kaart nieuw');k.dataset.vak=b.vak;k.style.animationDelay=i*.09+'s';k.style.setProperty('--bg',b.bg);
-    const lab=e('div','lab');lab.append(e('span',null,b.vaknaam),e('span',null,b.niveau),e('span',null,b.blz+' bladzijden'));
+    const lab=e('div','lab');if(b.ex)lab.append(e('span','examen',b.niv.id==='ex-doorstroom'?'Doorstroomtoets':'Eindexamen'));lab.append(e('span',null,b.vaknaam));if(b.niv.id!=='ex-doorstroom')lab.append(e('span',null,b.niveau));lab.append(e('span',null,b.blz+' bladzijden'));
     const ul=e('ul');b.punten.forEach(p=>ul.append(e('li',null,p)));
     const onder=e('div','onder'),pr=e('p','prijs',euro(b.prijs));pr.append(e('small',null,'PDF, direct te printen'));
     const ac=e('div','acties'),kijk=e('button','btn lijn','Kijk binnen'),koop=e('button','btn','Koop');
@@ -547,9 +596,9 @@ function toonKijk(b){
   const l=e('div','blz'),r=e('div','blz');
   const t=e('h4',null,'Inhoud');t.id='kijk-t';
   const ol=e('ol','inh');b.inhoud.forEach(([n,p],i)=>{const li=e('li');li.append(e('span',null,(i+1)+'.'),e('span',null,n),e('span',null,p));ol.append(li)});
-  l.append(e('p','ov',b.titel+' · '+b.niveau),t,ol,e('span','nr','2'));
+  l.append(e('p','ov',b.ex?b.titel:b.titel+' · '+b.niveau),t,ol,e('span','nr','2'));
   const ol2=e('ol','oef');b.oef.forEach(o=>{const li=e('li'),s=e('span',null,o);s.append(e('span','vak'));li.append(s);ol2.append(li)});
-  r.append(e('p','ov','Hoofdstuk 1'),e('h4',null,b.inhoud[0][0]),e('p','uitleg',b.uitleg),ol2,e('span','nr','3'));
+  r.append(e('p','ov',b.ex?'Oefenen zoals op het examen':'Hoofdstuk 1'),e('h4',null,b.ex?'Probeer het zelf':b.inhoud[0][0]),e('p','uitleg',(b.ex?'Examentip: ':'')+b.uitleg),ol2,e('span','nr','3'));
   const dicht=e('div','dicht'),inn=e('div','dicht-in');
   const knop=e('button','btn','Ontgrendel voor '+euro(b.prijs));knop.type='button';knop.dataset.koop=b.id;
   inn.append(slotSvg(),e('p',null,'Nog '+(b.blz-3)+' bladzijden achter slot'),knop,e('small',null,'Je krijgt het hele boek als PDF'));
@@ -565,7 +614,7 @@ function toonKoop(id){
   if(isBundel){links.style.setProperty('--bg','#fff3c4');const m=e('div','mini');boeken.forEach(x=>m.append(boek(x,true)));links.append(m)}
   else{links.style.setProperty('--bg',b.bg);links.append(boek(b,true))}
   $('#koop-t').textContent=b.titel;
-  $('#bwat').textContent=isBundel?'Drie PDF’s, je bespaart '+euro(b.los-b.prijs)+'.':b.vaknaam+' · '+b.niveau+' · '+b.blz+' bladzijden · PDF';
+  $('#bwat').textContent=isBundel?(boeken.length===2?'Twee':'Drie')+' PDF’s, je bespaart '+euro(b.los-b.prijs)+'.':b.vaknaam+' · '+b.niveau+' · '+b.blz+' bladzijden · PDF';
   $('#btot').textContent=euro(b.prijs);
   $('#bknop').textContent=b.betaallink?'Ga naar betalen':'Bestel via WhatsApp';
   $('#buitleg').textContent=b.betaallink?'Je betaalt veilig online. Daarna krijg je de PDF in je mail.':'Je bericht staat klaar in WhatsApp. Je krijgt daarna een Tikkie, en na betaling de PDF in je mail.';
@@ -593,6 +642,7 @@ document.addEventListener('click',ev=>{
 });
 // klik naast het venster sluit het
 for(const d of [kijk,koop])d.addEventListener('click',ev=>{if(ev.target===d)d.close()});
+$('#naarExamen').addEventListener('click',()=>{if(niveau.school!=='ex')kiesNiveau(NIVEAUS.find(n=>n.id==='ex-havo'),true)});
 addEventListener('hashchange',()=>{const n=NIVEAUS.find(n=>'#'+n.id===location.hash);if(n&&n!==niveau)kiesNiveau(n,n.school!==niveau.school)});
 kiesNiveau(niveau,true);
 }
