@@ -156,7 +156,7 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:6px}
 <section class="sheet cover" id="omslag" data-back="#f6c425">
   <div class="txt">
     <h1>Bijles rekenen, Nederlands en Engels</h1>
-    <p class="sub">Voor de basisschool, mavo en havo 1 t/m 3. Eén op één, thuis of online, voor € 25 per uur.</p>
+    <p class="sub">Voor de basisschool, mavo en havo 1 t/m 3. Eén op één, bij je thuis in Utrecht of online, voor € 25 per uur.</p>
     <a class="btn" href="#aanvraag">Plan een kennismaking</a>
   </div>
   <div class="art">
@@ -235,8 +235,8 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:6px}
 <section class="sheet tar" id="tarieven" data-back="#f6c425">
   <div class="split">
     <div class="forms" data-d="50"><h2>Eén tarief voor alle vakken</h2>
-      <p><b>Thuis</b>Eén op één, gewoon aan de keukentafel.</p>
-      <p><b>Online</b>Videobellen met een gedeeld digitaal schoolbord.</p>
+      <p><b>Thuis, in Utrecht</b>Eén op één aan de keukentafel. Dit kan alleen in Utrecht.</p>
+      <p><b>Online</b>Videobellen met een gedeeld digitaal schoolbord. Voor heel Nederland, en ook als je in Utrecht woont.</p>
     </div>
     <p class="prijs" data-d="130"><b>€ 25</b>per uur, voor rekenen, Nederlands en Engels</p>
     <a class="btn" href="#aanvraag" data-d="130">Plan een kennismaking</a>
@@ -251,6 +251,7 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:6px}
     <div><h3>Kan ik als ouder meekijken?</h3><p>Ja. Na elke les krijg je een kort verslag: wat ging goed, wat is lastig en wat staat er voor deze week klaar.</p></div>
     <div><h3>Kan een les verzet worden?</h3><p>Ja, tot 24 uur van tevoren kun je een les kosteloos verplaatsen.</p></div>
     <div><h3>Kunnen we oefenen voor een toets?</h3><p>Ja. Geef op tijd door wanneer de toets is en wat je moet kennen, dan passen we het weekplan daarop aan.</p></div>
+    <div><h3>Kom je ook bij ons thuis?</h3><p>Woon je in Utrecht? Dan kan de les bij jou thuis of online, wat je wilt. Woon je ergens anders, dan krijg je de les online.</p></div>
   </div>
   <span class="fol">bladzijde 6</span>
 </section>
@@ -259,6 +260,7 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:6px}
   <div class="split">
     <div data-d="50"><h2>Plan een kennismaking</h2>
       <p class="lead">Kies een vak en vul drie velden in. Je bericht staat daarna klaar in WhatsApp, je hoeft alleen nog op verzenden te drukken.</p>
+      <p>Liever mailen? <a href="mailto:sonnyn175@gmail.com">sonnyn175@gmail.com</a></p>
     </div>
     <form id="bookform" data-d="130">
       <fieldset><legend>Vak (meer dan één mag)</legend>
@@ -276,7 +278,7 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:6px}
     </form>
     <div class="chat"><p>Zo ziet je bericht eruit</p><div id="bub"></div></div>
   </div>
-  <footer class="ft"><span>© 2026 Goedgeleerd</span><nav aria-label="Voettekst"><a href="#vakken">Vakken</a><a href="#tarieven">Tarief</a><a href="#omslag">Terug naar de omslag</a></nav></footer>
+  <footer class="ft"><span>© 2026 Goedgeleerd · <a href="mailto:sonnyn175@gmail.com">sonnyn175@gmail.com</a></span><nav aria-label="Voettekst"><a href="#vakken">Vakken</a><a href="#tarieven">Tarief</a><a href="#omslag">Terug naar de omslag</a></nav></footer>
 </section>
 <div id="roll" aria-hidden="true"><div id="cast"></div><div id="flap"></div></div>
 </main>
@@ -363,7 +365,7 @@ addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;r
 addEventListener('hashchange',()=>go(location.hash.slice(1)));
 // ---- Aanvraag via WhatsApp ----
 // Vul hier het WhatsApp-nummer in: landcode zonder + of 0, bijvoorbeeld 31612345678.
-const NUMMER='';
+const NUMMER='31644977294';
 const form=$('#bookform'),wa=$('#wa'),bub=$('#bub'),fmsg=$('#fmsg'),vak=[...form.querySelectorAll('.chips input')];
 function bericht(){
   const v=vak.filter(c=>c.checked).map(c=>c.value).join(', ');
