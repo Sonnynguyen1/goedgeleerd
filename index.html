@@ -128,6 +128,32 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:6px}
 .ft{margin-top:34px;padding-top:16px;border-top:1px solid rgba(31,28,20,.3);display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:space-between;align-items:center;font-size:15px}
 .ft a{color:var(--ink);display:inline-flex;align-items:center;min-height:44px;margin-right:16px}
 
+.tar .pak{margin-top:.4em;font:400 clamp(20px,2vw,27px)/1.3 var(--serif)}
+
+/* reviews */
+.rev{background:var(--yel)}
+.rev .split{align-items:start}
+.gem{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 14px;margin-top:.7em;font:clamp(20px,2vw,27px)/1.3 var(--serif)}
+.gem b{font-weight:400;font-size:clamp(44px,5vw,64px);line-height:1}
+.ster{color:var(--ink);letter-spacing:.06em}
+.ster .uit{color:rgba(31,28,20,.25)}
+.rlist{display:grid;gap:14px;margin-top:clamp(18px,4vh,36px)}
+.rlist li{background:var(--paper);padding:16px 20px;border-radius:6px}
+.rlist .kop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;font-size:15px}
+.rlist .kop b{font-weight:600}
+.rlist .tx{margin-top:6px;white-space:pre-line;overflow-wrap:anywhere}
+.rlist .leeg{background:none;padding:0}
+.meer{margin-top:14px;min-height:46px;padding:0 20px;border:2px solid var(--ink);border-radius:999px;background:none;color:var(--ink);font:600 16px "Instrument Sans",system-ui,sans-serif;cursor:pointer}
+.meer:hover{background:var(--ink);color:#fff}
+.sterkeus{display:inline-flex;flex-direction:row-reverse;justify-content:flex-end}
+.sterkeus input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
+.sterkeus label{display:flex;align-items:center;justify-content:center;width:46px;height:46px;font-size:36px;line-height:1;color:#c9c1aa;cursor:pointer}
+.sterkeus input:checked~label,.sterkeus label:hover,.sterkeus label:hover~label{color:#e0a800}
+.sterkeus input:focus-visible+label{outline:3px solid var(--act);outline-offset:-3px;border-radius:6px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+#rmsg:not(:empty){background:var(--soft);padding:10px 14px;border-radius:6px;font-size:15px}
+.klein{font-size:14px;opacity:.8}
+
 @media(max-width:760px){
  .three,.faq,.split{grid-template-columns:minmax(0,1fr)}
  .boek form{grid-column:auto;grid-row:auto}.boek .lead{margin:.5em 0 .8em}
@@ -147,7 +173,7 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:6px}
 <header class="nav">
   <a class="brand" href="#omslag">Goedgeleerd</a>
   <nav aria-label="Hoofdmenu">
-    <a href="#vakken">Vakken</a><a href="#aanpak">Aanpak</a><a href="#werkwijze">Werkwijze</a><a href="#tarieven">Tarief</a><a href="#vragen">Vragen</a><a class="cta" href="#aanvraag">Plan een kennismaking</a>
+    <a href="#vakken">Vakken</a><a href="#aanpak">Aanpak</a><a href="#werkwijze">Werkwijze</a><a href="#tarieven">Tarief</a><a href="#vragen">Vragen</a><a href="#reviews">Reviews</a><a class="cta" href="#aanvraag">Plan een kennismaking</a>
   </nav>
 </header>
 <div class="rib" id="rib" aria-hidden="true"></div>
@@ -237,8 +263,9 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:6px}
     <div class="forms" data-d="50"><h2>Eén tarief voor alle vakken</h2>
       <p><b>Thuis, in Utrecht</b>Eén op één aan de keukentafel. Dit kan alleen in Utrecht.</p>
       <p><b>Online</b>Videobellen met een gedeeld digitaal schoolbord. Voor heel Nederland, en ook als je in Utrecht woont.</p>
+      <p><b>Praktisch</b>Een les duurt 60 minuten. Je betaalt na elke les, contant of met een Tikkie.</p>
     </div>
-    <p class="prijs" data-d="130"><b>€ 25</b>per uur, voor rekenen, Nederlands en Engels</p>
+    <div class="prijs" data-d="130"><p><b>€ 25</b>per uur, voor rekenen, Nederlands en Engels</p><p class="pak">Of 10 lessen voor € 225: je bespaart € 25. Die betaal je in één keer.</p></div>
     <a class="btn" href="#aanvraag" data-d="130">Plan een kennismaking</a>
   </div>
   <span class="fol">bladzijde 5</span>
@@ -251,9 +278,39 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:6px}
     <div><h3>Kan ik als ouder meekijken?</h3><p>Ja. Na elke les krijg je een kort verslag: wat ging goed, wat is lastig en wat staat er voor deze week klaar.</p></div>
     <div><h3>Kan een les verzet worden?</h3><p>Ja, tot 24 uur van tevoren kun je een les kosteloos verplaatsen.</p></div>
     <div><h3>Kunnen we oefenen voor een toets?</h3><p>Ja. Geef op tijd door wanneer de toets is en wat je moet kennen, dan passen we het weekplan daarop aan.</p></div>
+    <div><h3>Hoe betaal ik?</h3><p>Na elke les, contant of met een Tikkie. Neem je 10 lessen tegelijk, dan betaal je € 225 in plaats van € 250.</p></div>
     <div><h3>Kom je ook bij ons thuis?</h3><p>Woon je in Utrecht? Dan kan de les bij jou thuis of online, wat je wilt. Woon je ergens anders, dan krijg je de les online.</p></div>
   </div>
   <span class="fol">bladzijde 6</span>
+</section>
+
+<section class="sheet rev" id="reviews" data-back="#f6c425">
+  <div class="split">
+    <div data-d="50"><h2>Wat ouders en leerlingen zeggen</h2>
+      <p class="gem" id="gem" hidden></p>
+      <ul class="rlist" id="rlist" aria-live="polite"><li class="leeg">Reviews worden geladen…</li></ul>
+      <button type="button" class="meer" id="meer" hidden>Toon alle reviews</button>
+    </div>
+    <form id="revform" data-d="130" novalidate>
+      <h3>Schrijf een review</h3>
+      <fieldset><legend>Hoeveel sterren geef je?</legend>
+        <div class="sterkeus">
+          <input type="radio" name="sterren" id="s5" value="5"><label for="s5" title="5 sterren">★<span class="hp">5 sterren</span></label>
+          <input type="radio" name="sterren" id="s4" value="4"><label for="s4" title="4 sterren">★<span class="hp">4 sterren</span></label>
+          <input type="radio" name="sterren" id="s3" value="3"><label for="s3" title="3 sterren">★<span class="hp">3 sterren</span></label>
+          <input type="radio" name="sterren" id="s2" value="2"><label for="s2" title="2 sterren">★<span class="hp">2 sterren</span></label>
+          <input type="radio" name="sterren" id="s1" value="1"><label for="s1" title="1 ster">★<span class="hp">1 ster</span></label>
+        </div>
+      </fieldset>
+      <label for="r-naam">Voornaam<input id="r-naam" name="naam" autocomplete="given-name" maxlength="40" required></label>
+      <label for="r-tekst">Je review<textarea id="r-tekst" name="tekst" maxlength="500" required placeholder="Hoe gingen de lessen?"></textarea></label>
+      <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
+      <button class="btn" type="submit" id="rsend">Plaats review</button>
+      <p id="rmsg" role="status"></p>
+      <p class="klein">Je review staat direct op de site, met je voornaam. Ik haal alleen spam, scheldwoorden en reviews van mensen die geen les hebben gehad weg.</p>
+    </form>
+  </div>
+  <span class="fol">bladzijde 7</span>
 </section>
 
 <section class="sheet boek" id="aanvraag">
@@ -385,6 +442,46 @@ wa.addEventListener('click',e=>{
   if(!form.reportValidity()){e.preventDefault();return}
   fmsg.textContent=NUMMER?'WhatsApp gaat open met je bericht. Druk daar op verzenden om je aanvraag af te ronden.':'Testversie: er is nog geen WhatsApp-nummer ingesteld. Kies in WhatsApp zelf een contact om het bericht te bekijken.';
 });
+// ---- Reviews ----
+const rlist=$('#rlist'),gem=$('#gem'),meer=$('#meer'),rform=$('#revform'),rmsg=$('#rmsg'),rsend=$('#rsend');
+let alle=[],open=false;
+const sterTxt=n=>{const s=document.createElement('span');s.className='ster';s.setAttribute('aria-label',n+' van 5 sterren');s.innerHTML='★'.repeat(n)+'<span class="uit">'+'★'.repeat(5-n)+'</span>';return s};
+function toonReviews(){
+  rlist.replaceChildren();
+  if(!alle.length){const li=document.createElement('li');li.className='leeg';li.textContent='Nog geen reviews. Heb je al les gehad? Schrijf dan als eerste een review.';rlist.append(li);gem.hidden=true;meer.hidden=true;return}
+  const g=alle.reduce((a,r)=>a+r.s,0)/alle.length;
+  gem.replaceChildren();const b=document.createElement('b');b.textContent=g.toFixed(1).replace('.',',');
+  const t=document.createElement('span');t.textContent=alle.length===1?'1 review':alle.length+' reviews';
+  gem.append(b,sterTxt(Math.round(g)),t);gem.hidden=false;
+  for(const r of open?alle:alle.slice(0,4)){
+    const li=document.createElement('li'),kop=document.createElement('div'),n=document.createElement('b'),d=document.createElement('span'),tx=document.createElement('p');
+    kop.className='kop';tx.className='tx';n.textContent=r.n;
+    d.textContent=new Date(r.d+'T12:00:00').toLocaleDateString('nl-NL',{month:'long',year:'numeric'});
+    const links=document.createElement('span');links.append(n,' ',sterTxt(r.s));kop.append(links,d);tx.textContent=r.t;li.append(kop,tx);rlist.append(li);
+  }
+  meer.hidden=open||alle.length<=4;
+}
+async function laadReviews(){
+  try{const r=await fetch('/api/reviews',{cache:'no-store'});if(!r.ok)throw 0;alle=(await r.json()).reviews||[];toonReviews()}
+  catch{rlist.innerHTML='<li class="leeg">De reviews konden niet geladen worden. Probeer het later nog eens.</li>'}
+}
+meer.addEventListener('click',()=>{open=true;toonReviews()});
+rform.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const fd=new FormData(rform),sterren=Number(fd.get('sterren')),naam=String(fd.get('naam')||'').trim(),tekst=String(fd.get('tekst')||'').trim();
+  if(!sterren){rmsg.textContent='Kies hoeveel sterren je geeft.';return}
+  if(!naam){rmsg.textContent='Vul je voornaam in.';$('#r-naam').focus();return}
+  if(tekst.length<10){rmsg.textContent='Schrijf iets meer, minstens 10 tekens.';$('#r-tekst').focus();return}
+  rsend.disabled=true;rmsg.textContent='Bezig met plaatsen…';
+  try{
+    const r=await fetch('/api/reviews',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({sterren,naam,tekst,website:fd.get('website')||''})});
+    if(r.status===429){rmsg.textContent='Je hebt net al een review geplaatst. Probeer het over 10 minuten opnieuw.';return}
+    if(!r.ok)throw 0;
+    rform.reset();rmsg.textContent='Bedankt! Je review staat erop.';await laadReviews();
+  }catch{rmsg.textContent='Er ging iets mis. Probeer het later nog eens.'}
+  finally{rsend.disabled=false}
+});
+laadReviews();
 document.querySelectorAll('[data-vak]').forEach(a=>a.addEventListener('click',()=>{vak.forEach(c=>c.checked=c.value===a.dataset.vak);bericht()}));
 bericht();
 setup();
