@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Goedgeleerd</title>
+<meta name="claude:search" content="Nederlandstalige website voor bijles rekenen, Nederlands en Engels van Goedgeleerd. Elke sectie is een schermvullende bladzijde die omhoog krult als je naar beneden scrolt, met de volgende bladzijde eronder. Bezoekers lezen over vakken, aanpak, werkwijze, tarief en vragen, kiezen een vak en sturen hun aanvraag via WhatsApp. Geel, wit en bijna zwart met blauwe knoppen en een getekend opengeslagen boek. Tutoring website with a page curl scroll effect.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1f1c14;--act:#2340d0;--act2:#172d9c;--yel:#ffd23f;--soft:#fff3c4;--paper:#fffefb;--serif:"DM Serif Display",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--yel);color:var(--ink);font:18px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h2{font:400 clamp(36px,5.4vw,72px)/1.04 var(--serif);text-wrap:balance}
+h3{font:400 clamp(22px,2vw,28px)/1.15 var(--serif);margin-bottom:.3em}
+
+/* vaste balk */
+.nav{position:fixed;inset:0 0 auto;z-index:90;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(16px,4vw);pointer-events:none}
+.nav>*{pointer-events:auto;background:var(--paper);border-radius:999px;box-shadow:0 2px 10px rgba(50,40,10,.16)}
+.nav a{color:var(--ink);text-decoration:none;display:flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap}
+.nav .brand{font:22px/1 var(--serif);padding:0 18px}
+.nav nav{display:flex}
+.nav nav a:hover,.nav nav a.on{background:var(--yel)}
+.nav nav .cta,.nav nav .cta.on{background:var(--act);color:#fff;font-weight:600}
+.nav nav .cta:hover{background:var(--act2)}
+.nav nav.quiet .cta{display:none}
+@media(max-width:900px){.nav nav a:not(.cta){display:none}.nav nav.quiet{display:none}}
+@media(max-width:400px){.nav .brand{font-size:20px;padding:0 14px}.nav nav .cta{font-size:14px;padding:0 12px}}
+.rib{position:fixed;z-index:91;top:0;right:5px;width:6px;height:100%;background:var(--ink);transform-origin:0 0;transform:scaleY(0);pointer-events:none}
+
+/* bladzijden: gewone volgorde zonder script, gestapeld met script */
+.sheet{position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:96px max(22px,7vw) 76px;background:var(--paper);overflow:hidden}
+.sheet>*{width:100%;max-width:1240px;margin-inline:auto}
+.fol{position:absolute;bottom:18px;left:0;right:0;text-align:center;font:italic 16px var(--serif);opacity:.75;max-width:none}
+.js #stage{position:fixed;inset:0;overflow:hidden;overflow:clip}
+.js .sheet{position:absolute;top:0;left:0;width:100%;min-height:calc(100% + 2px);will-change:transform}
+.js .past{visibility:hidden}
+#roll{display:none;position:absolute;z-index:50;left:-15%;width:130%;top:0;height:0;pointer-events:none}
+.js #roll.go{display:block}
+#flap{position:absolute;left:0;right:0;bottom:0;background:var(--paper);box-shadow:0 -12px 34px rgba(50,40,10,.34)}
+#flap::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(50,40,10,.46),rgba(50,40,10,.12) 14%,rgba(255,255,255,.65) 38%,rgba(255,255,255,.12) 62%,rgba(50,40,10,.2))}
+#cast{position:absolute;left:0;right:0;top:0;height:120px;background:linear-gradient(rgba(50,40,10,.42),transparent)}
+
+/* omslag */
+.cover{background:var(--yel);padding:84px 0 0;justify-content:flex-start;text-align:center}
+.cover .txt{padding:clamp(8px,3vh,40px) 22px 0}
+h1{font:400 clamp(40px,6.2vw,88px)/1.02 var(--serif);max-width:13em;margin:0 auto;text-wrap:balance}
+.cover .sub{font-size:clamp(18px,1.7vw,23px);line-height:1.45;margin:.9em auto 1.3em;max-width:34em;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--act);color:#fff;font:600 18px "Instrument Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:var(--act2)}
+.cover .btn{min-height:62px;padding:0 36px;font-size:20px}
+.cover .art{flex:1 1 300px;min-height:280px;max-width:none;position:relative}
+.cover svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.cover .txt{position:relative;z-index:1}
+@media(min-aspect-ratio:1/1){.mid{display:none}}
+.fl{animation:fl 5s ease-in-out infinite alternate}
+.fl:nth-child(2n){animation-duration:6.5s;animation-delay:-3s}
+.fl:nth-child(3n){animation-duration:7.5s;animation-delay:-5s}
+@keyframes fl{from{transform:translateY(10px) rotate(-3deg)}to{transform:translateY(-16px) rotate(4deg)}}
+.fl{transform-box:fill-box;transform-origin:center}
+.down{position:absolute;left:0;right:0;bottom:16px;margin:auto;width:max-content;background:var(--paper);color:var(--ink);border-radius:999px;padding:8px 18px;font-size:15px;font-weight:500}
+
+/* aanpak */
+.lead{font-size:clamp(17px,1.5vw,21px);max-width:38em;margin-top:1em}
+.line{margin:clamp(12px,3vh,36px) auto}
+.line svg{display:block;width:100%;height:auto;overflow:visible}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(24px,4vw,64px)}
+
+/* vakken */
+.vak{background:var(--paper)}
+.cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:34px 28px;margin-top:clamp(28px,6vh,64px)}
+.cols>div{background:var(--yel);padding:clamp(18px,2.2vw,32px);border-radius:6px}
+.cols h3{font-size:clamp(30px,3.6vw,50px)}
+.cols li{font-size:clamp(18px,1.5vw,21px);line-height:1.75}
+
+.sheet>.lead{max-width:1240px}
+.lev{margin-top:clamp(24px,6vh,60px);font:clamp(20px,2vw,27px)/1.4 var(--serif)}
+
+/* stappen */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin-top:clamp(30px,8vh,90px)}
+.steps li{position:relative;padding-top:54px}
+.steps li::before{content:"";position:absolute;top:15px;left:0;right:-28px;border-top:3px solid var(--ink)}
+.steps li:last-child::before{right:0}
+.steps li::after{content:"";position:absolute;top:0;left:0;width:32px;height:32px;border-radius:50%;background:var(--yel);border:3px solid var(--ink)}
+
+/* tarieven */
+.tar{background:var(--yel)}
+.aan{background:var(--soft)}
+.split{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:36px clamp(32px,7vw,110px);align-items:center}
+.prijs{font:clamp(20px,2vw,27px)/1.3 var(--serif)}
+.tar .btn{justify-self:start;min-height:62px;padding:0 36px;font-size:20px}
+.tar .forms{grid-row:span 2}.tar .split{row-gap:28px}
+.prijs b{display:block;font:400 clamp(110px,18vw,250px)/1.1 var(--serif);font-variant-numeric:lining-nums;letter-spacing:-.03em;white-space:nowrap}
+.forms p{margin-top:.9em}
+.forms b{font:400 22px/1.2 var(--serif);display:block}
+
+/* vragen */
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(26px,5vh,52px) clamp(32px,6vw,90px);margin-top:clamp(28px,6vh,64px)}
+
+/* aanvraag */
+.boek{background:var(--soft);padding-bottom:30px}
+form{display:grid;gap:13px;background:var(--paper);color:var(--ink);padding:clamp(20px,3vw,38px);border-radius:6px}
+label{display:grid;gap:4px;font-size:15px;font-weight:600}
+input,select,textarea{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;border-radius:6px;background:#fff;color:var(--ink);font:16px/1.3 "Instrument Sans",system-ui,sans-serif}
+textarea{resize:vertical;min-height:84px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}
+#fmsg:not(:empty){background:var(--yel);padding:10px 14px;border-radius:6px;font-size:15px}
+.boek form{grid-column:2;grid-row:1/span 2}.boek .split{align-items:start;row-gap:10px}.boek .split>div{align-self:end}
+.kies{display:inline-flex;align-items:center;min-height:46px;margin-top:16px;padding:0 20px;border:2px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:600;text-decoration:none}
+.kies:hover{background:var(--ink);color:#fff}
+fieldset{border:0;margin:0;padding:0}
+legend{font-size:15px;font-weight:600;padding:0;margin-bottom:6px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{position:relative;display:block;font-size:16px}
+.chips input{position:absolute;inset:0;width:100%;height:100%;min-height:0;margin:0;opacity:0;cursor:pointer}
+.chips span{display:flex;align-items:center;min-height:46px;padding:0 17px;border:1.5px solid #857d68;border-radius:999px;background:#fff}
+.chips input:checked+span{background:var(--yel);border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.chips input:focus-visible+span{outline:3px solid var(--act);outline-offset:2px}
+.wa{background:#25d366;color:#10240f;gap:10px;min-height:56px}
+.wa:hover{background:#1fbd5a}
+.chat{align-self:start;margin-top:18px;max-width:430px}
+.chat>p{font-size:15px;font-weight:600;margin-bottom:8px}
+#bub{background:#d9fdd3;border-radius:12px 12px 2px 12px;padding:13px 16px;font-size:16px;line-height:1.5;white-space:pre-line;overflow-wrap:anywhere;box-shadow:0 1px 2px rgba(50,40,10,.25)}
+.ft{margin-top:34px;padding-top:16px;border-top:1px solid rgba(31,28,20,.3);display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:space-between;align-items:center;font-size:15px}
+.ft a{color:var(--ink);display:inline-flex;align-items:center;min-height:44px;margin-right:16px}
+
+@media(max-width:760px){
+ .three,.faq,.split{grid-template-columns:minmax(0,1fr)}
+ .boek form{grid-column:auto;grid-row:auto}.boek .lead{margin:.5em 0 .8em}
+ .tar .btn{justify-self:stretch}
+ .cols{grid-template-columns:minmax(0,1fr);gap:22px;margin-top:24px}
+ .cols li{display:inline;line-height:1.5}.cols li:not(:first-child){text-transform:lowercase}.cols li:not(:last-child)::after{content:", "}
+ .steps{grid-template-columns:minmax(0,1fr);gap:0}
+ .steps li{padding:0 0 26px 52px}
+ .steps li::before{top:0;bottom:0;left:15px;right:auto;border-top:0;border-left:3px solid var(--ink)}
+ .steps li:last-child::before{display:none}
+ .line{overflow:hidden}.line svg{width:150%;margin-left:-32%}
+}
+@media(prefers-reduced-motion:reduce){.fl{animation:none}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="#omslag">Goedgeleerd</a>
+  <nav aria-label="Hoofdmenu">
+    <a href="#vakken">Vakken</a><a href="#aanpak">Aanpak</a><a href="#werkwijze">Werkwijze</a><a href="#tarieven">Tarief</a><a href="#vragen">Vragen</a><a class="cta" href="#aanvraag">Plan een kennismaking</a>
+  </nav>
+</header>
+<div class="rib" id="rib" aria-hidden="true"></div>
+
+<main id="stage">
+<section class="sheet cover" id="omslag" data-back="#f6c425">
+  <div class="txt">
+    <h1>Bijles rekenen, Nederlands en Engels</h1>
+    <p class="sub">Voor de basisschool, mavo en havo 1 t/m 3. Eén op één, thuis of online, voor € 25 per uur.</p>
+    <a class="btn" href="#aanvraag">Plan een kennismaking</a>
+  </div>
+  <div class="art">
+    <svg viewBox="0 0 1200 520" preserveAspectRatio="xMidYMax slice" role="img" aria-label="Een opengeslagen boek waar letters en formules uit omhoog zweven">
+      <defs>
+        <linearGradient id="gl" x1="0" x2="1"><stop offset=".55" stop-color="#fffefb"/><stop offset="1" stop-color="#e2d7b6"/></linearGradient>
+        <linearGradient id="gr" x1="0" x2="1"><stop offset="0" stop-color="#e9dfc2"/><stop offset=".35" stop-color="#fffefb"/></linearGradient>
+      </defs>
+      <path d="M40 260L600 330L1160 260V520H40Z" fill="#1f1c14"/>
+      <path d="M62 246C260 196 470 220 600 316V520H62Z" fill="#e6dcbd"/><path d="M1138 246C940 196 730 220 600 316V520H1138Z" fill="#e6dcbd"/>
+      <path d="M78 228C270 176 478 204 600 304V520H78Z" fill="url(#gl)"/><path d="M1122 228C930 176 722 204 600 304V520H1122Z" fill="url(#gr)"/>
+      <g fill="none" stroke="#b9b09a" stroke-width="5" stroke-linecap="round">
+        <path d="M690 318C790 262 930 250 1060 272M690 358C790 302 930 290 1060 312M690 398C790 342 930 330 1060 352M690 438C790 382 900 372 980 378M690 478C790 422 930 410 1060 432"/>
+      </g>
+      <path d="M710 388C780 350 860 336 930 334" fill="none" stroke="#ffd23f" stroke-width="22" opacity=".8"/>
+      <g font-family="DM Serif Display,Georgia,serif" font-size="68" text-anchor="middle" transform="rotate(5 450 400)"><text x="450" y="372" fill="#1f1c14">¾ + ½</text><text x="450" y="452" fill="#1f1c14">= 1¼</text></g>
+      <path d="M560 290C566 380 574 450 566 520H604C610 440 606 370 600 304Z" fill="#d9a400"/>
+      <g font-family="DM Serif Display,Georgia,serif" fill="#1f1c14">
+        <g class="fl mid"><text x="395" y="150" font-size="92">%</text></g>
+        <g class="fl mid"><text x="520" y="215" font-size="66" fill="#1f1c14">½</text></g>
+        <g class="fl mid"><path d="M602 60C640 36 690 44 728 66L712 150C676 130 632 128 594 146Z" fill="#fffefb"/><path d="M622 78C650 66 682 70 708 82M618 100C646 90 678 94 704 106" fill="none" stroke="#b9b09a" stroke-width="4"/></g>
+        <g class="fl mid"><text x="665" y="232" font-size="78" fill="#1f1c14">é</text></g>
+        <g class="fl mid"><text x="772" y="166" font-size="88" fill="#1f1c14">ij</text></g>
+        <g class="fl"><text x="215" y="130" font-size="76" fill="#1f1c14">7×8</text></g>
+        <g class="fl"><text x="900" y="120" font-size="58">hello</text></g>
+        <g class="fl"><text x="1060" y="170" font-size="90" fill="#1f1c14">&amp;</text></g>
+        <g class="fl"><text x="95" y="180" font-size="80" fill="#1f1c14">?</text></g>
+      </g>
+    </svg>
+    <span class="down">Scroll naar beneden om te bladeren</span>
+  </div>
+</section>
+
+<section class="sheet vak" id="vakken" data-back="#f3f1ea">
+  <h2 data-d="50">Drie vakken, alle aandacht</h2>
+  <p class="lead" data-d="50">We zijn nog klein. Daarom houden we het bij drie vakken die je elke dag op school nodig hebt.</p>
+  <div class="cols">
+    <div data-d="60"><h3>Rekenen</h3><ul><li>Tafels en hoofdrekenen</li><li>Breuken</li><li>Procenten</li><li>Verhaalsommen</li></ul><a class="kies" href="#aanvraag" data-vak="Rekenen">Kies rekenen</a></div>
+    <div data-d="130"><h3>Nederlands</h3><ul><li>Spelling</li><li>Werkwoorden</li><li>Begrijpend lezen</li><li>Teksten schrijven</li></ul><a class="kies" href="#aanvraag" data-vak="Nederlands">Kies Nederlands</a></div>
+    <div data-d="200"><h3>Engels</h3><ul><li>Woordenschat</li><li>Grammatica</li><li>Lezen en luisteren</li><li>Spreken</li></ul><a class="kies" href="#aanvraag" data-vak="Engels">Kies Engels</a></div>
+  </div>
+  <p class="lev" data-d="240">Voor de basisschool, de mavo en havo 1 tot en met 3.</p>
+  <span class="fol">bladzijde 2</span>
+</section>
+
+<section class="sheet aan" id="aanpak" data-back="#f7eab4">
+  <div data-d="50"><h2>Eerst begrijpen, dan pas oefenen</h2>
+  <p class="lead">Vastlopen begint meestal eerder dan bij de laatste toets. Wij zoeken op waar het misging, herstellen dat stuk en bouwen van daaruit verder.</p></div>
+  <div class="line">
+    <svg viewBox="0 0 1200 300" role="img" aria-label="Een lijn die eerst wegzakt waar het vastliep en daarna stijgt tot de leerling het zelf kan uitleggen">
+      <path d="M20 110C150 60 230 90 320 160S470 262 570 214S760 120 880 100S1080 60 1180 24" fill="none" stroke="#ffd23f" stroke-width="26" stroke-linecap="round"/>
+      <path id="draw" pathLength="1" d="M20 110C150 60 230 90 320 160S470 262 570 214S760 120 880 100S1080 60 1180 24" fill="none" stroke="#1f1c14" stroke-width="8" stroke-linecap="round"/>
+      <circle cx="452" cy="236" r="15" fill="#1f1c14"/><circle cx="756" cy="132" r="15" fill="#ffd23f" stroke="#1f1c14" stroke-width="4"/><circle cx="1010" cy="76" r="15" fill="#ffd23f" stroke="#1f1c14" stroke-width="4"/>
+      <g font-family="DM Serif Display,Georgia,serif" font-size="27" font-style="italic" fill="#1f1c14"><text x="452" y="288" text-anchor="middle">hier liep het vast</text><text x="778" y="178">het gat is gedicht</text><text x="986" y="46" text-anchor="end">nu leg jij het uit</text></g>
+    </svg>
+  </div>
+  <div class="three" data-d="110">
+    <div><h3>Het gat vinden</h3><p>We kijken welke stof van eerder ontbreekt, niet alleen welke toets tegenviel.</p></div>
+    <div><h3>Opnieuw opbouwen</h3><p>Stap voor stap, in gewone taal en in het tempo van de leerling.</p></div>
+    <div><h3>Zelf uitleggen</h3><p>Kan de leerling het aan ons uitleggen? Dan zit het erin.</p></div>
+  </div>
+  <span class="fol">bladzijde 3</span>
+</section>
+
+<section class="sheet" id="werkwijze" data-back="#f3f1ea">
+  <h2 data-d="50">Zo gaan we te werk</h2>
+  <ol class="steps">
+    <li data-d="60"><h3>Kennismaken</h3><p>Een gesprek van 20 minuten met leerling en ouder. Waar loopt het vast en wat is het doel?</p></li>
+    <li data-d="120"><h3>Plan maken</h3><p>De onderwerpen, het weekritme en een duidelijke einddatum, zwart op wit.</p></li>
+    <li data-d="180"><h3>Elke week les</h3><p>Dezelfde docent op een vast moment, zodat er rust en ritme ontstaat.</p></li>
+    <li data-d="240"><h3>Samen bijsturen</h3><p>Na elke les een kort verslag. Elke maand bekijken we of het plan nog klopt.</p></li>
+  </ol>
+  <span class="fol">bladzijde 4</span>
+</section>
+
+<section class="sheet tar" id="tarieven" data-back="#f6c425">
+  <div class="split">
+    <div class="forms" data-d="50"><h2>Eén tarief voor alle vakken</h2>
+      <p><b>Thuis</b>Eén op één, gewoon aan de keukentafel.</p>
+      <p><b>Online</b>Videobellen met een gedeeld digitaal schoolbord.</p>
+    </div>
+    <p class="prijs" data-d="130"><b>€ 25</b>per uur, voor rekenen, Nederlands en Engels</p>
+    <a class="btn" href="#aanvraag" data-d="130">Plan een kennismaking</a>
+  </div>
+  <span class="fol">bladzijde 5</span>
+</section>
+
+<section class="sheet" id="vragen" data-back="#f3f1ea">
+  <h2 data-d="50">Goed om te weten</h2>
+  <div class="faq" data-d="120">
+    <div><h3>Hoe snel merk je verschil?</h3><p>Dat hangt af van hoeveel stof er ontbreekt. We spreken vooraf een doel af en bekijken elke maand hoe het ervoor staat.</p></div>
+    <div><h3>Kan ik als ouder meekijken?</h3><p>Ja. Na elke les krijg je een kort verslag: wat ging goed, wat is lastig en wat staat er voor deze week klaar.</p></div>
+    <div><h3>Kan een les verzet worden?</h3><p>Ja, tot 24 uur van tevoren kun je een les kosteloos verplaatsen.</p></div>
+    <div><h3>Kunnen we oefenen voor een toets?</h3><p>Ja. Geef op tijd door wanneer de toets is en wat je moet kennen, dan passen we het weekplan daarop aan.</p></div>
+  </div>
+  <span class="fol">bladzijde 6</span>
+</section>
+
+<section class="sheet boek" id="aanvraag">
+  <div class="split">
+    <div data-d="50"><h2>Plan een kennismaking</h2>
+      <p class="lead">Kies een vak en vul drie velden in. Je bericht staat daarna klaar in WhatsApp, je hoeft alleen nog op verzenden te drukken.</p>
+    </div>
+    <form id="bookform" data-d="130">
+      <fieldset><legend>Vak (meer dan één mag)</legend>
+        <div class="chips">
+          <label for="v-rek"><input type="checkbox" id="v-rek" value="Rekenen"><span>Rekenen</span></label>
+          <label for="v-ned"><input type="checkbox" id="v-ned" value="Nederlands"><span>Nederlands</span></label>
+          <label for="v-eng"><input type="checkbox" id="v-eng" value="Engels"><span>Engels</span></label>
+        </div>
+      </fieldset>
+      <label for="f-name">Naam<input id="f-name" name="name" autocomplete="name" required></label>
+      <label for="f-level">Niveau<select id="f-level" name="level" required><option value="">Kies een niveau</option><option>Basisschool</option><option>Brugklas</option><option>Mavo</option><option>Havo 1 t/m 3</option><option>Anders</option></select></label>
+      <label for="f-city">Woonplaats<input id="f-city" name="city" autocomplete="address-level2" required></label>
+      <a class="btn wa" id="wa" href="https://wa.me/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20.5l1.3-4A8.3 8.3 0 1 1 8.4 19.300z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.600 12h.01M12.200 12h.01M15.800 12h.01" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>Verstuur via WhatsApp</a>
+      <p id="fmsg" role="status"></p>
+    </form>
+    <div class="chat"><p>Zo ziet je bericht eruit</p><div id="bub"></div></div>
+  </div>
+  <footer class="ft"><span>© 2026 Goedgeleerd</span><nav aria-label="Voettekst"><a href="#vakken">Vakken</a><a href="#tarieven">Tarief</a><a href="#omslag">Terug naar de omslag</a></nav></footer>
+</section>
+<div id="roll" aria-hidden="true"><div id="cast"></div><div id="flap"></div></div>
+</main>
+<div id="space"></div>
+
+<script>
+{
+// De bladzijden liggen op een vaste stapel; de scrollpositie bepaalt hoe ver de bovenste is omgekruld.
+const $=s=>document.querySelector(s),root=document.documentElement;
+const stage=$('#stage'),space=$('#space'),roll=$('#roll'),flap=$('#flap'),cast=$('#cast'),rib=$('#rib'),draw=$('#draw');
+const sheets=[...document.querySelectorAll('.sheet')].map(el=>({el,mv:[...el.querySelectorAll('[data-d]')],h:0,start:0,turn:0}));
+const links=[...document.querySelectorAll('.nav nav a')];
+const menu=$('.nav nav');
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+const cl=(v,a,b)=>Math.min(b,Math.max(a,v));
+let H=1,W=1,len=1,cur=0,tick=0,on=false;
+
+function measure(){
+  if(!on)return;
+  const old=sheets[cur],part=old.turn>old.start?(scrollY-old.start)/(old.turn-old.start):0,first=!old.h;
+  H=stage.clientHeight;W=stage.clientWidth;len=H*.95;
+  let y=0;
+  sheets.forEach((s,i)=>{
+    s.h=Math.max(H,s.el.offsetHeight);s.start=y;
+    s.turn=y+s.h-H+(i?H*.22:0);           // even rust om te lezen
+    y=s.turn+len;s.el.style.zIndex=sheets.length-i;
+  });
+  const last=sheets.at(-1);last.turn=last.start+last.h-H;
+  space.style.height=last.turn+H+'px';
+  if(!first&&part>0&&part<=1)scrollTo(0,old.start+part*(old.turn-old.start));
+  render();
+}
+function render(){
+  if(!on)return;
+  const y=Math.max(0,scrollY),n=sheets.length;
+  cur=0;sheets.forEach((s,i)=>{if(y>=s.start-1)cur=i});
+  const q=cur<n-1?cl((y-sheets[cur].turn)/len,0,1):0;
+  sheets.forEach((s,i)=>{
+    s.el.classList.toggle('past',i<cur);
+    if(i<cur)return;
+    const off=i===cur?cl(y-s.start,0,s.h-H):0;
+    s.el.style.transform=`translate3d(0,${-off}px,0)`;
+    s.el.style.clipPath='';
+    if(i===cur+1||i===cur){
+      const r=i===cur?1:q,k=(1-r)**2;
+      s.mv.forEach(m=>m.style.transform=k?`translate3d(0,${k*m.dataset.d*2}px,0)`:'');
+      if(s.el.id==='aanpak')draw.style.strokeDasharray=`${cl((r-.25)/.75,0,1)} 2`;
+    }
+  });
+  roll.classList.toggle('go',q>0&&q<1);
+  if(q>0&&q<1){
+    const s=sheets[cur],slope=.13*Math.sin(Math.PI*q),f=H*(1-q),d=slope*W/2,o=s.h-H;
+    s.el.style.clipPath=`polygon(0 0,100% 0,100% ${o+f-d}px,0 ${o+f+d}px)`;
+    roll.style.transform=`translate3d(0,${f}px,0) rotate(${-Math.atan(slope)}rad)`;
+    flap.style.height=Math.min(H*q*.75,H*.26)+'px';
+    flap.style.backgroundColor=s.el.dataset.back;
+    cast.style.opacity=Math.min(1,(1-q)*4);
+  }
+  rib.style.transform=`scaleY(${cl(y/Math.max(1,sheets[n-1].turn),0,1)})`;
+  const show=sheets[q>.5?cur+1:cur].el.id;
+  links.forEach(a=>a.classList.toggle('on',a.hash==='#'+show));
+  menu.classList.toggle('quiet',show==='omslag'||show==='aanvraag');
+}
+function go(id,smooth){
+  const s=sheets.find(s=>s.el.id===id);if(!s)return;
+  if(on)scrollTo({top:s.start,behavior:smooth?'smooth':'auto'});else s.el.scrollIntoView();
+}
+function setup(){
+  on=!calm.matches;root.classList.toggle('js',on);
+  if(on)measure();
+  else{space.style.height='';sheets.forEach(s=>{s.el.style.cssText='';s.el.classList.remove('past');s.mv.forEach(m=>m.style.transform='')});draw.style.strokeDasharray=''}
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a[href^="#"]');if(!a)return;
+  e.preventDefault();history.replaceState(null,'',a.hash);go(a.hash.slice(1),true);
+});
+document.addEventListener('focusin',e=>{       // toetsenbord: blader naar het veld dat focus krijgt
+  if(!on)return;
+  const s=sheets.find(s=>s.el.contains(e.target));if(!s)return;
+  const b=e.target.getBoundingClientRect(),top=b.top-s.el.getBoundingClientRect().top;
+  if(s!==sheets[cur]||b.top<70||b.bottom>H)scrollTo(0,s.start+cl(top-H/3,0,s.h-H));
+});
+addEventListener('scroll',()=>{if(!tick)tick=requestAnimationFrame(()=>{tick=0;render()})},{passive:true});
+addEventListener('hashchange',()=>go(location.hash.slice(1)));
+// ---- Aanvraag via WhatsApp ----
+// Vul hier het WhatsApp-nummer in: landcode zonder + of 0, bijvoorbeeld 31612345678.
+const NUMMER='';
+const form=$('#bookform'),wa=$('#wa'),bub=$('#bub'),fmsg=$('#fmsg'),vak=[...form.querySelectorAll('.chips input')];
+function bericht(){
+  const v=vak.filter(c=>c.checked).map(c=>c.value).join(', ');
+  const rows=[['Naam',$('#f-name').value.trim()],['Vak',v],['Niveau',$('#f-level').value],['Woonplaats',$('#f-city').value.trim()]];
+  const maak=b=>'Hoi! Ik wil graag een kennismaking plannen.\n\n'+rows.map(([k,x])=>`${b}${k}:${b} ${x||'…'}`).join('\n')+'\n\n(verstuurd via de website van Goedgeleerd)';
+  bub.textContent=maak('');
+  wa.href='https://wa.me/'+NUMMER+'?text='+encodeURIComponent(maak('*'));
+  vak[0].setCustomValidity(v?'':'Kies minstens één vak.');
+  for(const i of [$('#f-name'),$('#f-city')])i.setCustomValidity(i.value.trim()?'':'Vul dit veld in.');
+}
+form.addEventListener('input',()=>{bericht();fmsg.textContent=''});
+form.addEventListener('change',bericht);
+form.addEventListener('submit',e=>{e.preventDefault();wa.click()});
+form.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id.startsWith('f-')){e.preventDefault();wa.click()}});
+wa.addEventListener('click',e=>{
+  bericht();
+  if(!form.reportValidity()){e.preventDefault();return}
+  fmsg.textContent=NUMMER?'WhatsApp gaat open met je bericht. Druk daar op verzenden om je aanvraag af te ronden.':'Testversie: er is nog geen WhatsApp-nummer ingesteld. Kies in WhatsApp zelf een contact om het bericht te bekijken.';
+});
+document.querySelectorAll('[data-vak]').forEach(a=>a.addEventListener('click',()=>{vak.forEach(c=>c.checked=c.value===a.dataset.vak);bericht()}));
+bericht();
+setup();
+calm.addEventListener('change',setup);
+const ro=new ResizeObserver(measure);ro.observe(stage);sheets.forEach(s=>ro.observe(s.el));
+if(location.hash)go(location.hash.slice(1));
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#f-name,#f-level,#f-city,#v-rek,#v-ned,#v-eng').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
