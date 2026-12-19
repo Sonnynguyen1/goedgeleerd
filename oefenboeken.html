@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oefenboeken rekenen, Nederlands en Engels | Goedgeleerd</title>
+<meta name="description" content="Oefenboeken van Goedgeleerd voor rekenen, Nederlands en Engels. Uitleg in gewone taal, veel oefeningen en alle antwoorden. Als PDF, om thuis te printen.">
+<link rel="canonical" href="https://goedgeleerd.pages.dev/oefenboeken">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Goedgeleerd">
+<meta property="og:title" content="Oefenboeken rekenen, Nederlands en Engels">
+<meta property="og:description" content="Uitleg in gewone taal, veel oefeningen en alle antwoorden. Als PDF, om thuis te printen.">
+<meta property="og:url" content="https://goedgeleerd.pages.dev/oefenboeken">
+<meta property="og:image" content="https://goedgeleerd.pages.dev/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#1f1c14;--act:#2340d0;--act2:#172d9c;--yel:#ffd23f;--soft:#fff3c4;--paper:#fffefb;--line:#b9b09a;--serif:"DM Serif Display",Georgia,serif;--ease:cubic-bezier(.2,.8,.2,1)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}
+ul,ol{list-style:none}
+h2{font:400 clamp(34px,4.6vw,62px)/1.05 var(--serif);text-wrap:balance}
+h3{font:400 clamp(22px,2vw,28px)/1.15 var(--serif)}
+.wrap{width:100%;max-width:1240px;margin-inline:auto;padding-inline:max(22px,4vw)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border-radius:999px;border:0;background:var(--act);color:#fff;font:600 17px "Instrument Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer;transition:background .2s,transform .2s var(--ease)}
+.btn:hover{background:var(--act2)}
+.btn:active{transform:scale(.97)}
+.btn.lijn{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.lijn:hover{background:var(--ink);color:#fff}
+.btn.wa{background:#25d366;color:#10240f}
+.btn.wa:hover{background:#1fbd5a}
+
+/* balk, zelfde als de homepagina */
+.nav{position:fixed;inset:0 0 auto;z-index:90;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(16px,4vw);pointer-events:none}
+.nav>*{pointer-events:auto;background:var(--paper);border-radius:999px;box-shadow:0 2px 10px rgba(50,40,10,.16)}
+.nav a{color:var(--ink);text-decoration:none;display:flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap}
+.nav .brand{font:22px/1 var(--serif);padding:0 18px}
+.nav nav{display:flex}
+.nav nav a:hover,.nav nav a.on{background:var(--yel)}
+.nav nav .cta{background:var(--act);color:#fff;font-weight:600}
+.nav nav .cta:hover{background:var(--act2)}
+@media(max-width:900px){.nav nav a:not(.cta):not(.on){display:none}}
+@media(max-width:480px){.nav nav a.on{display:none}.nav .brand{font-size:20px;padding:0 14px}.nav nav .cta{font-size:14px;padding:0 12px}}
+
+/* omslag */
+.hero{background:var(--yel);padding:120px 0 0;overflow:hidden;position:relative}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:40px;align-items:center}
+.hero h1{font:400 clamp(44px,6.4vw,92px)/1 var(--serif);text-wrap:balance}
+.hero h1 em{font-style:italic}
+.hero .sub{font-size:clamp(18px,1.6vw,22px);line-height:1.45;margin:.8em 0 1.4em;max-width:30em}
+.hero .knoppen{display:flex;flex-wrap:wrap;gap:12px}
+.hero .knoppen .btn{min-height:58px;padding:0 30px;font-size:18px}
+.stapel{position:relative;height:clamp(320px,38vw,480px);perspective:1400px}
+.stapel .boek{position:absolute;width:clamp(150px,15vw,210px)}
+.stapel .boek:nth-child(1){left:2%;bottom:16%;--r:-14deg;--d:0s}
+.stapel .boek:nth-child(2){left:34%;bottom:26%;--r:4deg;--d:-2s;z-index:2}
+.stapel .boek:nth-child(3){left:64%;bottom:12%;--r:12deg;--d:-4s}
+.stapel .zweef{animation:zweef 6s ease-in-out var(--d) infinite alternate}
+@keyframes zweef{from{transform:translateY(8px) rotate(var(--r))}to{transform:translateY(-14px) rotate(calc(var(--r) + 3deg))}}
+.hero .rand{display:block;width:100%;height:60px;margin-top:-1px}
+.vlok{position:absolute;font:400 clamp(28px,3vw,44px)/1 var(--serif);color:var(--ink);opacity:.85;animation:zweef 7s ease-in-out infinite alternate;--r:0deg}
+.vlok.a{top:8%;left:6%;--d:-1s}.vlok.b{top:2%;right:10%;animation-duration:8s}.vlok.c{bottom:4%;right:2%;animation-duration:9s}
+
+/* 3D-boek */
+.boek{aspect-ratio:3/4;perspective:1200px}
+.b3{position:relative;width:100%;height:100%;transform-style:preserve-3d;transform:rotateY(-24deg) rotateX(4deg);transition:transform .8s var(--ease)}
+.b3>*{position:absolute;inset:0;border-radius:3px 8px 8px 3px}
+.b3 .achter{background:var(--kl,#2340d0);filter:brightness(.7);transform:translateZ(-26px)}
+.b3 .rug{inset:3px auto 3px 0;width:26px;border-radius:2px;transform-origin:left center;transform:rotateY(90deg);background:var(--kl);filter:brightness(.82)}
+.b3 .zij{inset:5px 0 5px auto;width:24px;border-radius:0;transform-origin:right center;transform:rotateY(90deg) translateX(1px);background:repeating-linear-gradient(90deg,#fffefb 0 2px,#e3dac0 2px 3px)}
+.b3 .binnen{inset:4px 4px 4px 2px;background:var(--paper);transform:translateZ(-1px);padding:14% 12%;display:flex;flex-direction:column;gap:8%;overflow:hidden}
+.b3 .binnen i{display:block;height:3px;background:#d8cfb5;border-radius:3px}
+.b3 .binnen i:nth-child(3n){width:70%}.b3 .binnen i:nth-child(1){height:9px;width:60%;background:var(--kl)}
+.b3 .kaft{background:var(--kl);color:var(--kt,#fff);transform-origin:left center;transform:translateZ(1px);transition:transform .8s var(--ease);padding:12% 11%;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;box-shadow:inset 6px 0 0 rgba(0,0,0,.16),inset 9px 0 0 rgba(255,255,255,.12)}
+.b3 .kaft::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,rgba(255,255,255,.28),transparent 35%,transparent 70%,rgba(0,0,0,.14));pointer-events:none}
+.kaft small{font:600 clamp(9px,.8vw,12px)/1.2 "Instrument Sans",sans-serif;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+.kaft b{display:block;font:400 clamp(18px,1.9vw,30px)/1 var(--serif);text-wrap:balance;hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
+.kaft .tek{font:400 clamp(40px,5vw,74px)/1 var(--serif);align-self:flex-end;opacity:.95}
+.kaft .merk{font:italic clamp(10px,.9vw,13px)/1 var(--serif);opacity:.8}
+.boek:hover .b3,.kaart:focus-within .b3{transform:rotateY(-14deg) rotateX(2deg) translateY(-6px)}
+.kaart:hover .kaft,.kaart:focus-within .kaft{transform:translateZ(1px) rotateY(-32deg)}
+.schaduw{position:absolute;left:8%;right:-4%;bottom:-10%;height:12%;background:radial-gradient(closest-side,rgba(50,40,10,.32),transparent);filter:blur(4px);transition:transform .8s var(--ease),opacity .8s}
+.kaart:hover .schaduw{transform:scale(.9);opacity:.7}
+
+/* filter */
+.winkel{padding:clamp(40px,8vh,90px) 0 clamp(50px,9vh,100px)}
+.kop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
+.kop p{max-width:30em;margin-top:.6em}
+.filter{display:flex;flex-wrap:wrap;gap:8px}
+.filter button{min-height:46px;padding:0 18px;border:1.5px solid #857d68;border-radius:999px;background:#fff;color:var(--ink);font:500 16px "Instrument Sans",sans-serif;cursor:pointer;transition:background .25s,border-color .25s,transform .2s var(--ease)}
+.filter button:hover{border-color:var(--ink)}
+.filter button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:#fff}
+
+/* boekenkaarten */
+.rij{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3vw,40px);margin-top:clamp(30px,6vh,60px)}
+.kaart{position:relative;display:flex;flex-direction:column;background:var(--bg,#f3f1ea);border-radius:10px;padding:clamp(22px,2.4vw,34px);transition:opacity .45s var(--ease),transform .45s var(--ease)}
+.kaart .boek{width:min(64%,230px);margin:6px auto 34px;position:relative}
+.kaart .lab{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.lab span{font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;background:var(--paper)}
+.kaart h3{font-size:clamp(26px,2.4vw,34px)}
+.kaart .wat{margin:.5em 0 1em}
+.kaart ul{display:grid;gap:4px;margin-bottom:22px;font-size:16px}
+.kaart li{position:relative;padding-left:26px}
+.kaart li::before{content:"";position:absolute;left:2px;top:.45em;width:12px;height:7px;border-left:2.5px solid var(--ink);border-bottom:2.5px solid var(--ink);transform:rotate(-45deg)}
+.kaart .onder{margin-top:auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px}
+.prijs{font:400 40px/1 var(--serif);font-variant-numeric:lining-nums}
+.prijs small{display:block;font:500 14px/1.3 "Instrument Sans",sans-serif;opacity:.75;margin-top:4px}
+.kaart .acties{display:flex;flex-wrap:wrap;gap:8px}
+.kaart .acties .btn{min-height:48px;padding:0 20px;font-size:16px}
+.kaart.weg{opacity:0;transform:scale(.94) translateY(10px);pointer-events:none}
+.kaart[hidden]{display:none}
+.slot{display:inline-block;width:16px;height:16px;flex:none}
+
+/* bundel */
+.bundel{margin-top:clamp(30px,6vh,56px);background:var(--ink);color:var(--paper);border-radius:10px;padding:clamp(26px,3.4vw,48px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 40px;align-items:center;position:relative;overflow:hidden}
+.bundel h3{font-size:clamp(30px,3.4vw,46px)}
+.bundel p{margin-top:.4em;max-width:34em;opacity:.9}
+.bundel .prijs{color:var(--yel);font-size:clamp(48px,5vw,68px)}
+.bundel .prijs s{font:500 20px "Instrument Sans",sans-serif;opacity:.6;color:var(--paper);margin-right:10px}
+.bundel .btn{background:var(--yel);color:var(--ink);margin-top:14px}
+.bundel .btn:hover{background:#fff}
+.bundel .glans{position:absolute;inset:-50% auto -50% -30%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);transform:skewX(-20deg);animation:glans 5s ease-in-out 1s infinite}
+@keyframes glans{0%{left:-30%}40%,100%{left:130%}}
+
+/* zo werkt het */
+.werkt{background:var(--soft);padding:clamp(50px,9vh,100px) 0}
+.stap{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:clamp(30px,6vh,60px);counter-reset:s}
+.stap li{position:relative;padding-top:64px;counter-increment:s}
+.stap li::before{content:counter(s);position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;background:var(--yel);border:3px solid var(--ink);display:grid;place-items:center;font:400 24px/1 var(--serif)}
+.stap li::after{content:"";position:absolute;top:22px;left:58px;right:-16px;border-top:3px dashed var(--ink);opacity:.5}
+.stap li:last-child::after{display:none}
+.stap p{margin-top:.3em}
+
+/* vragen */
+.vragen{padding:clamp(50px,9vh,100px) 0}
+.faq{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 40px;margin-top:clamp(24px,5vh,48px)}
+details{border-bottom:1.5px solid rgba(31,28,20,.2)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:64px;font:400 clamp(20px,1.8vw,24px)/1.2 var(--serif)}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font:400 30px/1 "Instrument Sans",sans-serif;transition:transform .35s var(--ease)}
+details[open] summary::after{transform:rotate(45deg)}
+details p{padding:0 0 18px;max-width:36em}
+details[open] p{animation:in .4s var(--ease)}
+@keyframes in{from{opacity:0;transform:translateY(-6px)}}
+
+.ft{background:var(--yel);padding:26px 0}
+.ft .wrap{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:space-between;align-items:center;font-size:15px}
+.ft a{color:var(--ink);display:inline-flex;align-items:center;min-height:44px;margin-right:16px}
+
+/* verschijnen bij scrollen */
+.js [data-in]{opacity:0;transform:translateY(28px);transition:opacity .8s var(--ease),transform .8s var(--ease);transition-delay:var(--w,0s)}
+.js [data-in].zie{opacity:1;transform:none}
+
+/* vensters */
+dialog{border:0;padding:0;background:none;color:var(--ink);max-width:min(1040px,calc(100vw - 24px));width:100%;max-height:calc(100dvh - 24px);overflow:visible}
+dialog::backdrop{background:rgba(31,28,20,.55);backdrop-filter:blur(3px)}
+dialog[open]{animation:open .5s var(--ease)}
+dialog[open]::backdrop{animation:fade .4s}
+@keyframes open{from{opacity:0;transform:translateY(24px) scale(.96)}}
+@keyframes fade{from{opacity:0}}
+.sluit{position:absolute;top:-14px;right:-6px;z-index:3;width:48px;height:48px;border-radius:50%;border:0;background:var(--paper);color:var(--ink);font:400 28px/1 "Instrument Sans",sans-serif;cursor:pointer;box-shadow:0 2px 10px rgba(0,0,0,.25);transition:transform .25s var(--ease)}
+.sluit:hover{transform:rotate(90deg)}
+
+/* inkijkexemplaar */
+.spread{display:grid;grid-template-columns:1fr 1fr;background:var(--paper);border-radius:6px;box-shadow:0 30px 70px rgba(0,0,0,.4);position:relative;max-height:calc(100dvh - 24px);overflow:auto}
+.spread::after{content:"";position:absolute;top:0;bottom:0;left:50%;width:60px;margin-left:-30px;background:linear-gradient(90deg,transparent,rgba(50,40,10,.12) 45%,rgba(50,40,10,.22) 50%,rgba(50,40,10,.12) 55%,transparent);pointer-events:none}
+.blz{padding:clamp(24px,3.4vw,48px);position:relative;min-height:min(600px,80dvh)}
+.blz .nr{position:absolute;bottom:14px;left:0;right:0;text-align:center;font:italic 15px var(--serif);opacity:.6}
+.blz h4{font:400 clamp(24px,2.6vw,34px)/1.1 var(--serif);margin:0 0 .6em}
+.blz .ov{font-size:13px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--kl);margin-bottom:.4em}
+.inh li{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-bottom:1px dotted var(--line);font-size:16px}
+.inh li span:last-child{margin-left:auto;font-variant-numeric:tabular-nums;opacity:.7}
+.uitleg{background:var(--soft);border-left:4px solid var(--kl);padding:10px 14px;border-radius:0 6px 6px 0;font-size:15px;margin-bottom:14px}
+.oef{counter-reset:o;display:grid;gap:12px;font-size:16px}
+.oef li{counter-increment:o;display:grid;grid-template-columns:28px 1fr;gap:6px}
+.oef li::before{content:counter(o) ".";font-weight:600}
+.oef .vak{display:inline-block;min-width:90px;border-bottom:2px solid var(--line);margin-left:6px}
+.dicht{position:absolute;left:0;right:0;bottom:0;top:42%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:24px;background:linear-gradient(rgba(255,254,251,0),rgba(255,254,251,.92) 30%,var(--paper) 55%);backdrop-filter:blur(5px);-webkit-mask:linear-gradient(transparent,#000 25%);mask:linear-gradient(transparent,#000 25%)}
+.dicht-in{display:flex;flex-direction:column;align-items:center;gap:10px;position:absolute;left:0;right:0;bottom:56px;padding:0 24px;text-align:center}
+.dicht-in p{font:400 22px/1.2 var(--serif);max-width:16em}
+.dicht-in small{font-size:14px;opacity:.75}
+.hang{width:54px;height:54px;color:var(--ink)}
+.hang .beugel{transform-origin:36px 22px;transition:transform .4s var(--ease)}
+dialog[open] .hang{animation:wiebel 1.2s var(--ease) .5s 2}
+.dicht-in .btn:hover~.hang .beugel,.dicht-in:hover .beugel{transform:translateY(-4px) rotate(-14deg)}
+@keyframes wiebel{0%,100%{transform:none}20%{transform:rotate(-12deg)}40%{transform:rotate(10deg)}60%{transform:rotate(-6deg)}80%{transform:rotate(3deg)}}
+
+/* bestellen */
+#koop{max-width:min(820px,calc(100vw - 24px))}
+.bestel{background:var(--paper);border-radius:10px;box-shadow:0 30px 70px rgba(0,0,0,.4);display:grid;grid-template-columns:minmax(0,4fr) minmax(0,6fr);overflow:hidden;max-width:820px;margin:auto;max-height:calc(100dvh - 24px);overflow-y:auto}
+.bestel .links{background:var(--bg);padding:34px 26px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px}
+.bestel .links .boek{width:min(70%,200px)}
+.bestel .links .boek.duo{display:flex;width:auto;aspect-ratio:auto}
+.bestel .rechts{padding:clamp(24px,3vw,40px);display:grid;gap:14px;align-content:start}
+.bestel h3{font-size:clamp(26px,2.6vw,34px)}
+.bestel .tot{display:flex;justify-content:space-between;align-items:baseline;padding:12px 0;border-block:1.5px solid rgba(31,28,20,.15);font-size:16px}
+.bestel .tot b{font:400 32px/1 var(--serif)}
+label{display:grid;gap:4px;font-size:15px;font-weight:600}
+input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;border-radius:6px;background:#fff;color:var(--ink);font:16px/1.3 "Instrument Sans",system-ui,sans-serif}
+.klein{font-size:14px;opacity:.8}
+#bmsg:not(:empty){background:var(--yel);padding:10px 14px;border-radius:6px;font-size:15px}
+.mini{display:flex;justify-content:center;gap:0}
+.mini .boek{width:92px;margin:0 -8px}
+
+@media(max-width:900px){
+ .rij{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ .hero{padding-top:96px}
+ .hero .wrap{grid-template-columns:minmax(0,1fr)}
+ .stapel{height:260px;margin-top:6px}
+ .stapel .boek{width:120px}
+ .rij,.stap,.faq{grid-template-columns:minmax(0,1fr)}
+ .stap li::after{display:none}
+ .bundel{grid-template-columns:minmax(0,1fr)}
+ .spread{grid-template-columns:minmax(0,1fr)}
+ .spread::after{display:none}
+ .blz:first-child{display:none}
+ .bestel{grid-template-columns:minmax(0,1fr)}
+ .bestel .links{padding:22px}
+ .bestel .links .boek{width:120px}
+}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important}
+ .js [data-in]{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+<header class="nav">
+  <a class="brand" href="/">Goedgeleerd</a>
+  <nav aria-label="Hoofdmenu">
+    <a href="/#vakken">Vakken</a><a href="/#tarieven">Bijles</a><a class="on" href="/oefenboeken" aria-current="page">Oefenboeken</a><a href="/#reviews">Reviews</a><a class="cta" href="/#aanvraag">Plan een kennismaking</a>
+  </nav>
+</header>
+
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Oefenboeken die het <em>wél</em> uitleggen</h1>
+      <p class="sub">Voor rekenen, Nederlands en Engels. Eerst een heldere uitleg in gewone taal, dan veel oefenen, en achterin alle antwoorden. Als PDF, om thuis te printen.</p>
+      <div class="knoppen"><a class="btn" href="#boeken">Bekijk de boeken</a><a class="btn lijn" href="#bundel">Alle drie voordelig</a></div>
+    </div>
+    <div class="stapel" id="stapel" aria-hidden="true"></div>
+  </div>
+  <svg class="rand" viewBox="0 0 1200 60" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H1200V20C1000 64 800 64 600 36S200 8 0 40Z" fill="#ffd23f"/></svg>
+</section>
+
+<section class="winkel" id="boeken">
+  <div class="wrap">
+    <div class="kop">
+      <div data-in><h2>Kies je oefenboek</h2><p>Elk boek volgt dezelfde aanpak als de bijles: eerst snappen waar het misgaat, dan pas oefenen.</p></div>
+      <div class="filter" role="group" aria-label="Filter op vak" data-in>
+        <button type="button" aria-pressed="true" data-f="alle">Alle</button>
+        <button type="button" aria-pressed="false" data-f="rekenen">Rekenen</button>
+        <button type="button" aria-pressed="false" data-f="nederlands">Nederlands</button>
+        <button type="button" aria-pressed="false" data-f="engels">Engels</button>
+      </div>
+    </div>
+    <div class="rij" id="rij" aria-live="polite"></div>
+
+    <div class="bundel" id="bundel" data-in>
+      <span class="glans" aria-hidden="true"></span>
+      <div>
+        <h3>Alle drie de boeken</h3>
+        <p>Rekenen, Nederlands en Engels in één keer. Handig voor de overstap naar de brugklas, of als alles een beetje wiebelt.</p>
+        <button class="btn" type="button" data-koop="bundel">Koop de bundel</button>
+      </div>
+      <p class="prijs" id="bprijs"></p>
+    </div>
+  </div>
+</section>
+
+<section class="werkt">
+  <div class="wrap">
+    <h2 data-in>Zo werkt het</h2>
+    <ol class="stap">
+      <li data-in style="--w:.05s"><h3>Kies een boek</h3><p>Kijk gratis in het boek. De eerste bladzijden zijn open, de rest ontgrendel je met je aankoop.</p></li>
+      <li data-in style="--w:.15s"><h3>Bestel en betaal</h3><p>Je bestelling staat klaar in WhatsApp. Je krijgt een Tikkie, dus betalen gaat gewoon met iDEAL.</p></li>
+      <li data-in style="--w:.25s"><h3>Ontvang je PDF</h3><p>Na betaling krijg je het boek als PDF in je mail. Print het zo vaak als je wilt voor je eigen gezin.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="vragen">
+  <div class="wrap">
+    <h2 data-in>Vragen over de boeken</h2>
+    <div class="faq" data-in>
+      <details><summary>Is het een papieren boek?</summary><p>Nee, je krijgt een PDF. Die kun je printen of op een tablet gebruiken. Zo is hij meteen bij je en kun je oefeningen opnieuw printen.</p></details>
+      <details><summary>Voor welk niveau zijn de boeken?</summary><p>Bij elk boek staat voor welke groepen of klassen het bedoeld is. Twijfel je? Stuur een berichtje, dan denk ik mee.</p></details>
+      <details><summary>Zitten de antwoorden erbij?</summary><p>Ja, achterin elk boek staan alle antwoorden, met bij de lastige opgaven een korte uitleg waarom.</p></details>
+      <details><summary>Heb ik bijles nodig om het boek te gebruiken?</summary><p>Nee. De boeken zijn gemaakt om zelf mee te werken. Volg je ook bijles? Dan gebruiken we het boek in de les.</p></details>
+      <details><summary>Hoe snel krijg ik het boek?</summary><p>Zodra je betaald hebt, meestal dezelfde dag. Uiterlijk de volgende dag staat de PDF in je mail.</p></details>
+      <details><summary>Mag ik het boek delen?</summary><p>Je mag het printen voor jezelf en je eigen gezin. Doorsturen naar anderen mag niet. Zo kan ik nieuwe boeken blijven maken.</p></details>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ft"><div class="wrap"><span>© 2026 Goedgeleerd · <a href="mailto:sonnyn175@gmail.com">sonnyn175@gmail.com</a></span><nav aria-label="Voettekst"><a href="/">Bijles</a><a href="#boeken">Oefenboeken</a><a href="/#aanvraag">Plan een kennismaking</a></nav></div></footer>
+
+<dialog id="kijk" aria-labelledby="kijk-t">
+  <button class="sluit" type="button" aria-label="Sluiten" data-sluit>×</button>
+  <div class="spread" id="spread"></div>
+</dialog>
+
+<dialog id="koop" aria-labelledby="koop-t">
+  <button class="sluit" type="button" aria-label="Sluiten" data-sluit>×</button>
+  <form class="bestel" id="bform" novalidate>
+    <div class="links" id="blinks"></div>
+    <div class="rechts">
+      <h3 id="koop-t"></h3>
+      <p class="klein" id="bwat"></p>
+      <div class="tot"><span>Totaal</span><b id="btot"></b></div>
+      <label for="b-naam">Naam<input id="b-naam" name="naam" autocomplete="name" required></label>
+      <label for="b-mail">E-mailadres voor de PDF<input id="b-mail" name="mail" type="email" autocomplete="email" required></label>
+      <button class="btn wa" type="submit" id="bknop"></button>
+      <p id="bmsg" role="status"></p>
+      <p class="klein" id="buitleg"></p>
+    </div>
+  </form>
+</dialog>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="slot" viewBox="0 0 24 24"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><rect x="4" y="11" width="16" height="11" rx="3" fill="currentColor"/></symbol>
+</svg>
+
+<script>
+{
+// ---- Instellingen ----
+// WhatsApp-nummer voor bestellingen: landcode zonder + of 0.
+const NUMMER='31644977294';
+// De boeken. Prijs in euro's. "betaallink" mag leeg blijven: dan loopt de bestelling via WhatsApp en een Tikkie.
+// Wil je later direct online laten betalen (bijvoorbeeld met een Stripe Payment Link), zet de link dan hier.
+const BOEKEN=[
+  {id:'breuken',vak:'rekenen',titel:'Breuken en procenten',tek:'¾',niveau:'Groep 6 t/m brugklas',blz:48,prijs:12.5,kl:'#2340d0',kt:'#fffefb',bg:'#e7ebfb',betaallink:'',
+   wat:'Van “wat is een breuk eigenlijk?” tot verhaalsommen met procenten.',
+   punten:['Uitleg met plaatjes en voorbeelden','Meer dan 200 oefeningen','Oefentoets met antwoorden'],
+   inhoud:[['Wat is een breuk?',3],['Gelijknamig maken',9],['Optellen en aftrekken',15],['Vermenigvuldigen en delen',22],['Van breuk naar procent',29],['Verhaalsommen',36],['Oefentoets',42],['Antwoorden',45]],
+   uitleg:'Gelijknamig maken: zoek een getal waar beide noemers in passen. Bij ⅓ en ¼ is dat 12.',
+   oef:['Maak gelijknamig: ⅓ en ¼','¾ + ½ =','2 − ⅝ =','Hoeveel is 25% van 80?','Schrijf ⅗ als procent.','Een jas kost € 60 en krijgt 15% korting. Wat betaal je?','⅔ × 9 =']},
+  {id:'werkwoorden',vak:'nederlands',titel:'Werkwoordspelling',tek:'d/t',niveau:'Groep 7 t/m havo 2',blz:44,prijs:12.5,kl:'#d9472b',kt:'#fffefb',bg:'#fbe6df',betaallink:'',
+   wat:'Nooit meer twijfelen over d, t of dt. Met één stappenplan dat altijd werkt.',
+   punten:['Eén stappenplan voor elke zin','Ezelsbruggetjes die blijven hangen','Dictees om zelf na te kijken'],
+   inhoud:[['Persoonsvorm vinden',3],['Tegenwoordige tijd: d, t of dt',8],['Verleden tijd en ’t kofschip',16],['Voltooid deelwoord',23],['Sterke werkwoorden',30],['Lastige gevallen',35],['Dictees',39],['Antwoorden',42]],
+   uitleg:'Stap 1: zoek de persoonsvorm. Stap 2: zoek het onderwerp. Stap 3: ik-vorm + t? Dan: hij vindt, jij wordt.',
+   oef:['Hij (vinden) het boek leuk.','(Worden) jij morgen zestien?','Gisteren (fietsen) wij naar school.','Het is mij niet (vertellen).','Zij (antwoorden) meteen.','Wat (betekenen) dat woord?','Ik (verhuizen) vorig jaar.']},
+  {id:'grammar',vak:'engels',titel:'English Grammar Basics',tek:'Aa',niveau:'Groep 8 t/m havo 2',blz:52,prijs:12.5,kl:'#1f1c14',kt:'#ffd23f',bg:'#fff3c4',betaallink:'',
+   wat:'De grammatica die je in de brugklas nodig hebt, uitgelegd in het Nederlands.',
+   punten:['Alle tijden naast elkaar uitgelegd','Lijst met onregelmatige werkwoorden','Lees- en schrijfopdrachten'],
+   inhoud:[['To be en to have',3],['Present simple',9],['Present continuous',15],['Past simple',22],['Irregular verbs',28],['Questions en negatives',34],['Some, any en much, many',40],['Answers',47]],
+   uitleg:'Present simple gebruik je voor gewoontes. Bij he, she en it komt er een -s achter: she walks, he plays.',
+   oef:['She ___ (go) to school every day.','They ___ (not / like) spinach.','___ you ___ (play) football?','Look! It ___ (rain).','Yesterday we ___ (see) a film.','My brother ___ (be) twelve.','How ___ apples do you want?']}
+];
+const BUNDEL={id:'bundel',titel:'Alle drie de boeken',prijs:29,betaallink:''};
+
+// ---- Opbouw ----
+const $=s=>document.querySelector(s),e=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+const euro=p=>'€ '+p.toFixed(2).replace('.',',').replace(',00',',-');
+const calm=matchMedia('(prefers-reduced-motion: reduce)');
+document.documentElement.classList.add('js');
+
+function boek(b,klein){
+  const w=e('div','boek'),b3=e('div','b3');
+  w.style.setProperty('--kl',b.kl);w.style.setProperty('--kt',b.kt);
+  const kaft=e('div','kaft');
+  const top=e('div');const tt=e('b',null,b.titel);if(b.vak==='engels')tt.lang='en';top.append(e('small',null,b.vak),tt);
+  kaft.append(top,e('span','tek',b.tek),e('span','merk','Goedgeleerd'));
+  const binnen=e('div','binnen');for(let i=0;i<9;i++)binnen.append(e('i'));
+  b3.append(e('div','achter'),e('div','rug'),e('div','zij'),binnen,kaft);
+  w.append(b3);if(!klein)w.append(e('span','schaduw'));
+  return w;
+}
+const stapel=$('#stapel');
+BOEKEN.forEach(b=>{const z=boek(b,true);z.classList.add('zweef');stapel.append(z)});
+// zwevende tekens in de omslag, net als op de homepagina
+[['a','½'],['b','?'],['c','&']].forEach(([k,t])=>{const s=e('span','vlok '+k,t);s.setAttribute('aria-hidden','true');$('.hero').append(s)});
+
+const rij=$('#rij');
+BOEKEN.forEach((b,i)=>{
+  const k=e('article','kaart');k.dataset.vak=b.vak;k.dataset.in='';k.style.setProperty('--w',i*.1+'s');k.style.setProperty('--bg',b.bg);
+  const lab=e('div','lab');lab.append(e('span',null,b.vak[0].toUpperCase()+b.vak.slice(1)),e('span',null,b.niveau),e('span',null,b.blz+' bladzijden'));
+  const ul=e('ul');b.punten.forEach(p=>ul.append(e('li',null,p)));
+  const onder=e('div','onder'),pr=e('p','prijs',euro(b.prijs));pr.append(e('small',null,'PDF, direct te printen'));
+  const ac=e('div','acties'),kijk=e('button','btn lijn','Kijk binnen'),koop=e('button','btn','Koop');
+  kijk.type=koop.type='button';kijk.dataset.kijk=b.id;koop.dataset.koop=b.id;
+  kijk.setAttribute('aria-label','Kijk binnen in '+b.titel);koop.setAttribute('aria-label','Koop '+b.titel+' voor '+euro(b.prijs));
+  ac.append(kijk,koop);onder.append(pr,ac);
+  const bk=boek(b);bk.dataset.kijk=b.id;bk.style.cursor='pointer';
+  k.append(bk,lab,e('h3',null,b.titel),e('p','wat',b.wat),ul,onder);rij.append(k);
+});
+const los=BOEKEN.reduce((a,b)=>a+b.prijs,0);
+$('#bprijs').innerHTML='<s></s>';$('#bprijs s').textContent=euro(los);$('#bprijs').append(euro(BUNDEL.prijs));
+
+// ---- Filter ----
+const knoppen=[...document.querySelectorAll('.filter button')];
+knoppen.forEach(kn=>kn.addEventListener('click',()=>{
+  const f=kn.dataset.f;knoppen.forEach(x=>x.setAttribute('aria-pressed',x===kn));
+  [...rij.children].forEach(k=>{
+    const zien=f==='alle'||k.dataset.vak===f;
+    if(zien){k.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>k.classList.remove('weg')))}
+    else{k.classList.add('weg');setTimeout(()=>{if(k.classList.contains('weg'))k.hidden=true},calm.matches?0:300)}
+  });
+}));
+
+// ---- Verschijnen bij scrollen ----
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('zie');io.unobserve(x.target)}}),{rootMargin:'0px 0px -8% 0px'});
+document.querySelectorAll('[data-in]').forEach(n=>io.observe(n));
+
+// ---- Kijk binnen ----
+const kijk=$('#kijk'),spread=$('#spread');
+const slotSvg=()=>{const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 54 54');s.setAttribute('class','hang');s.setAttribute('aria-hidden','true');s.innerHTML='<path class="beugel" d="M17 25v-7a10 10 0 0 1 20 0v7" fill="none" stroke="currentColor" stroke-width="4.5" stroke-linecap="round"/><rect x="9" y="24" width="36" height="26" rx="6" fill="currentColor"/><circle cx="27" cy="35" r="3.5" fill="#ffd23f"/><path d="M27 37v6" stroke="#ffd23f" stroke-width="3" stroke-linecap="round"/>';return s};
+function toonKijk(b){
+  spread.replaceChildren();spread.style.setProperty('--kl',b.kl);
+  const l=e('div','blz'),r=e('div','blz');
+  const t=e('h4',null,'Inhoud');t.id='kijk-t';
+  const ol=e('ol','inh');b.inhoud.forEach(([n,p],i)=>{const li=e('li');li.append(e('span',null,(i+1)+'.'),e('span',null,n),e('span',null,p));ol.append(li)});
+  l.append(e('p','ov',b.titel),t,ol,e('span','nr','2'));
+  const ol2=e('ol','oef');b.oef.forEach(o=>{const li=e('li'),s=e('span',null,o);s.append(e('span','vak'));li.append(s);ol2.append(li)});
+  r.append(e('p','ov','Hoofdstuk 2'),e('h4',null,b.inhoud[1][0]),e('p','uitleg',b.uitleg),ol2,e('span','nr','3'));
+  const dicht=e('div','dicht'),inn=e('div','dicht-in');
+  const knop=e('button','btn','Ontgrendel voor '+euro(b.prijs));knop.type='button';knop.dataset.koop=b.id;
+  inn.append(slotSvg(),e('p',null,'Nog '+(b.blz-3)+' bladzijden achter slot'),knop,e('small',null,'Je krijgt het hele boek als PDF'));
+  r.append(dicht,inn);spread.append(l,r);
+  kijk.showModal();spread.scrollTop=0;
+}
+
+// ---- Bestellen ----
+const koop=$('#koop'),bform=$('#bform');let gekozen=null;
+function toonKoop(id){
+  const bundel=id==='bundel',b=bundel?BUNDEL:BOEKEN.find(x=>x.id===id);gekozen=b;
+  const links=$('#blinks');links.replaceChildren();
+  if(bundel){links.style.setProperty('--bg','#fff3c4');const m=e('div','mini');BOEKEN.forEach(x=>m.append(boek(x,true)));links.append(m)}
+  else{links.style.setProperty('--bg',b.bg);links.append(boek(b,true))}
+  $('#koop-t').textContent=b.titel;
+  $('#bwat').textContent=bundel?'Rekenen, Nederlands en Engels. Drie PDF’s, je bespaart '+euro(los-BUNDEL.prijs)+'.':b.niveau+' · '+b.blz+' bladzijden · PDF';
+  $('#btot').textContent=euro(b.prijs);
+  $('#bknop').textContent=b.betaallink?'Ga naar betalen':'Bestel via WhatsApp';
+  $('#buitleg').textContent=b.betaallink?'Je betaalt veilig online. Daarna krijg je de PDF in je mail.':'Je bericht staat klaar in WhatsApp. Je krijgt daarna een Tikkie, en na betaling de PDF in je mail.';
+  $('#bmsg').textContent='';
+  if(kijk.open)kijk.close();
+  koop.showModal();
+}
+bform.addEventListener('submit',ev=>{
+  ev.preventDefault();
+  const naam=$('#b-naam'),mail=$('#b-mail');
+  naam.setCustomValidity(naam.value.trim()?'':'Vul je naam in.');
+  if(!bform.reportValidity())return;
+  const b=gekozen;
+  if(b.betaallink){location.href=b.betaallink;return}
+  const tekst=`Hoi! Ik wil graag een oefenboek kopen.\n\n*Boek:* ${b.titel}\n*Prijs:* ${euro(b.prijs)}\n*Naam:* ${naam.value.trim()}\n*E-mail:* ${mail.value.trim()}\n\n(besteld via de website van Goedgeleerd)`;
+  window.open('https://wa.me/'+NUMMER+'?text='+encodeURIComponent(tekst),'_blank','noopener');
+  $('#bmsg').textContent='WhatsApp gaat open met je bestelling. Druk daar op verzenden, dan krijg je een Tikkie.';
+});
+
+document.addEventListener('click',ev=>{
+  const k=ev.target.closest('[data-kijk]'),c=ev.target.closest('[data-koop]'),s=ev.target.closest('[data-sluit]');
+  if(c)toonKoop(c.dataset.koop);else if(k)toonKijk(BOEKEN.find(b=>b.id===k.dataset.kijk));
+  if(s)s.closest('dialog').close();
+});
+// klik naast het venster sluit het
+for(const d of [kijk,koop])d.addEventListener('click',ev=>{if(ev.target===d)d.close()});
+}
+</script>
+</body>
+</html>
