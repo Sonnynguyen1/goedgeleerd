@@ -301,7 +301,11 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
         <button type="button" aria-pressed="false" data-f="rekenen" id="f-rek">Rekenen</button>
         <button type="button" aria-pressed="false" data-f="nederlands">Nederlands</button>
         <button type="button" aria-pressed="false" data-f="engels">Engels</button>
-        <button type="button" aria-pressed="false" data-f="zaak" id="f-zaak">Zaakvakken</button>
+        <button type="button" aria-pressed="false" data-f="wereld">Wereldoriëntatie</button>
+        <button type="button" aria-pressed="false" data-f="aardrijkskunde">Aardrijkskunde</button>
+        <button type="button" aria-pressed="false" data-f="geschiedenis">Geschiedenis</button>
+        <button type="button" aria-pressed="false" data-f="natuur">Natuur &amp; techniek</button>
+        <button type="button" aria-pressed="false" data-f="verkeer">Verkeer</button>
       </div>
     </div>
     <div class="rij" id="rij" aria-live="polite"></div>
@@ -594,14 +598,14 @@ schoolKnop.forEach(k=>k.addEventListener('click',()=>{
 niv.addEventListener('click',ev=>{const k=ev.target.closest('button');if(k)kiesNiveau(NIVEAUS.find(n=>n.id===k.dataset.n))});
 
 const rij=$('#rij');let filter='alle';
-const past=b=>filter==='alle'||b.vak===filter||(filter==='zaak'&&b.zaak);
+const past=b=>filter==='alle'||b.vak===filter;
 function kiesNiveau(n,nieuweSchool){
   niveau=n;history.replaceState(null,'','#'+n.id);
   toonNiveaus(n.school,nieuweSchool);
   boeken=Object.keys(VAKKEN).filter(v=>INHOUD[v][n.id]).map(v=>maakBoek(v,n));
   if(!boeken.some(past))document.querySelector('.filter [data-f=alle]').click();
-  document.querySelector('.filter [data-f=engels]').hidden=!boeken.some(b=>b.vak==='engels');
-  $('#f-zaak').hidden=!boeken.some(b=>b.zaak);
+  // alleen knoppen tonen voor vakken die er op dit niveau zijn
+  document.querySelectorAll('.filter [data-f]').forEach(k=>{if(k.dataset.f!=='alle')k.hidden=!boeken.some(b=>b.vak===k.dataset.f)});
   const ex=n.school==='ex';
   bundel=maakBundel('bundel',boeken.filter(b=>!b.zaak),n,ex?'Examenbundel '+(n.id==='ex-doorstroom'?'doorstroomtoets':n.kort):'Alle drie voor '+n.kort);
   zbundel=maakBundel('bundel-zaak',boeken.filter(b=>b.zaak),n,'Zaakvakken voor '+n.kort);
@@ -624,7 +628,7 @@ function kiesNiveau(n,nieuweSchool){
 }
 function toonKaarten(){
   rij.replaceChildren(...boeken.map((b,i)=>{
-    const k=e('article','kaart nieuw');k.dataset.vak=b.vak;if(b.zaak)k.dataset.zaak='';k.style.animationDelay=i*.09+'s';k.style.setProperty('--bg',b.bg);
+    const k=e('article','kaart nieuw');k.dataset.vak=b.vak;k.style.animationDelay=i*.09+'s';k.style.setProperty('--bg',b.bg);
     const lab=e('div','lab');if(b.ex)lab.append(e('span','examen',b.niv.id==='ex-doorstroom'?'Doorstroomtoets':'Eindexamen'));lab.append(e('span',null,b.vaknaam));if(b.niv.id!=='ex-doorstroom')lab.append(e('span',null,b.niveau));lab.append(e('span',null,b.blz+' bladzijden'));
     const ul=e('ul');b.punten.forEach(p=>ul.append(e('li',null,p)));
     const onder=e('div','onder'),pr=e('p','prijs',euro(b.prijs));pr.append(e('small',null,'PDF, direct te printen'));
@@ -645,7 +649,7 @@ const knoppen=[...document.querySelectorAll('.filter button')];
 knoppen.forEach(kn=>kn.addEventListener('click',()=>{
   filter=kn.dataset.f;knoppen.forEach(x=>x.setAttribute('aria-pressed',x===kn));
   [...rij.children].forEach(k=>{
-    const zien=filter==='alle'||k.dataset.vak===filter||(filter==='zaak'&&'zaak' in k.dataset);
+    const zien=filter==='alle'||k.dataset.vak===filter;
     if(zien){k.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>k.classList.remove('weg')))}
     else{k.classList.add('weg');setTimeout(()=>{if(k.classList.contains('weg'))k.hidden=true},calm.matches?0:300)}
   });
