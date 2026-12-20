@@ -349,3 +349,15 @@ eindtoets:[
 ]
 });
 })();
+
+/* Cito-training groep 8: eigen vragen in de stijl van de M8-toets. Geen echte Cito-vragen. */
+(()=>{const V=VIS;
+const T1=V.tekst('Moet de zomervakantie korter?','In Nederland duurt de zomervakantie zes weken. Sommige mensen vinden dat te lang. Leerlingen vergeten in die tijd veel van wat ze hebben geleerd, zeggen zij.','Anderen zijn het daar niet mee eens. Zij vinden dat kinderen juist tijd nodig hebben om uit te rusten en om andere dingen te leren, zoals zwemmen of samen spelen.','Wat vind jij?');
+LEERPAD.cito('groep-8',[
+ {titel:'M8-toets',items:[
+  {v:'35% van 240 = …',a:84},{v:'3/8 van 64 = …',a:24},{v:'Schaal 1 : 25.000. 8 cm op de kaart = … km',a:2,e:'km'},{v:'4.725 : 15 = …',a:315},
+  {v:'0,3 × 0,4 = …',a:.12},{v:'Een trein vertrekt om 13:48 en rijdt 1 uur en 25 minuten. Hoe laat komt hij aan?',a:'15:13'},{v:'Een recept voor 4 personen gebruikt 300 g bloem. Hoeveel bloem heb je nodig voor 10 personen?',a:750,e:'g'},
+  {v:'Welke uitkomst is het grootst?',k:['1/3 van 90','40% van 80','0,25 × 100'],a:1},
+  {v:'Hoeveel weken duurt de zomervakantie volgens de tekst?',b:T1,a:6,e:'weken',lezen:1},{v:'Wat is een argument vóór een kortere vakantie?',b:T1,k:['Kinderen hebben rust nodig.','Leerlingen vergeten veel van wat ze geleerd hebben.','Kinderen leren zwemmen.'],a:1,lezen:1},
+  {v:'Wat voor tekst is dit?',b:T1,k:['een tekst die twee meningen laat zien','een recept','een sprookje'],a:0,lezen:1},{v:'Waarom eindigt de tekst met een vraag?',b:T1,k:['De schrijver weet het antwoord niet.','De schrijver wil dat de lezer zelf nadenkt.','Het is een raadsel.'],a:1,lezen:1}]}
+]);})();

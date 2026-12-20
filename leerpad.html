@@ -159,6 +159,9 @@ button{font:inherit;color:inherit}
 .beeld table{border-collapse:collapse;margin:0 auto;font-size:17px}
 .beeld td,.beeld th{border:1.5px solid var(--line);padding:6px 14px;text-align:center}
 .beeld th{background:#f6f2e6;font-weight:600}
+.leestekst{text-align:left;max-width:620px;margin:0 auto;font-size:18px;line-height:1.6}
+.leestekst h3{font:400 26px/1.15 var(--serif);margin-bottom:10px}
+.leestekst p+p{margin-top:.7em}
 .tip{display:flex;gap:12px;align-items:flex-start;background:var(--soft);border-radius:14px;padding:14px 18px;margin:16px 0;font-size:17px}
 .tip b{flex:none;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--ink);color:var(--yel);padding:3px 8px;border-radius:6px;margin-top:2px}
 .antw{display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
@@ -276,12 +279,12 @@ button{font:inherit;color:inherit}
 // Alle niveaus. "plan" = hoofdstukken die nog komen (staan op slot op het pad).
 const NIVEAUS=[
   {id:'groep-1-2',naam:'Groep 1 en 2',school:'basis',kl:'#e2862b',tc:'#fde9d3',sub:'Tellen en vormen'},
-  {id:'groep-3',naam:'Groep 3',school:'basis',kl:'#d9472b',tc:'#fbe1da',sub:'Sommen tot 20'},
-  {id:'groep-4',naam:'Groep 4',school:'basis',kl:'#1a8f6a',tc:'#daf1e8',sub:'Tafels en klokkijken'},
-  {id:'groep-5',naam:'Groep 5',school:'basis',kl:'#0f7fa8',tc:'#d8eef6',sub:'Alle tafels en meten'},
-  {id:'groep-6',naam:'Groep 6',school:'basis',kl:'#8a3ffc',tc:'#ece2fe',sub:'Breuken en kommagetallen'},
-  {id:'groep-7',naam:'Groep 7',school:'basis',kl:'#c2297a',tc:'#f8dcea',sub:'Procenten en verhoudingen'},
-  {id:'groep-8',naam:'Groep 8',school:'basis',kl:'#2340d0',tc:'#e7ebfb',sub:'Rekenmeester: klaar voor de brugklas'},
+  {id:'groep-3',cito:1,naam:'Groep 3',school:'basis',kl:'#d9472b',tc:'#fbe1da',sub:'Sommen tot 20'},
+  {id:'groep-4',cito:1,naam:'Groep 4',school:'basis',kl:'#1a8f6a',tc:'#daf1e8',sub:'Tafels en klokkijken'},
+  {id:'groep-5',cito:1,naam:'Groep 5',school:'basis',kl:'#0f7fa8',tc:'#d8eef6',sub:'Alle tafels en meten'},
+  {id:'groep-6',cito:1,naam:'Groep 6',school:'basis',kl:'#8a3ffc',tc:'#ece2fe',sub:'Breuken en kommagetallen'},
+  {id:'groep-7',cito:1,naam:'Groep 7',school:'basis',kl:'#c2297a',tc:'#f8dcea',sub:'Procenten en verhoudingen'},
+  {id:'groep-8',cito:1,naam:'Groep 8',school:'basis',kl:'#2340d0',tc:'#e7ebfb',sub:'Rekenmeester: klaar voor de brugklas'},
   {id:'vmbo-b',naam:'vmbo basis',school:'vo',kl:'#d9472b',tc:'#fbe1da',sub:'Rekenen in het dagelijks leven'},
   {id:'vmbo-k',naam:'vmbo kader',school:'vo',kl:'#1a8f6a',tc:'#daf1e8',sub:'Getallen en verhoudingen'},
   {id:'vmbo-gt',naam:'vmbo gt / mavo',school:'vo',kl:'#0f7fa8',tc:'#d8eef6',sub:'Algebra: de start'},
@@ -309,7 +312,8 @@ const SOORT={
   foutenmaker:{naam:'Foutenmaker',ic:'i-fout',wat:'Vind en verbeter de fouten'},
   kampioen:{naam:'Rekenkampioen',ic:'i-kroon',wat:'De moeilijkste puzzels'},
   toets:{naam:'Eindtoets',ic:'i-toets',wat:'Alles door elkaar, zelfstandig'},
-  diploma:{naam:'Diploma',ic:'i-diploma',wat:'Haal je diploma op'}
+  diploma:{naam:'Diploma',ic:'i-diploma',wat:'Haal je diploma op'},
+  cito:{naam:'Cito-training',ic:'i-toets',wat:'Oefentoets in Cito-stijl'}
 };
 
 /* ---------- opslag ---------- */
@@ -387,12 +391,13 @@ const VIS={
   rooster(px,py){let s='';for(let i=0;i<=5;i++){s+=`<line x1="${40+i*36}" y1="20" x2="${40+i*36}" y2="200" stroke="#d9d1bb"/><line x1="40" y1="${200-i*36}" x2="220" y2="${200-i*36}" stroke="#d9d1bb"/><text x="${40+i*36}" y="220" font-size="13" text-anchor="middle">${i}</text>`;if(i)s+=`<text x="30" y="${205-i*36}" font-size="13" text-anchor="end">${i}</text>`}return `<svg viewBox="0 0 250 230" width="250">${s}<line x1="40" y1="200" x2="230" y2="200" stroke="#1f1c14" stroke-width="2"/><line x1="40" y1="200" x2="40" y2="12" stroke="#1f1c14" stroke-width="2"/><text x="236" y="205" font-size="14">x</text><text x="36" y="10" font-size="14">y</text><circle cx="${40+px*36}" cy="${200-py*36}" r="8" fill="#8a3ffc"/><text x="${50+px*36}" y="${192-py*36}" font-size="15" font-weight="700">P</text></svg>`},
   rechthoek(l,b,el){return `<svg viewBox="0 0 300 170" width="300"><rect x="40" y="20" width="220" height="110" fill="#daf1e8" stroke="#1a8f6a" stroke-width="2.5"/><text x="150" y="155" font-size="16" text-anchor="middle" font-weight="600">${l} ${el||'m'}</text><text x="30" y="80" font-size="16" text-anchor="end" font-weight="600">${b} ${el||'m'}</text></svg>`},
   klok(u,m){const a1=(u%12+m/60)*30*Math.PI/180,a2=m*6*Math.PI/180;let s='';for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;s+=`<text x="${100+72*Math.sin(a)}" y="${106-72*Math.cos(a)}" font-size="17" text-anchor="middle">${i}</text>`}return `<svg viewBox="0 0 200 200" width="180"><circle cx="100" cy="100" r="92" fill="#fff" stroke="#1f1c14" stroke-width="4"/>${s}<line x1="100" y1="100" x2="${100+45*Math.sin(a1)}" y2="${100-45*Math.cos(a1)}" stroke="#1f1c14" stroke-width="7" stroke-linecap="round"/><line x1="100" y1="100" x2="${100+70*Math.sin(a2)}" y2="${100-70*Math.cos(a2)}" stroke="#d9472b" stroke-width="4" stroke-linecap="round"/><circle cx="100" cy="100" r="6"/></svg>`},
+  tekst(titel,...alineas){return `<article class="leestekst"><h3>${esc(titel)}</h3>${alineas.map(a=>'<p>'+esc(a)+'</p>').join('')}</article>`},
   balans(l,r){return `<svg viewBox="0 0 420 150" width="420"><path d="M210 40V130M150 140h120" stroke="#1f1c14" stroke-width="4" stroke-linecap="round"/><path d="M40 40h340" stroke="#1f1c14" stroke-width="4"/><path d="M40 40l-30 40h60zM380 40l-30 40h60z" fill="#e7ebfb" stroke="#1f1c14" stroke-width="2"/><text x="40" y="110" font-size="20" text-anchor="middle" font-weight="600">${esc(l)}</text><text x="380" y="110" font-size="20" text-anchor="middle" font-weight="600">${esc(r)}</text></svg>`}
 };
 
 /* ---------- lesstof laden ---------- */
 const STOF={};
-window.LEERPAD={voegToe(n){STOF[n.id]=n}};
+window.LEERPAD={voegToe(n){STOF[n.id]=n},cito(id,toetsen){STOF[id].cito=toetsen}};
 function laadStof(id){
   if(STOF[id])return Promise.resolve(STOF[id]);
   return new Promise((ok,nee)=>{const s=document.createElement('script');s.src='/leerstof/'+id+'.js?v=1';s.onload=()=>STOF[id]?ok(STOF[id]):nee();s.onerror=nee;document.head.append(s)});
@@ -406,10 +411,11 @@ function stappen(n){
   if(x.kampioen)r.push({key:'x-kampioen',soort:'kampioen',extra:1,baas:1});
   (n.eindtoets||[]).forEach((d,i)=>r.push({key:'toets-'+(i+1),soort:'toets',deel:d,di:i,extra:1,baas:i===n.eindtoets.length-1}));
   if(n.eindtoets)r.push({key:'diploma',soort:'diploma',extra:1});
+  (n.cito||[]).forEach((d,i)=>r.push({key:'cito-'+(i+1),soort:'cito',deel:d,ci:i,cito:1}));
   return r;
 }
 function isOpen(n,lijst,i){
-  if(S.demo||i===0)return true;
+  if(S.demo||i===0||lijst[i].cito)return true;
   const ns=nivS(n.id).stap,st=lijst[i];
   if(ns[lijst[i-1].key])return true;
   if(st.soort==='leren'&&st.hi>0){const vorige=lijst.find(x=>x.hi===st.hi-1&&x.soort==='oefenen');return !!(vorige&&ns[vorige.key])}
@@ -453,7 +459,7 @@ function startScherm(){
     tegels.replaceChildren(...NIVEAUS.filter(n=>n.school===s).map(n=>{
       const ns=S.niv[n.id],klaar=ns?Object.keys(ns.stap).length:0;
       return h('a',{class:'tegel',href:'#'+n.id,style:'--tc:'+n.tc},
-        n.id==='groep-8'?h('span',{class:'vol'},'Compleet pad'):h('span',{class:'vol b'},'Eerste hoofdstuk'),
+        h('span',{style:'display:flex;gap:6px;flex-wrap:wrap'},n.id==='groep-8'?h('span',{class:'vol'},'Compleet pad'):h('span',{class:'vol b'},'Eerste hoofdstuk'),n.cito?h('span',{class:'vol',style:'background:#b86a00;color:#fff'},'Cito-training'):null),
         h('span',{class:'t'},n.naam),h('span',{class:'s'},n.sub),
         h('span',{class:'n'},klaar?klaar+' stappen gedaan':'Nog niet begonnen'),
         h('span',{class:'balk',html:`<i style="width:${Math.min(100,klaar*3)}%;background:${n.kl}"></i>`}));
@@ -468,7 +474,8 @@ function startScherm(){
         h('ol',{class:'stappen3'},
           h('li',{},h('b',{},'1'),h('span',{},h('strong',{},'Leren'),'Uitleg en voorbeelden. Je vult de stappen zelf in, met hints.')),
           h('li',{},h('b',{},'2'),h('span',{},h('strong',{},'Oefenen'),'Zelf aan de slag. Eerst de basis, daarna moeilijker.')),
-          h('li',{},h('b',{},'3'),h('span',{},h('strong',{},'Toepassen'),'Echte situaties, de Foutenmaker en een Rekenkampioen-puzzel.')))),
+          h('li',{},h('b',{},'3'),h('span',{},h('strong',{},'Toepassen'),'Echte situaties, de Foutenmaker en een Rekenkampioen-puzzel.'))),
+        h('p',{class:'sub',style:'font-size:17px'},'Groep 3 tot en met 8 hebben ook Cito-training: oefentoetsen rekenen en begrijpend lezen in de stijl van de M- en E-toetsen.')),
       h('div',{class:'speler'},
         h('label',{for:'naam'},'Hoe heet je?'),naam,
         h('div',{class:'rang',html:schild(S.xp)+`<div><b>${esc(r.naam)}</b><small>${nl(S.xp)} punten${r.tot?' · nog '+nl(r.tot-S.xp)+' tot '+esc(r.volgende):''}</small></div>`}),
@@ -486,16 +493,18 @@ function padScherm(niv,n){
   const ns=nivS(n.id),lijst=stappen(n);
   const gedaan=lijst.filter(s=>ns.stap[s.key]).length,ster=lijst.reduce((t,s)=>t+(ns.stap[s.key]?.ster||0),0);
   const pad=h('div',{class:'pad',id:'pad'});
-  let huidig=lijst.findIndex((s,i)=>!ns.stap[s.key]&&isOpen(n,lijst,i));
+  let huidig=lijst.findIndex((s,i)=>!s.cito&&!ns.stap[s.key]&&isOpen(n,lijst,i));
   let vorigeHf=null,teller=0;
   const xs=[0,70,110,70,0,-70,-110,-70];
   lijst.forEach((st,i)=>{
     if(st.hf&&st.hf!==vorigeHf){vorigeHf=st.hf;const d=n.domeinen[st.hf.d];const gv=ns.gevoel[st.hf.id];
       pad.append(h('div',{class:'hfd',style:'--hc:'+(d?d.kl:niv.kl)},h('small',{},(d?d.naam+' · ':'')+'Hoofdstuk '+(st.hi+1)),h('b',{},st.hf.titel),gv!=null?h('span',{class:'gevoel'},'Mijn gevoel: '+GEVOEL[gv]):null))}
+    if(st.cito&&!(lijst[i-1]||{}).cito)pad.append(h('div',{class:'hfd',style:'--hc:#b86a00'},h('small',{},'Altijd open'),h('b',{},'Cito-training'),h('span',{class:'klein',style:'display:block;margin-top:4px'},n.citoUitleg||'Eigen oefenvragen in de stijl van de M- en E-toetsen. Geen officiële Cito-toets.')));
     if(st.extra&&lijst[i-1]&&!lijst[i-1].extra)pad.append(h('div',{class:'hfd',style:'--hc:'+niv.kl},h('small',{},'Extra uitdaging en terugblik'),h('b',{},'Laat zien wat je kunt')));
     const open=isOpen(n,lijst,i),uit=ns.stap[st.key],so=SOORT[st.soort];
-    const kl=st.hf?(n.domeinen[st.hf.d]||{}).kl||niv.kl:st.soort==='foutenmaker'?'#d9472b':st.soort==='kampioen'?'#e2862b':niv.kl;
-    const titel=st.soort==='toets'?'Eindtoets '+(st.di+1)+': '+st.deel.titel:so.naam;
+    let kl=st.hf?(n.domeinen[st.hf.d]||{}).kl||niv.kl:st.soort==='foutenmaker'?'#d9472b':st.soort==='kampioen'?'#e2862b':niv.kl;
+    const titel=st.soort==='toets'?'Eindtoets '+(st.di+1)+': '+st.deel.titel:st.soort==='cito'?st.deel.titel:so.naam;
+    if(st.cito)kl='#b86a00';
     const k=h('div',{class:'knoop'+(open?'':' dicht')+(i===huidig?' nu':'')+(st.baas?' baas':''),style:'--x:'+xs[teller++%8]+'px;--kc:'+kl,'data-i':i},
       i===huidig?h('span',{class:'start'},gedaan?'Verder':'Start'):null,
       h('button',{type:'button','aria-label':titel+(open?'':' (op slot)'),html:ic(open?so.ic:'i-slot'),onclick:()=>{if(!open){toast('Maak eerst de stap ervoor af');return}location.hash=niv.id+'/'+st.key}}),
@@ -549,6 +558,7 @@ function speel(niv,n,st){
   else if(st.soort==='kampioen'){n.extra.kampioen.forEach(it=>k.push({t:'vraag',it,label:'Rekenkampioen',kamp:true,zelf:true}))}
   else if(st.soort==='toets'){st.deel.items.forEach(it=>k.push({t:'vraag',it,label:'Eindtoets '+(st.di+1),toets:true,zelf:true}))}
   else if(st.soort==='diploma'){k.push({t:'diploma'})}
+  else if(st.soort==='cito'){st.deel.items.forEach(it=>k.push({t:'vraag',it,label:st.deel.titel+(it.lezen?' · Begrijpend lezen':' · Rekenen'),toets:true,zelf:true}))}
 
   const top=h('div',{class:'top'},h('button',{class:'x',type:'button','aria-label':'Stoppen',onclick:()=>{location.hash=niv.id}},'×'),h('div',{class:'voortgang',html:'<i></i>'}),h('div',{class:'punten',html:'<i>XP</i><span>0</span>'}));
   const midden=h('div',{class:'midden'}),onder=h('div',{class:'onder'}),bericht=h('div',{class:'bericht',role:'status','aria-live':'polite'}),knop=h('button',{class:'btn',type:'button'});
@@ -690,7 +700,7 @@ function uitslag(){
   const {niv,n,st}=spel,ns=nivS(n.id),nieuw=[];
   const tot=spel.vragen,pct=tot?spel.goed/tot:1;
   let ster=st.soort==='leren'?3:pct>=.9?3:pct>=.7?2:1;
-  if(st.soort==='toets')ster=pct>=.85?3:pct>=.65?2:1;
+  if(st.soort==='toets'||st.soort==='cito')ster=pct>=.85?3:pct>=.65?2:1;
   const bonus=ster*10;
   const oud=ns.stap[st.key];
   ns.stap[st.key]={ster:Math.max(ster,oud?.ster||0),xp:spel.xp,op:vandaag()};
@@ -708,11 +718,11 @@ function uitslag(){
   bewaar();
   const volg=lijst.findIndex(s=>s.key===st.key)+1,vs=lijst[volg];
   const m=spel.el.querySelector('.midden');meld('');
-  const kop=st.soort==='leren'?'Uitleg klaar!':ster===3?'Fantastisch!':ster===2?'Goed gedaan!':'Afgerond!';
+  const kop=st.soort==='cito'?'Oefentoets klaar!':st.soort==='leren'?'Uitleg klaar!':ster===3?'Fantastisch!':ster===2?'Goed gedaan!':'Afgerond!';
   const kaart=h('div',{class:'kaartje uitslag'},
     h('div',{class:'grootster',html:[0,1,2].map(i=>`<svg class="${i<ster?'aan':''}" aria-hidden="true"><use href="#i-ster"/></svg>`).join('')}),
     h('h2',{},kop),
-    h('p',{class:'doel'},st.soort==='leren'?'Je hebt de uitleg gezien en zelf geprobeerd. Nu ga je zelf oefenen.':ster<3?'Wil je drie sterren? Je kunt deze stap altijd opnieuw doen.':'Alles in één keer goed. Je bent er klaar voor.'),
+    h('p',{class:'doel'},st.soort==='leren'?'Je hebt de uitleg gezien en zelf geprobeerd. Nu ga je zelf oefenen.':st.soort==='cito'?'Je had '+spel.goed+' van de '+tot+' vragen goed. Oefen de onderwerpen die nog lastig zijn op het pad.':ster<3?'Wil je drie sterren? Je kunt deze stap altijd opnieuw doen.':'Alles in één keer goed. Je bent er klaar voor.'),
     h('div',{class:'tal'},h('div',{},h('b',{},'+'+spel.xp),h('small',{},'punten')),tot&&st.soort!=='leren'?h('div',{},h('b',{},spel.goed+'/'+tot),h('small',{},'in één keer goed')):null,h('div',{},h('b',{},rang(S.xp).naam),h('small',{},'jouw rang'))),
     ...nieuw.map(b=>h('div',{class:'nieuwbadge',html:badgeHtml(b,true)+`<div><b>Nieuwe badge: ${esc(b.naam)}</b><small>${esc(b.wat)}</small></div>`}))
   );
@@ -722,7 +732,8 @@ function uitslag(){
   }
   m.replaceChildren(kaart);
   spel.el.querySelector('.voortgang i').style.width='100%';
-  const b=knopZet(vs&&isOpen(n,lijst,volg)?'Volgende stap':'Terug naar het pad','ok',()=>{location.hash=vs&&isOpen(n,lijst,volg)?niv.id+'/'+vs.key:niv.id});
+  const verderOk=vs&&isOpen(n,lijst,volg)&&!(vs.cito&&!st.cito);
+  const b=knopZet(verderOk?'Volgende stap':'Terug naar het pad','ok',()=>{location.hash=verderOk?niv.id+'/'+vs.key:niv.id});
   b.focus({preventScroll:true});
   meld('goed',ster===3?'Drie sterren!':'Stap afgerond','');
 }
