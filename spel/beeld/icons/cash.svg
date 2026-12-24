@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="80" height="72" viewBox="0 0 80 72">
+ <defs>
+  <linearGradient id="paper" x2=".3" y2="1"><stop stop-color="#68e697"/><stop offset="1" stop-color="#19ad76"/></linearGradient>
+  <linearGradient id="metal" x2="0" y2="1"><stop stop-color="#fff185"/><stop offset="1" stop-color="#ffb528"/></linearGradient>
+ </defs>
+ <g stroke-linejoin="round" stroke-linecap="round">
+  <path d="M8 16L64 6l10 36-54 15z" fill="#1e9669" stroke="#074d46" stroke-width="7"/>
+  <rect x="7" y="21" width="62" height="39" rx="6" fill="#108563" stroke="#074d46" stroke-width="5"/>
+  <rect x="5" y="16" width="64" height="38" rx="5" fill="url(#paper)" stroke="#074d46" stroke-width="4"/>
+  <path d="M18 22h39q0 6 6 6v14q-6 0-6 6H18q0-6-7-6V28q7 0 7-6Z" fill="#13875a" stroke="#baf9ad" stroke-width="2.8"/>
+  <circle cx="32" cy="35" r="9.5" fill="#8ce789"/>
+  <circle cx="19" cy="35" r="2.6" fill="#d4ffa9"/>
+  <circle cx="58" cy="49" r="18" fill="#d88711" stroke="#094a3e" stroke-width="4"/>
+  <circle cx="58" cy="46" r="17" fill="url(#metal)" stroke="#FFF5B2" stroke-width="2"/>
+  <path d="M65 38c-12-8-17 20 0 16M48 44h13m-13 5h11" fill="none" stroke="#994815" stroke-width="4.3"/>
+  <path d="M66 3l2.6 7.3L76 13l-7.4 2.6L66 23l-2.7-7.4L56 13l7.3-2.7z" fill="#fffed5"/>
+ </g>
+</svg>

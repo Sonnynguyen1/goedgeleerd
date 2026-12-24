@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Oefenboeken rekenen, Nederlands en Engels | Goedgeleerd</title>
-<meta name="description" content="Oefenboeken van Goedgeleerd voor rekenen, Nederlands en Engels, voor groep 1 t/m 8, vmbo, havo en vwo, plus examentraining en de doorstroomtoets. Uitleg in gewone taal, veel oefeningen en alle antwoorden. Als PDF, om thuis te printen.">
+<title>Oefenboeken rekenen, Nederlands, Engels en zaakvakken | Goedgeleerd</title>
+<meta name="description" content="Oefenboeken van Goedgeleerd voor rekenen, Nederlands en Engels, voor groep 1 t/m 8, vmbo, havo en vwo, plus examentraining en de doorstroomtoets. Voor de basisschool ook aardrijkskunde, geschiedenis, natuur en techniek en verkeer. Uitleg in gewone taal, veel oefeningen en alle antwoorden. Als PDF, om thuis te printen.">
 <link rel="canonical" href="https://goedgeleerd.pages.dev/oefenboeken">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -12,11 +12,24 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="Goedgeleerd">
-<meta property="og:title" content="Oefenboeken rekenen, Nederlands en Engels">
+<meta property="og:title" content="Oefenboeken rekenen, Nederlands, Engels en zaakvakken">
 <meta property="og:description" content="Uitleg in gewone taal, veel oefeningen en alle antwoorden. Als PDF, om thuis te printen.">
 <meta property="og:url" content="https://goedgeleerd.pages.dev/oefenboeken">
-<meta property="og:image" content="https://goedgeleerd.pages.dev/og.png">
+<meta property="og:image" content="https://goedgeleerd.pages.dev/og-oefenboeken.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Oefenboeken die het wél uitleggen: rekenen, Nederlands en Engels, van groep 1 tot het vwo">
 <meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+{"@type":"CollectionPage","@id":"https://goedgeleerd.pages.dev/oefenboeken#pagina","url":"https://goedgeleerd.pages.dev/oefenboeken","name":"Oefenboeken van Goedgeleerd","description":"Oefenboeken als PDF voor groep 1 t/m 8, vmbo, havo en vwo, plus examentraining en de doorstroomtoets. Uitleg in gewone taal, veel oefeningen en alle antwoorden.","inLanguage":"nl-NL","image":"https://goedgeleerd.pages.dev/og-oefenboeken.png","isPartOf":{"@type":"WebSite","@id":"https://goedgeleerd.pages.dev/#website","url":"https://goedgeleerd.pages.dev/","name":"Goedgeleerd"},"publisher":{"@type":"Organization","@id":"https://goedgeleerd.pages.dev/#bedrijf","name":"Goedgeleerd","url":"https://goedgeleerd.pages.dev/"},"breadcrumb":{"@id":"https://goedgeleerd.pages.dev/oefenboeken#kruimels"},
+"about":[{"@type":"Thing","name":"Rekenen"},{"@type":"Thing","name":"Nederlands"},{"@type":"Thing","name":"Engels"},{"@type":"Thing","name":"Examentraining"},{"@type":"Thing","name":"Doorstroomtoets"}],
+"audience":{"@type":"EducationalAudience","educationalRole":"student"}},
+{"@type":"BreadcrumbList","@id":"https://goedgeleerd.pages.dev/oefenboeken#kruimels","itemListElement":[
+{"@type":"ListItem","position":1,"name":"Goedgeleerd","item":"https://goedgeleerd.pages.dev/"},
+{"@type":"ListItem","position":2,"name":"Oefenboeken","item":"https://goedgeleerd.pages.dev/oefenboeken"}]}
+]}
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -132,6 +145,8 @@ h3{font:400 clamp(22px,2vw,28px)/1.15 var(--serif)}
 .bundel .prijs s{font:500 20px "Instrument Sans",sans-serif;opacity:.6;color:var(--paper);margin-right:10px}
 .bundel .btn{background:var(--yel);color:var(--ink);margin-top:14px}
 .bundel .btn:hover{background:#fff}
+.bundel.zaak{margin-top:16px;background:#2e5d3f}
+.bundel[hidden]{display:none}
 .bundel .glans{position:absolute;inset:-50% auto -50% -30%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);transform:skewX(-20deg);animation:glans 5s ease-in-out 1s infinite}
 @keyframes glans{0%{left:-30%}40%,100%{left:130%}}
 
@@ -263,7 +278,7 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
 <header class="nav">
   <a class="brand" href="/">Goedgeleerd</a>
   <nav aria-label="Hoofdmenu">
-    <a href="/#vakken">Vakken</a><a href="/#tarieven">Bijles</a><a class="on" href="/oefenboeken" aria-current="page">Oefenboeken</a><a href="/leerpad">Leerpad</a><a href="/#reviews">Reviews</a><a class="cta" href="/#aanvraag">Plan een kennismaking</a>
+    <a href="/#vakken">Vakken</a><a href="/#tarieven">Bijles</a><a class="on" href="/oefenboeken" aria-current="page">Oefenboeken</a><a href="/rekenwereld">RekenWereld</a><a href="/leerpad">Leerpad</a><a href="/#reviews">Reviews</a><a class="cta" href="/#aanvraag">Plan een kennismaking</a>
   </nav>
 </header>
 
@@ -299,6 +314,11 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
         <button type="button" aria-pressed="false" data-f="rekenen" id="f-rek">Rekenen</button>
         <button type="button" aria-pressed="false" data-f="nederlands">Nederlands</button>
         <button type="button" aria-pressed="false" data-f="engels">Engels</button>
+        <button type="button" aria-pressed="false" data-f="wereld">Wereldoriëntatie</button>
+        <button type="button" aria-pressed="false" data-f="aardrijkskunde">Aardrijkskunde</button>
+        <button type="button" aria-pressed="false" data-f="geschiedenis">Geschiedenis</button>
+        <button type="button" aria-pressed="false" data-f="natuur">Natuur &amp; techniek</button>
+        <button type="button" aria-pressed="false" data-f="verkeer">Verkeer</button>
       </div>
     </div>
     <div class="rij" id="rij" aria-live="polite"></div>
@@ -311,6 +331,15 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
         <button class="btn" type="button" data-koop="bundel">Koop de bundel</button>
       </div>
       <p class="prijs" id="bprijs"></p>
+    </div>
+    <div class="bundel zaak" id="zbundel" data-in>
+      <span class="glans" aria-hidden="true"></span>
+      <div>
+        <h3 id="ztitel">Alle zaakvakken</h3>
+        <p id="ztekst"></p>
+        <button class="btn" type="button" data-koop="bundel-zaak">Koop de zaakvakkenbundel</button>
+      </div>
+      <p class="prijs" id="zprijs"></p>
     </div>
   </div>
 </section>
@@ -331,7 +360,8 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
     <h2 data-in>Vragen over de boeken</h2>
     <div class="faq" data-in>
       <details><summary>Is het een papieren boek?</summary><p>Nee, je krijgt een PDF. Die kun je printen of op een tablet gebruiken. Zo is hij meteen bij je en kun je oefeningen opnieuw printen.</p></details>
-      <details><summary>Voor welk niveau zijn de boeken?</summary><p>Er is een boek voor elke groep van de basisschool, en voor vmbo basis, kader, gt, havo en vwo in de onderbouw. Voor groep 8 en de examenklas is er ook examentraining. Kies bovenaan je niveau. Twijfel je? Stuur een berichtje, dan denk ik mee.</p></details>
+      <details><summary>Voor welk niveau zijn de boeken?</summary><p>Er is een boek voor elke groep van de basisschool, en voor vmbo basis, kader, gt, havo en vwo in de onderbouw. Op de basisschool zijn er ook boeken voor de zaakvakken: wereldoriëntatie in groep 1 t/m 4, aardrijkskunde, geschiedenis en natuur en techniek in groep 5 t/m 8, en verkeer in groep 4 t/m 8. Voor groep 8 en de examenklas is er ook examentraining. Kies bovenaan je niveau. Twijfel je? Stuur een berichtje, dan denk ik mee.</p></details>
+      <details><summary>Wat zit er in de zaakvakkenboeken?</summary><p>Wat je kind in die groep moet weten, volgens de kerndoelen voor de basisschool: kaarten en topografie, de tijdvakken van de geschiedenis, proefjes en techniek, en de verkeersregels. Elk jaar hoort er topografie bij. Bij verkeer in groep 7 hoort een proefexamen voor het verkeersexamen.</p></details>
       <details><summary>Zitten de antwoorden erbij?</summary><p>Ja, achterin elk boek staan alle antwoorden, met bij de lastige opgaven een korte uitleg waarom.</p></details>
       <details><summary>Heb ik bijles nodig om het boek te gebruiken?</summary><p>Nee. De boeken zijn gemaakt om zelf mee te werken. Volg je ook bijles? Dan gebruiken we het boek in de les.</p></details>
       <details><summary>Zijn dit de echte examens?</summary><p>Nee. De examentraining is opgebouwd zoals de echte centrale examens en de doorstroomtoets, met dezelfde soort vragen. De opgaven zijn zelf geschreven. Oude examens oefen je er gratis naast op examenblad.nl.</p></details>
@@ -342,7 +372,7 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
 </section>
 </main>
 
-<footer class="ft"><div class="wrap"><span>© 2026 Goedgeleerd · <a href="mailto:sonnyn175@gmail.com">sonnyn175@gmail.com</a></span><nav aria-label="Voettekst"><a href="/">Bijles</a><a href="#boeken">Oefenboeken</a><a href="/#aanvraag">Plan een kennismaking</a></nav></div></footer>
+<footer class="ft"><div class="wrap"><span>© 2026 Goedgeleerd · <a href="mailto:sonnyn175@gmail.com">sonnyn175@gmail.com</a></span><nav aria-label="Voettekst"><a href="/">Bijles</a><a href="#boeken">Oefenboeken</a><a href="/rekenwereld">RekenWereld</a><a href="/#aanvraag">Plan een kennismaking</a></nav></div></footer>
 
 <dialog id="kijk" aria-labelledby="kijk-t">
   <button class="sluit" type="button" aria-label="Sluiten" data-sluit>×</button>
@@ -404,7 +434,13 @@ const NIVEAUS=[
 const VAKKEN={
   rekenen:{naam:'Rekenen',vo:'Wiskunde',kl:'#2340d0',kt:'#fffefb',bg:'#e7ebfb'},
   nederlands:{naam:'Nederlands',kl:'#d9472b',kt:'#fffefb',bg:'#fbe6df'},
-  engels:{naam:'Engels',kl:'#1f1c14',kt:'#ffd23f',bg:'#fff3c4'}
+  engels:{naam:'Engels',kl:'#1f1c14',kt:'#ffd23f',bg:'#fff3c4'},
+  // Zaakvakken: alleen op de basisschool
+  wereld:{naam:'Wereldoriëntatie',kl:'#6a4bc4',kt:'#fffefb',bg:'#ece7fa',zaak:true},
+  aardrijkskunde:{naam:'Aardrijkskunde',kl:'#2e7d4f',kt:'#fffefb',bg:'#e2f1e7',zaak:true},
+  geschiedenis:{naam:'Geschiedenis',kl:'#7b4a2a',kt:'#fffefb',bg:'#f3e8dc',zaak:true},
+  natuur:{naam:'Natuur & techniek',kl:'#0e6f86',kt:'#fffefb',bg:'#dcf0f5',zaak:true},
+  verkeer:{naam:'Verkeer',kl:'#f28c28',kt:'#1f1c14',bg:'#fde9d4',zaak:true}
 };
 // Per vak en niveau: titel | teken op de kaft | uitleg | hoofdstukken (;) | voorbeeldopgaven (;)
 // Dit is een eerste opzet: pas het gerust aan zodra de boeken af zijn.
@@ -450,6 +486,39 @@ const INHOUD={
   'vmbo-gt':'Tenses made easy|was|Past simple voor iets dat klaar is. Present perfect als het nu nog belangrijk is.|Past simple;Present perfect;Future: will en going to;Past continuous;Reading skills;Antwoorden|I ___ (live) here since 2020.;Tomorrow it ___ (rain).;While I ___ (walk), it started to rain.;Have you ever ___ (be) to London?;Next week I’m ___ (visit) my aunt.',
   'havo':'Reading and writing|Rd|Bij leesvragen staat het antwoord bijna altijd net voor of na het woord uit de vraag.|Skimming and scanning;Signal words;Formal letters and e-mails;Conditionals;Passive voice;Antwoorden|If I ___ (have) time, I would help.;Maak passief: They built the bridge in 1990.;Wat betekent “however”?;Begin a formal e-mail.;Skim: what is the text about?',
   'vwo':'Advanced grammar|if|Bij de third conditional kijk je terug: If I had known, I would have come.|Conditionals 1, 2 en 3;Reported speech;Passive voice;Gerund or infinitive;Relative clauses;Antwoorden|If she ___ (study), she would have passed.;Reported: “I am tired,” he said.;I enjoy ___ (read).;The man ___ lives next door is a pilot.;The letter ___ (write) by my uncle.'
+ },
+ // Zaakvakken voor de basisschool, naar de kerndoelen "Oriëntatie op jezelf en de wereld" (SLO),
+ // de nieuwe kerndoelen Mens en Maatschappij en Mens en Natuur, en de tien tijdvakken.
+ // Groep 1 t/m 4 krijgen één boek wereldoriëntatie, vanaf groep 5 een boek per vak.
+ wereld:{
+  'groep-1-2':'De wereld om je heen|Zon|Kijk goed om je heen en vertel wat je ziet. Zo leer je de wereld kennen.|Mijn lichaam en mijn zintuigen;Gezond eten en slapen;Seizoenen en het weer;Dieren en hun jongen;Planten en bloemen;Mijn huis en mijn straat;Veilig over straat;Vroeger en nu;Antwoorden|Welk seizoen komt na de winter?;Hoe heet het jong van een koe?;Waarmee hoor je: je oren of je ogen?;Wat trek je aan als het sneeuwt?;Waar wacht je voordat je oversteekt?',
+  'groep-3':'Ontdek je buurt|Waar?|Een plattegrond is een tekening van bovenaf. Alsof je een vogel bent die naar beneden kijkt.|Plattegronden;Mijn buurt;Werken in de buurt;Planten en zaadjes;Dag en nacht;IJs, water en damp;Veilig naar school;Vroeger en nu;Antwoorden|Teken je kamer van bovenaf.;Noem twee gebouwen in jouw buurt.;Wat heeft een zaadje nodig om te groeien?;Waarom is het ’s nachts donker?;Wat gebeurt er met ijs in de zon?',
+  'groep-4':'Hoe werkt de wereld?|Hoe?|Een tijdlijn lees je van links naar rechts: links is vroeger, rechts is nu.|Tijdlijnen en mijn familie;Kompas en windrichtingen;Je lichaam en gezond leven;Dieren en waar ze wonen;Van rups tot vlinder;Magneten;Afval scheiden;Feesten en geloven;Antwoorden|Wat komt eerst: ridders of auto’s?;Waar komt de zon op: in het oosten of het westen?;Wat komt na de rups: de pop of het ei?;Trekt een magneet een houten lepel aan?;In welke bak gaat een leeg melkpak?'
+ },
+ aardrijkskunde:{
+  'groep-5':'Nederland in kaart|N|Op een kaart is het noorden bijna altijd boven. Noord boven, zuid onder, west links en oost rechts.|Kaart, legenda en plattegrond;Windrichtingen;Je eigen woonplaats;Wonen en werken;Stad en platteland;Water in Nederland;Topografie: de twaalf provincies;Antwoorden|Welke windrichting ligt tegenover west?;Wat staat er in een legenda?;Noem drie provincies.;Wat is de hoofdstad van Nederland?;Waarom zijn er dijken in Nederland?',
+  'groep-6':'Nederland: land en water|12|Leer de provincies in een vaste volgorde: begin bovenaan bij Groningen en eindig onderaan bij Limburg.|Schaal en afstand;Landschappen: zand, klei, veen en heuvels;Polders en dijken;Rivieren en de Deltawerken;Boeren, fabrieken en havens;Verkeer en vervoer;Topografie: hoofdsteden, steden en wateren;Antwoorden|Wat is de hoofdstad van Gelderland?;Welke grote rivier komt bij Lobith Nederland binnen?;Schaal 1 : 100.000. Hoeveel km is 3 cm op de kaart?;In welke provincie vind je heuvels?;Waarom zijn de Deltawerken gebouwd?',
+  'groep-7':'Europa|EU|Veel landen in Europa betalen met de euro. Maar niet allemaal: in Zwitserland betaal je met de frank.|Landen en hoofdsteden;Bergen, rivieren en zeeën;Klimaat en landschap in Europa;Landbouw en energie;De Europese Unie;Vakantie en toerisme;Topografie van Europa;Antwoorden|Wat is de hoofdstad van Spanje?;Welk gebergte ligt tussen Frankrijk en Spanje?;Waarom is het in Italië warmer dan in Noorwegen?;Noem een land dat met de euro betaalt.;In welk land begint de Rijn?',
+  'groep-8':'De wereld en het klimaat|°C|Bij de evenaar is het warm, bij de polen koud. Hoe verder van de evenaar, hoe kouder het meestal wordt.|Werelddelen en oceanen;Klimaatzones;Vulkanen en aardbevingen;Bevolking, steden en migratie;Arm en rijk;Handel: van ver naar hier;Klimaatverandering en duurzaamheid;Topografie van de wereld;Oefentoets;Antwoorden|Welke oceaan ligt tussen Europa en Amerika?;Wat is de evenaar?;Waarom zijn er in Japan veel aardbevingen?;Wat is het verschil tussen weer en klimaat?;Wat betekent een hogere zeespiegel voor Nederland?'
+ },
+ geschiedenis:{
+  'groep-5':'Jagers, boeren, Grieken en Romeinen|v.C.|v.C. betekent voor Christus. Hoe groter het jaartal voor Christus, hoe langer geleden het is.|Bronnen en verhalen;De tien tijdvakken;Jagers en boeren;Hunebedden;De Grieken;De Romeinen;Romeinen in Nederland;Antwoorden|Wat is langer geleden: 500 v.C. of 100 v.C.?;Waarom trokken jagers steeds verder?;In welke provincie staan de meeste hunebedden?;Wat hebben de Grieken bedacht dat we nu nog hebben?;Welke rivier was de grens van het Romeinse Rijk in Nederland?',
+  'groep-6':'Monniken, ridders en steden|1000|Een eeuw is honderd jaar. Het jaar 1350 hoort bij de veertiende eeuw: tel er altijd één bij op.|Monniken en kloosters;Karel de Grote;De Vikingen;Leven op een kasteel;De kruistochten;Steden en gilden;De pest;Antwoorden|In welke eeuw valt het jaar 1250?;Wat deden monniken in een klooster?;Waarom waren mensen bang voor de Vikingen?;Wat was een gilde?;Waarom ontstonden veel steden langs rivieren?',
+  'groep-7':'Ontdekkers en de Gouden Eeuw|VOC|Vraag bij elke gebeurtenis: waarom gebeurde het (oorzaak) en wat kwam ervan (gevolg)?|De boekdrukkunst;De grote ontdekkingsreizen;Kerk en hervorming;Willem van Oranje en de Opstand;De Republiek;De VOC en de WIC;De Gouden Eeuw;Slavernij;Antwoorden|Waarom was de boekdrukkunst zo belangrijk?;Wie heet de Vader des Vaderlands?;Waar haalde de VOC specerijen vandaan?;Noem een schilder uit de Gouden Eeuw.;Waarom was de Gouden Eeuw niet voor iedereen goud?',
+  'groep-8':'Van pruiken tot computers|1945|Zet bij elke gebeurtenis het jaartal op je tijdlijn. Dan zie je meteen wat eerst kwam.|De Franse tijd en Napoleon;Stoommachines en fabrieken;Kinderarbeid en de Grondwet;De Eerste Wereldoorlog;De Tweede Wereldoorlog;Indonesië wordt onafhankelijk;Na de oorlog: Watersnood en wederopbouw;Televisie, computer en Europa;Oefentoets;Antwoorden|In welk jaar werd Nederland bevrijd?;Waarom werkten kinderen vroeger in fabrieken?;Wie was Anne Frank?;Wat gebeurde er in 1953 in Zeeland?;Zet op volgorde: internet, stoomtrein, televisie.'
+ },
+ natuur:{
+  'groep-5':'Planten, dieren en jij|Groei|Een plant heeft licht, water en lucht nodig. Haal er één weg en kijk wat er gebeurt: dat is een proefje.|Planten laten groeien;Van ei tot dier;Zoogdieren, vogels, vissen en insecten;Voedselketens;Je zintuigen;Je skelet en spieren;Proefjes doen;Antwoorden|Wat heeft een plant nodig om te groeien?;Maak af: gras → konijn → …;Is een walvis een vis of een zoogdier?;Hoeveel poten heeft een insect?;Wat is een voorspelling bij een proefje?',
+  'groep-6':'Water, licht en geluid|H₂O|Water kan vast, vloeibaar en een gas zijn. Bij 0 °C bevriest het, bij 100 °C kookt het.|Vast, vloeibaar en gas;De waterkringloop;Het weer meten;Drijven en zinken;Licht en schaduw;Geluid;Materialen en recyclen;Antwoorden|Bij hoeveel graden kookt water?;Hoe komt het water in de wolken?;Waarom blijft een ijzeren schip drijven?;Waarom is je schaduw ’s middags korter?;Hoe komt geluid bij je oor?',
+  'groep-7':'Krachten, stroom en techniek|Watt|Stroom loopt alleen rond als de kring helemaal dicht is. Eén los draadje en het lampje gaat uit.|Krachten: zwaartekracht en wrijving;Magnetisme;Stroomkringen;Geleiders en isolatoren;Energie: zon, wind en fossiel;Hefbomen en katrollen;Sterke bouwwerken;Zelf iets ontwerpen;Antwoorden|Waarom glijd je op ijs makkelijker dan op zand?;Geleidt plastic stroom?;Noem twee soorten duurzame energie.;Waarom is een lange hefboom makkelijker?;Waarom zitten er driehoeken in een brug?',
+  'groep-8':'Aarde, ruimte en je lichaam|Zon|De aarde draait in één dag om haar eigen as en in één jaar om de zon.|Dag, nacht en seizoenen;De maan en het zonnestelsel;Je organen;Gezond leven;Opgroeien en puberteit;Erfelijkheid en evolutie;Natuur en milieu;Oefentoets;Antwoorden|Waardoor hebben we seizoenen?;Welke planeet staat het dichtst bij de zon?;Wat doen je nieren?;Waarom lijken kinderen op hun ouders?;Doet de maan een dag, een maand of een jaar over een rondje om de aarde?'
+ },
+ verkeer:{
+  'groep-4':'Veilig naar school|Stop|Kijk links, rechts en weer links. Pas als het veilig is, steek je over.|Stoep en straat;Oversteken;Het stoplicht;Het zebrapad;Zien en gezien worden;In de auto en de bus;Je fiets;Antwoorden|Mag je oversteken bij een rood poppetje?;Wat betekent een zebrapad?;Welke kleren vallen op in het donker?;Waar zit je veilig in de auto?;Naar welke kant kijk je eerst?',
+  'groep-5':'Op de fiets|Bel|Steek je arm uit voor je afslaat. Zo weten anderen waar je heen gaat.|De veilige fiets;Richting aangeven;Fietspad en fietsstrook;Rechts gaat voor;Verkeersborden;Fietsen in het donker;Antwoorden|Welke arm steek je uit als je linksaf gaat?;Wie heeft voorrang op een kruispunt zonder borden?;Wat betekent een rond blauw bord met een fiets?;Wat moet er allemaal aan een veilige fiets?;Waar fiets je als er een fietspad is?',
+  'groep-6':'Voorrang en borden|▽|Haaientanden op de weg? Dan moet jij voorrang geven aan het verkeer op de andere weg.|Soorten borden;Voorrangsregels;Haaientanden;Rotondes;Linksaf slaan;De dode hoek;Antwoorden|Wat betekent een driehoekig bord met een rode rand?;Wat moet je doen bij haaientanden?;Wat is de dode hoek van een vrachtwagen?;Mag je als fietser door rood als er niemand is?;Wat betekent een rond bord met een rode rand?',
+  'groep-7':'Klaar voor het verkeersexamen|✓|Kijk bij elke vraag eerst goed naar het plaatje. Wie komt waarvandaan, en zijn er borden of haaientanden?|Alle borden;Voorrang in elke situatie;Bijzondere weggebruikers;Kruispunten met verkeerslichten;Theorie-examen oefenen;De praktijkroute;Proefexamen;Antwoorden|Wie mag eerst: jij of een voetganger op het zebrapad?;Wat doe je als er een ambulance met sirene aankomt?;Wat betekent een geel knipperend verkeerslicht?;Mag je op de stoep fietsen?;Wie heeft voorrang op een gelijkwaardig kruispunt: de tram of de fietser van rechts?',
+  'groep-8':'Zelf naar de middelbare school|8|Fiets je route een keer samen met je ouder voordat school begint. Let op de lastige punten.|Je nieuwe route plannen;Drukke kruispunten;Fietsen in een groep;Afleiding: telefoon en muziek;Bus en trein;Wat doe je bij een ongeluk?;Antwoorden|Mag je fietsen met je telefoon in je hand?;Waar ga je staan bij een vrachtwagen voor het stoplicht?;Hoe check je in met de OV-chipkaart of je bankpas?;Mag je met drie naast elkaar fietsen?;Wat doe je als je iemand ziet vallen?'
  }
 };
 
@@ -494,12 +563,17 @@ function maakBoek(vak,niv){
   let vaknaam=niv.school!=='basis'&&niv.id!=='ex-doorstroom'&&v.vo?v.vo:v.naam;
   if(vak==='rekenen'&&(niv.id==='ex-havo'||niv.id==='ex-vwo'))vaknaam='Wiskunde A';
   const klein=niv.id==='groep-1-2'||niv.id==='groep-3';
-  return {id:vak+'/'+niv.id,vak,vaknaam,titel,tek,uitleg,ex,niveau:niv.naam,niv,blz:niv.blz,prijs:niv.prijs,kl:v.kl,kt:v.kt,bg:v.bg,betaallink:BETAALLINKS[vak+'/'+niv.id]||'',
+  return {id:vak+'/'+niv.id,vak,vaknaam,titel,tek,uitleg,ex,niveau:niv.naam,niv,blz:niv.blz,prijs:niv.prijs,kl:v.kl,kt:v.kt,bg:v.bg,zaak:!!v.zaak,betaallink:BETAALLINKS[vak+'/'+niv.id]||'',
     inhoud:inhoud.map((h,i)=>[h,i===n-1?niv.blz-5:3+i*stap]),oef:oef.split(';'),
-    wat:ex?examen+'.':'Over '+inhoud.slice(0,3).join(', ').toLowerCase()+' en meer.',
+    wat:ex?examen+'.':'Over '+(v.zaak?inhoud.slice(0,3).map(h=>/^(Karel|Willem)/.test(h)?h:h[0].toLowerCase()+h.slice(1)):inhoud.slice(0,3).map(h=>h.toLowerCase())).join(', ')+' en meer.',
     punten:ex?['Uitleg per soort examenvraag','Een volledig proefexamen'+(niv.id==='ex-doorstroom'?'':' met normering'),'Uitwerkingen bij elke vraag']:[klein?'Grote letters en veel plaatjes':'Uitleg in gewone taal met voorbeelden',Math.round(niv.blz*4.2)+' oefeningen',klein?'Om samen met een ouder te doen':'Alle antwoorden achterin']};
 }
-let niveau=NIVEAUS.find(n=>'#'+n.id===location.hash)||NIVEAUS[6],boeken=[],bundel={};
+let niveau=NIVEAUS.find(n=>'#'+n.id===location.hash)||NIVEAUS[6],boeken=[],bundel={},zbundel={};
+const telwoord=n=>['nul','een','twee','drie','vier','vijf','zes','zeven'][n]||String(n);
+function maakBundel(id,lijst,n,titel){
+  const los=lijst.reduce((a,b)=>a+b.prijs,0);
+  return {id,titel,boeken:lijst,prijs:Math.round(los*.78),los,betaallink:BETAALLINKS[id+'/'+n.id]||''};
+}
 
 function boek(b,klein){
   const w=e('div','boek'),b3=e('div','b3');
@@ -518,7 +592,7 @@ function boek(b,klein){
 // zwevende tekens in de omslag, net als op de homepagina
 [['a','½'],['b','?'],['c','&']].forEach(([k,t])=>{const s=e('span','vlok '+k,t);s.setAttribute('aria-hidden','true');$('.hero').append(s)});
 const stapel=$('#stapel');
-function toonStapel(){stapel.replaceChildren(...boeken.map(b=>{const z=boek(b,true);z.classList.add('zweef');return z}))}
+function toonStapel(){stapel.replaceChildren(...boeken.slice(0,3).map(b=>{const z=boek(b,true);z.classList.add('zweef');return z}))}
 
 // ---- Niveaukiezer ----
 const school=$('.school'),schoolKnop=[...school.querySelectorAll('button')],niv=$('#niv');
@@ -537,22 +611,32 @@ schoolKnop.forEach(k=>k.addEventListener('click',()=>{
 niv.addEventListener('click',ev=>{const k=ev.target.closest('button');if(k)kiesNiveau(NIVEAUS.find(n=>n.id===k.dataset.n))});
 
 const rij=$('#rij');let filter='alle';
+const past=b=>filter==='alle'||b.vak===filter;
 function kiesNiveau(n,nieuweSchool){
   niveau=n;history.replaceState(null,'','#'+n.id);
   toonNiveaus(n.school,nieuweSchool);
   boeken=Object.keys(VAKKEN).filter(v=>INHOUD[v][n.id]).map(v=>maakBoek(v,n));
-  if(!boeken.some(b=>b.vak===filter)&&filter!=='alle')document.querySelector('.filter [data-f=alle]').click();
-  document.querySelector('.filter [data-f=engels]').hidden=!boeken.some(b=>b.vak==='engels');
-  const los=boeken.reduce((a,b)=>a+b.prijs,0),bp=Math.round(los*.78);
+  if(!boeken.some(past))document.querySelector('.filter [data-f=alle]').click();
+  // alleen knoppen tonen voor vakken die er op dit niveau zijn
+  document.querySelectorAll('.filter [data-f]').forEach(k=>{if(k.dataset.f!=='alle')k.hidden=!boeken.some(b=>b.vak===k.dataset.f)});
   const ex=n.school==='ex';
-  bundel={id:'bundel',titel:ex?'Examenbundel '+(n.id==='ex-doorstroom'?'doorstroomtoets':n.kort):'Alle drie voor '+n.kort,prijs:bp,los,betaallink:BETAALLINKS['bundel/'+n.id]||''};
+  bundel=maakBundel('bundel',boeken.filter(b=>!b.zaak),n,ex?'Examenbundel '+(n.id==='ex-doorstroom'?'doorstroomtoets':n.kort):'Alle drie voor '+n.kort);
+  zbundel=maakBundel('bundel-zaak',boeken.filter(b=>b.zaak),n,'Zaakvakken voor '+n.kort);
+  const {los,prijs:bp}=bundel;
   const voor=$('#voor');voor.replaceChildren(ex?'Examentraining voor ':'Oefenboeken voor ',Object.assign(e('em'),{textContent:n.kort}));
   $('#voorsub').textContent=ex?(n.id==='ex-doorstroom'?'Rekenen, lezen en taalverzorging: de drie onderdelen van de doorstroomtoets. Met een proeftoets en uitwerkingen.':'Opgebouwd zoals het echte centraal examen, met dezelfde soort vragen, tips per vraagsoort en een proefexamen met normering.'):n.school==='vo'?'Voor de onderbouw: klas 1 en 2. Elk boek volgt dezelfde aanpak als de bijles: eerst snappen, dan oefenen.':'Elk boek volgt dezelfde aanpak als de bijles: eerst snappen waar het misgaat, dan pas oefenen.';
   $('#f-rek').textContent=boeken[0].vaknaam;
   $('#btitel').textContent=bundel.titel;
-  const namen=boeken.map(b=>b.vaknaam);
+  const namen=bundel.boeken.map(b=>b.vaknaam);
   $('#btekst').textContent=namen.slice(0,-1).join(', ')+' en '+namen.at(-1)+(ex?' samen, om in één keer goed voorbereid te zijn.':' voor '+n.kort+' in één keer.')+' Je bespaart '+euro(los-bp)+'.';
   $('#bprijs').replaceChildren(e('s',null,euro(los)),euro(bp));
+  $('#zbundel').hidden=zbundel.boeken.length<2;
+  if(zbundel.boeken.length>1){
+    $('#ztitel').textContent=zbundel.titel;
+    const zn=zbundel.boeken.map(b=>b.vaknaam.toLowerCase());
+    $('#ztekst').textContent=(zn.length===2?'Beide zaakvakken':'Alle '+telwoord(zn.length)+' zaakvakken')+' in één keer: '+zn.slice(0,-1).join(', ')+' en '+zn.at(-1)+'. Je bespaart '+euro(zbundel.los-zbundel.prijs)+'.';
+    $('#zprijs').replaceChildren(e('s',null,euro(zbundel.los)),euro(zbundel.prijs));
+  }
   toonKaarten();toonStapel();
 }
 function toonKaarten(){
@@ -568,7 +652,7 @@ function toonKaarten(){
     const bk=boek(b);bk.dataset.kijk=b.id;bk.style.cursor='pointer';
     const h=e('h3',null,b.titel);if(b.vak==='engels')h.lang='en';
     k.append(bk,lab,h,e('p','wat',b.wat),ul,onder);
-    if(filter!=='alle'&&b.vak!==filter){k.hidden=true;k.classList.add('weg')}
+    if(!past(b)){k.hidden=true;k.classList.add('weg')}
     return k;
   }));
 }
@@ -609,12 +693,12 @@ function toonKijk(b){
 // ---- Bestellen ----
 const koop=$('#koop'),bform=$('#bform');let gekozen=null;
 function toonKoop(id){
-  const isBundel=id==='bundel',b=isBundel?bundel:boeken.find(x=>x.id===id);gekozen=b;
+  const isBundel=id.startsWith('bundel'),b=id==='bundel'?bundel:id==='bundel-zaak'?zbundel:boeken.find(x=>x.id===id);gekozen=b;
   const links=$('#blinks');links.replaceChildren();
-  if(isBundel){links.style.setProperty('--bg','#fff3c4');const m=e('div','mini');boeken.forEach(x=>m.append(boek(x,true)));links.append(m)}
+  if(isBundel){links.style.setProperty('--bg','#fff3c4');const m=e('div','mini');b.boeken.forEach(x=>m.append(boek(x,true)));links.append(m)}
   else{links.style.setProperty('--bg',b.bg);links.append(boek(b,true))}
   $('#koop-t').textContent=b.titel;
-  $('#bwat').textContent=isBundel?(boeken.length===2?'Twee':'Drie')+' PDF’s, je bespaart '+euro(b.los-b.prijs)+'.':b.vaknaam+' · '+b.niveau+' · '+b.blz+' bladzijden · PDF';
+  $('#bwat').textContent=isBundel?telwoord(b.boeken.length).replace(/^./,c=>c.toUpperCase())+' PDF’s, je bespaart '+euro(b.los-b.prijs)+'.':b.vaknaam+' · '+b.niveau+' · '+b.blz+' bladzijden · PDF';
   $('#btot').textContent=euro(b.prijs);
   $('#bknop').textContent=b.betaallink?'Ga naar betalen':'Bestel via WhatsApp';
   $('#buitleg').textContent=b.betaallink?'Je betaalt veilig online. Daarna krijg je de PDF in je mail.':'Je bericht staat klaar in WhatsApp. Je krijgt daarna een Tikkie, en na betaling de PDF in je mail.';
@@ -629,7 +713,7 @@ bform.addEventListener('submit',ev=>{
   if(!bform.reportValidity())return;
   const b=gekozen;
   if(b.betaallink){location.href=b.betaallink;return}
-  const wat=b.id==='bundel'?b.titel:b.vaknaam+': '+b.titel;
+  const wat=b.id.startsWith('bundel')?b.titel:b.vaknaam+': '+b.titel;
   const tekst=`Hoi! Ik wil graag een oefenboek kopen.\n\n*Boek:* ${wat}\n*Niveau:* ${niveau.naam}\n*Prijs:* ${euro(b.prijs)}\n*Naam:* ${naam.value.trim()}\n*E-mail:* ${mail.value.trim()}\n\n(besteld via de website van Goedgeleerd)`;
   window.open('https://wa.me/'+NUMMER+'?text='+encodeURIComponent(tekst),'_blank','noopener');
   $('#bmsg').textContent='WhatsApp gaat open met je bestelling. Druk daar op verzenden, dan krijg je een Tikkie.';
