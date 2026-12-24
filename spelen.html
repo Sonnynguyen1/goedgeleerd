@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RekenWereld spelen | Goedgeleerd</title>
+<meta name="description" content="Maak sommen, verdien munten en bouw je eigen boerderij, skigebied, hotel en pretpark.">
+<!-- De uitlegpagina /rekenwereld hoort in Google te staan, niet het spel zelf. -->
+<meta name="robots" content="noindex,follow">
+<meta name="theme-color" content="#203e43">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preload" href="/spel/font/nunito-1.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/spel/spel.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="terug" href="/rekenwereld" aria-label="Terug naar Goedgeleerd"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Goedgeleerd</span></a>
+  <button class="brand" id="homeBtn" aria-label="RekenWereld hoofdmenu"><img class="brand-mark" src="/spel/beeld/icons/world.png" alt=""><span>Reken<span class="brand-accent">Wereld</span></span></button>
+  <div id="topStatus" class="top-status"><span class="save-dot"></span><span>Je avontuur wacht</span></div>
+  <div class="top-actions"><button class="icon-btn" id="helpBtn" title="Speluitleg" aria-label="Speluitleg">?</button><button class="secondary top-menu" id="menuBtn" hidden>Werelden</button></div>
+</header>
+<main id="app"></main>
+<dialog id="streakParty" aria-labelledby="streakHeadline" aria-describedby="streakPrize"></dialog>
+<dialog id="startTour" aria-labelledby="tourHeading"></dialog>
+<dialog id="helpDialog"><div class="dialog-inner"><button class="close-x" id="closeHelp" aria-label="Sluiten">×</button><span class="kicker">SPELUITLEG</span><h2>Zo speel je RekenWereld</h2><button class="primary" id="repeatTour">Rondleiding starten</button><ol class="instructions">
+<li><b>Begin op de boerderij.</b> Kies je groep en tik op Start met spelen. Tik op Bouwen. De eerste akker kost 75 munten. Maak sommen tot je genoeg hebt en kom dan terug om te bouwen.</li>
+<li><b>Verdien munten bij Sommen.</b> Begin met Getallen, plus en min. Lees de uitleg en los de voorbeeldsom op. Na 25 goede antwoorden speel je Vermenigvuldigen vrij. Later mag je steeds kiezen uit twee nieuwe onderwerpen. Na drie fouten krijg je uitleg en komt de som aan het einde terug. Bij Uitleg vind je voorbeelden. Na alle onderwerpen staat de eindtoets onderaan je rekenroute. Vanaf 80% krijg je je diploma. Onder Sommen zie je ook je trofeeën.</li>
+<li><b>Kijk rond in alle vier de werelden.</b> Sleep in 3D om te draaien en kantelen. Met + zoom je in. Sleep dan om de kaart te verschuiven. Tik op het percentage voor het beginbeeld. Met Dag/nacht wissel je de verlichting.</li>
+<li><b>Open de berg.</b> Bouw de skipiste en beide stations van een lift. De stoeltjeslift opent de blauwe afdaling, de gondellift de groene. Met niveau 2 en 3 van de piste komen rood en zwart erbij. Koop de schansen voor sprongen op blauw en groen.</li>
+<li><b>Ontwikkel Zonbaai.</b> Bouw het waterpark voor de spiraalglijbaan en de bootverhuur voor rondvaarten. Hoe meer je bouwt, hoe meer sterren je boven de ingang van de receptie ziet. Bij alle 18 gebouwen is je resort vijf sterren waard.</li>
+<li><b>Bouw op een plusje.</b> Op elk bordje zie je welk gebouw er past. Tik erop om de bouwplek vooraf te bekijken. Je kunt de akker en varkensstal ook naar een tweede geschikte plek verplaatsen.</li>
+<li><b>Speel de volgende wereld vrij.</b> Bouw alles en maak alle sommen goed, ook de herkansingen. Na de boerderij komt het skigebied, daarna het hotel.</li>
+<li><b>Bezoek WonderPark wanneer je wilt.</b> Bouw eerst de gratis poort en ticketkassa, daarna de achtbaan. Tik op de kassa voor de opbrengst. Tik op het station of de rails om de achtbaan te verlengen. In fase vijf gaat je trein door een looping. Met meer gebouwen speel je nieuwe attracties vrij. In het park zelf maak je geen sommen.</li>
+<li><b>Houd je reeks vast.</b> Maak iedere dag 20 sommen goed. De 15 gemengde sommen van de dagopdracht op het beginscherm tellen ook mee. Na 3 dagen op rij krijg je het Sterrenpaviljoen. Bij 7, 14 en 30 dagen groeit het verder. Het telt niet mee voor het vrijspelen van het skigebied. In Beheer kun je uitrekenen wanneer onderhoud loont. Je spel wordt voor elke speler in deze browser bewaard.</li></ol><button class="primary" id="closeHelp2">Ik snap het!</button></div></dialog>
+<dialog id="mapDialog" class="map-dialog" aria-label="Bouwen en verbeteren"><div id="mapDialogContent"></div></dialog>
+<div id="achievementToast" class="achievement-toast" role="status" aria-live="polite" hidden></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<noscript><p style="padding:24px;font-size:18px">RekenWereld heeft JavaScript nodig. Zet JavaScript aan in je browser en laad de pagina opnieuw.</p></noscript>
+<!-- De volgorde telt: elk bestand gebruikt wat ervoor geladen is. -->
+<script src="/spel/js/bestanden.js"></script>
+<script src="/spel/js/math.js"></script>
+<script src="/spel/js/world.js"></script>
+<script src="/spel/js/learn.js"></script>
+<script src="/spel/js/workshop.js"></script>
+<script src="/spel/js/extras.js"></script>
+<script src="/spel/js/tycoon.js"></script>
+<script src="/spel/js/rewards.js"></script>
+<script src="/spel/js/route.js"></script>
+<script src="/spel/js/tour.js"></script>
+<script src="/spel/js/kaart-valley.js"></script>
+<script src="/spel/js/kaart-alpine.js"></script>
+<script src="/spel/js/alpine.js"></script>
+<script src="/spel/js/kaart-lagoon.js"></script>
+<script src="/spel/js/lagoon.js"></script>
+<script src="/spel/js/kaart-fair.js"></script>
+<script src="/spel/js/fair.js"></script>
+<script src="/spel/js/valley.js"></script>
+<script src="/spel/js/expedition.js"></script>
+<script src="/spel/js/app.js"></script>
+</body>
+</html>
