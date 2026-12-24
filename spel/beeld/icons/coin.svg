@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="72" height="72" viewBox="0 0 72 72">
+ <defs>
+  <linearGradient id="rim" x2="0.35" y2="1"><stop stop-color="#fff5aa"/><stop offset=".39" stop-color="#ffd33d"/><stop offset="1" stop-color="#fba110"/></linearGradient>
+  <linearGradient id="core" x2=".32" y2="1"><stop stop-color="#fcaa14"/><stop offset="1" stop-color="#ffd855"/></linearGradient>
+ </defs>
+ <circle cx="35" cy="38" r="29" fill="#d4760f" stroke="#863d18" stroke-width="3.6"/>
+ <circle cx="35" cy="33" r="29" fill="url(#rim)" stroke="#ae5311" stroke-width="3"/>
+ <circle cx="35" cy="33" r="22.2" fill="url(#core)" stroke="#db800d" stroke-width="2.6"/>
+ <path d="M12 29A24 24 0 0 1 36 9" stroke="#fffacc" stroke-width="3.5" stroke-linecap="round" fill="none"/>
+ <path id="leaf" d="M31 49q3-11-2-14C16 36 16 24 16 24q14-2 17 10C34 17 50 18 51 18c1 10-5 18-14 19l1 12z" fill="#ac4c04" transform="translate(1 1)"/>
+ <path d="M32 46q2-9-3-13Q18 34 17 24q11-1 16 9Q35 18 50 18q-1 13-14 16l1 12z" fill="#fff5ac"/>
+ <path d="M54 2l2.8 8L65 13l-8.2 2.7L54 24l-3-8.3-8-2.7 8-3z" fill="#fffde3" stroke="#ffdc58" stroke-width="1.5"/>
+</svg>
