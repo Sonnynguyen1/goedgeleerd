@@ -42,5 +42,5 @@ export async function onRequestPost({ request, env }) {
     return scherm({ naam, fout: 'Deze gebruikersnaam en dit wachtwoord horen niet bij elkaar. Kijk of je alles goed hebt overgetypt, ook de streepjes.', status: 401 });
   }
   if (acc.tot < vandaag()) return scherm({ naam, verlopen: `Je toegang liep tot en met ${mooieDatum(acc.tot)}.`, status: 403 });
-  return naar('/spelen', await spelerCookie(env, acc));
+  return naar('/spelen', spelerCookie(acc));
 }

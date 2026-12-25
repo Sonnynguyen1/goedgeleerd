@@ -100,7 +100,7 @@ export async function onRequestPost({ request, env }) {
   if (actie === 'nieuw') {
     const invoer = { naam, notitie: String(form.get('notitie') ?? '').trim().slice(0, 60), duur: form.get('duur') };
     if (!isNaam(naam)) return overzicht(request, env, { invoer, fout: 'Gebruik voor de naam 3 tot 30 kleine letters, cijfers of streepjes, zonder spaties.' });
-    if (await leesAccount(env, naam)) return overzicht(request, env, { invoer, fout: `De naam ${naam} bestaat al. Kies een andere, of verleng het account hieronder.` });
+    if ((await alleAccounts(env)).some((a) => a.naam === naam)) return overzicht(request, env, { invoer, fout: `De naam ${naam} bestaat al. Kies een andere, of verleng het account hieronder.` });
     const tot = (DUUR[invoer.duur] || DUUR['1m'])[1](vandaag());
     const acc = { naam, tot, notitie: invoer.notitie };
     const wachtwoord = await nieuwWachtwoord(env, naam);
@@ -123,7 +123,7 @@ export async function onRequestPost({ request, env }) {
   }
   if (actie === 'verwijder') {
     await verwijderAccount(env, naam);
-    return overzicht(request, env, { weg: naam, melding: `${naam} is verwijderd en kan binnen een uur niet meer spelen.` });
+    return overzicht(request, env, { weg: naam, melding: `${naam} is verwijderd en kan binnen een paar minuten niet meer spelen.` });
   }
   return overzicht(request, env);
 }

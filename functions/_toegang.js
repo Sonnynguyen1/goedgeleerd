@@ -1,10 +1,11 @@
 // Toegang tot RekenWereld: accounts, wachtwoorden, cookies en de paginastijl.
 // Dit bestand is zelf geen pagina. De accounts staan in dezelfde KV als de reviews (binding: REVIEWS):
 //   rw:acc:<naam>  metadata {tot, notitie}   tot = laatste dag waarop het account werkt
-//   rw:ww:<naam>   {zout, hash, v}           v verandert bij een nieuw wachtwoord, oude logins vervallen dan
-//   rw:sleutel     sleutel waarmee cookies worden ondertekend, gemaakt bij de eerste beheerlogin
+//   rw:ww:<naam>   {zout, hash, v}           v is de willekeurige inlogcode in de cookie, nieuw bij elk nieuw wachtwoord
 //   rw:mis:<hash>  teller van foute pogingen per internetverbinding, verdwijnt na een kwartier
 // tot en wachtwoord staan apart, zodat verlengen nooit een net gewijzigd wachtwoord terugzet.
+// Let op: KV loopt tot een minuut achter en onthoudt zo lang ook dat een sleutel NIET bestaat. Lees dus
+// nooit iets met get() vlak voordat je het voor het eerst opslaat.
 
 const COOKIE = '__Host-gg-speler';
 const BEHEER_COOKIE = '__Host-gg-beheer';
@@ -54,18 +55,6 @@ export const isDatum = (s) => /^20\d\d-\d\d-\d\d$/.test(s) && !Number.isNaN(Date
 export const mooieDatum = (s) => new Intl.DateTimeFormat('nl-NL', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(new Date(s + 'T12:00:00Z'));
 
 // ---------- cookies ----------
-let sleutelCache; // blijft bestaan zolang deze server draait
-async function sleutel(env, maak = false) {
-  if (sleutelCache) return sleutelCache;
-  let s = await env.REVIEWS.get('rw:sleutel');
-  if (!s && maak) {
-    s = willekeurig(32);
-    await env.REVIEWS.put('rw:sleutel', s);
-  }
-  if (s) sleutelCache = s;
-  return s;
-}
-
 function leesCookie(request, naam) {
   for (const deel of (request.headers.get('cookie') || '').split(';')) {
     const i = deel.indexOf('=');
@@ -80,46 +69,48 @@ export const wisBeheer = zetCookie(BEHEER_COOKIE, '', 0);
 
 const nu = () => Math.floor(Date.now() / 1000);
 
-export async function spelerCookie(env, { naam, tot, v }) {
-  const inhoud = [naam, tot, v, nu()].join('.');
-  return zetCookie(COOKIE, inhoud + '.' + (await hmac(await sleutel(env), 'speler|' + inhoud)), 60 * DAG);
-}
+export const spelerCookie = ({ naam, v }) => zetCookie(COOKIE, naam + '.' + v, 60 * DAG);
+
+const gezien = new Map(); // naam -> {t, acc, ww}, zodat niet elk spelbestand opnieuw KV leest
 
 // Wie is er ingelogd? Geeft {rol:'beheer'}, {rol:'speler', naam, tot, v}, {verlopen:true} of null.
-// Een cookie jonger dan een uur geldt zonder KV te lezen (het spel laadt tientallen bestanden).
-// Met vers=true wordt het account altijd nagekeken. Dat gebeurt bij elke keer openen van /spelen.
+// Met vers=true wordt het account opnieuw opgehaald. Dat gebeurt bij elke keer openen van /spelen.
 export async function wieIsDit(request, env, vers = false) {
   if (!env.REVIEWS) return null;
   if (await isBeheer(request, env)) return { rol: 'beheer' };
-  const delen = leesCookie(request, COOKIE).split('.');
-  if (delen.length !== 5) return null;
-  const [naam, tot, v, gemaakt, sig] = delen;
-  const s = await sleutel(env);
-  if (!s || !gelijk(sig, await hmac(s, 'speler|' + delen.slice(0, 4).join('.')))) return null;
-  if (!vers && nu() - Number(gemaakt) < 3600 && tot >= vandaag()) return { rol: 'speler', naam, tot, v };
-  const [acc, ww] = await Promise.all([leesAccount(env, naam), env.REVIEWS.get('rw:ww:' + naam, 'json')]);
-  if (!acc || !ww || ww.v !== v) return null;
-  if (acc.tot < vandaag()) return { verlopen: true };
-  return { rol: 'speler', naam, tot: acc.tot, v };
+  const [naam, v] = leesCookie(request, COOKIE).split('.');
+  if (!v || !isNaam(naam)) return null;
+  let a = gezien.get(naam);
+  if (vers || !a || a.ww.v !== v || nu() - a.t > 60) {
+    const [acc, ww] = await Promise.all([leesAccount(env, naam), env.REVIEWS.get('rw:ww:' + naam, 'json')]);
+    if (!acc || !ww) { gezien.delete(naam); return null; }
+    a = { t: nu(), acc, ww };
+    gezien.set(naam, a);
+  }
+  if (!gelijk(a.ww.v, v)) return null;
+  if (a.acc.tot < vandaag()) return { verlopen: true };
+  return { rol: 'speler', naam, tot: a.acc.tot, v };
 }
 
 // ---------- beheer ----------
-// Het wachtwoord zit in de handtekening: een nieuw BEHEER_WACHTWOORD logt overal uit.
-export const beheerKlaar = (env) => Boolean(env.REVIEWS) && (env.BEHEER_WACHTWOORD || '').length >= 12;
+// De cookie is ondertekend met het beheerwachtwoord zelf, dus inloggen hangt niet van KV af.
+// Een nieuw BEHEER_WACHTWOORD logt overal uit.
+const beheerTeken = (env, t) => hmac(env.BEHEER_WACHTWOORD, 'beheer|' + t);
+export const beheerKlaar = (env) => Boolean(env.REVIEWS) && (env.BEHEER_WACHTWOORD || '').trim().length >= 12;
 
 export async function isBeheer(request, env) {
   if (!beheerKlaar(env)) return false;
   const [gemaakt, sig] = leesCookie(request, BEHEER_COOKIE).split('.');
   if (!sig || !(nu() - Number(gemaakt) < 7 * DAG)) return false;
-  const s = await sleutel(env);
-  return Boolean(s) && gelijk(sig, await hmac(s, `beheer|${gemaakt}|${env.BEHEER_WACHTWOORD}`));
+  return gelijk(sig, await beheerTeken(env, gemaakt));
 }
 
 export async function beheerLogin(env, poging) {
   const zout = willekeurig(16);
-  if (!gelijk(await hmac(zout, poging), await hmac(zout, env.BEHEER_WACHTWOORD))) return null;
+  // trim: bij plakken in Cloudflare of hier komt er makkelijk een spatie of regeleinde mee.
+  if (!gelijk(await hmac(zout, poging.trim()), await hmac(zout, env.BEHEER_WACHTWOORD.trim()))) return null;
   const t = nu();
-  return zetCookie(BEHEER_COOKIE, t + '.' + (await hmac(await sleutel(env, true), `beheer|${t}|${env.BEHEER_WACHTWOORD}`)), 7 * DAG);
+  return zetCookie(BEHEER_COOKIE, t + '.' + (await beheerTeken(env, t)), 7 * DAG);
 }
 
 // ---------- accounts ----------
@@ -146,7 +137,7 @@ export const bewaarAccount = (env, naam, { tot, notitie }) => env.REVIEWS.put('r
 export async function nieuwWachtwoord(env, naam) {
   const wachtwoord = maakWachtwoord();
   const zout = willekeurig(16);
-  await env.REVIEWS.put('rw:ww:' + naam, JSON.stringify({ zout, hash: await wachtwoordHash(wachtwoord, zout), v: willekeurig(6) }));
+  await env.REVIEWS.put('rw:ww:' + naam, JSON.stringify({ zout, hash: await wachtwoordHash(wachtwoord, zout), v: willekeurig(16) }));
   return wachtwoord;
 }
 
