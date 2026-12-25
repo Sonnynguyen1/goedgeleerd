@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>RekenWereld: rekenspel voor groep 4 t/m 8 | Goedgeleerd</title>
-<meta name="description" content="In RekenWereld maak je sommen op het niveau van groep 4 t/m 8. Met de munten die je verdient bouw je een boerderij, skigebied, hotel en pretpark. Met uitleg bij elk onderwerp en zonder account.">
+<meta name="description" content="In RekenWereld maak je sommen op het niveau van groep 4 t/m 8. Met de munten die je verdient bouw je een boerderij, skigebied, hotel en pretpark. Met uitleg bij elk onderwerp. € 10 per maand.">
 <link rel="canonical" href="https://goedgeleerd.pages.dev/rekenwereld">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png">
@@ -13,7 +13,7 @@
 <meta property="og:locale" content="nl_NL">
 <meta property="og:site_name" content="Goedgeleerd">
 <meta property="og:title" content="RekenWereld: sommen maken en je eigen wereld bouwen">
-<meta property="og:description" content="Rekenspel voor groep 4 t/m 8, met uitleg bij elk onderwerp. Zonder account.">
+<meta property="og:description" content="Rekenspel voor groep 4 t/m 8, met uitleg bij elk onderwerp.">
 <meta property="og:url" content="https://goedgeleerd.pages.dev/rekenwereld">
 <meta property="og:image" content="https://goedgeleerd.pages.dev/og-rekenwereld.png">
 <meta property="og:image:width" content="1200">
@@ -65,6 +65,7 @@ h3{font:400 clamp(24px,2.4vw,34px)/1.15 var(--serif);text-wrap:balance}
 /* omslag met proefsommen */
 .hero{background:var(--yel);padding:112px 0 0;text-align:center}
 .hero h1{font:400 clamp(42px,6.4vw,92px)/1 var(--serif);max-width:12em;margin:0 auto;text-wrap:balance}
+.hero .prijs{margin-top:14px;font-size:16px;font-weight:500}
 .hero .sub{font-size:clamp(18px,1.6vw,22px);line-height:1.45;margin:.9em auto 1.3em;max-width:33em;text-wrap:balance}
 .proef{position:relative;margin-top:clamp(28px,5vh,52px);background:linear-gradient(var(--yel) 50%,var(--paper) 50%)}
 .land{position:relative;aspect-ratio:1400/760;border-radius:14px;overflow:hidden;background:#8cc152}
@@ -133,7 +134,7 @@ h3{font:400 clamp(24px,2.4vw,34px)/1.15 var(--serif);text-wrap:balance}
 <header class="nav">
   <a class="brand" href="/">Goedgeleerd</a>
   <nav aria-label="Hoofdmenu">
-    <a href="/#vakken">Vakken</a><a href="/#tarieven">Bijles</a><a href="/oefenboeken">Oefenboeken</a><a class="on" href="/rekenwereld" aria-current="page">RekenWereld</a><a class="cta" href="/spelen">Speel nu</a>
+    <a href="/#vakken">Vakken</a><a href="/#tarieven">Bijles</a><a href="/oefenboeken">Oefenboeken</a><a class="on" href="/rekenwereld" aria-current="page">RekenWereld</a><a class="cta" href="/spelen">Inloggen</a>
   </nav>
 </header>
 
@@ -142,7 +143,8 @@ h3{font:400 clamp(24px,2.4vw,34px)/1.15 var(--serif);text-wrap:balance}
   <div class="wrap">
     <h1>Maak een som, bouw een boerderij</h1>
     <p class="sub">RekenWereld is een rekenspel voor groep 4 tot en met 8. Met goede antwoorden verdien je munten en daarmee bouw je je eigen wereld.</p>
-    <a class="btn" href="/spelen">Speel RekenWereld</a>
+    <div class="knoppen"><a class="btn" href="https://wa.me/31644977294?text=Hoi!%20Ik%20wil%20graag%20een%20account%20voor%20RekenWereld." target="_blank" rel="noopener">Account aanvragen</a><a class="btn lijn" href="/spelen">Inloggen en spelen</a></div>
+    <p class="prijs">€ 10 per maand. Probeer hieronder eerst drie sommen.</p>
   </div>
   <div class="proef">
     <div class="wrap">
@@ -157,7 +159,7 @@ h3{font:400 clamp(24px,2.4vw,34px)/1.15 var(--serif);text-wrap:balance}
           <div class="stand"><span>Probeer het hier</span><span id="stand">Som 1 van 3</span></div>
           <form id="somform"><label for="antw" id="vraag">6 × 4 =</label><input id="antw" inputmode="numeric" autocomplete="off" maxlength="6"><button class="btn" type="submit">Bouw</button></form>
           <p role="status" id="uitslag">Goed? Dan komt er een akker bij.</p>
-          <a class="btn naar" href="/spelen">Begin je eigen boerderij</a>
+          <a class="btn naar" href="https://wa.me/31644977294?text=Hoi!%20Ik%20wil%20graag%20een%20account%20voor%20RekenWereld." target="_blank" rel="noopener">Vraag een account aan</a>
         </div>
       </div>
     </div>
@@ -217,7 +219,8 @@ h3{font:400 clamp(24px,2.4vw,34px)/1.15 var(--serif);text-wrap:balance}
   <div class="wrap">
     <h2>Voor ouders</h2>
     <div class="faq">
-      <div><h3>Heeft mijn kind een account nodig?</h3><p>Nee. Je kiest een bijnaam en begint. Het spel vraagt geen e-mailadres en stuurt geen gegevens van je kind naar ons.</p></div>
+      <div><h3>Wat kost het en hoe krijg ik een account?</h3><p>RekenWereld kost € 10 per maand. Stuur een berichtje via WhatsApp en betaal met een Tikkie. Daarna krijg je een gebruikersnaam en wachtwoord. Verlengen gaat op dezelfde manier, er loopt niets vanzelf door.</p></div>
+      <div><h3>Welke gegevens bewaren jullie?</h3><p>Je gebruikersnaam, tot wanneer je account werkt, een onleesbaar gemaakte versie van je wachtwoord en soms een korte notitie, zoals je naam. Hoe je kind speelt en welke sommen goed of fout gaan, blijft op jullie eigen apparaat.</p></div>
       <div><h3>Wordt de voortgang bewaard?</h3><p>Ja, in de browser van het apparaat waarop je speelt. Op een ander apparaat begin je opnieuw. Wis je de browsergegevens, dan is het spel ook weg.</p></div>
       <div><h3>Kan ik zien hoe het gaat?</h3><p>Tik op het beginscherm op de naam van de speler en kies Ouderoverzicht. Je ziet per onderwerp hoeveel sommen goed waren en waar extra oefening helpt.</p></div>
       <div><h3>Kunnen broers en zussen meedoen?</h3><p>Ja. Je kunt tot twaalf spelers toevoegen op één apparaat. Iedereen heeft een eigen niveau en een eigen wereld.</p></div>
@@ -231,7 +234,7 @@ h3{font:400 clamp(24px,2.4vw,34px)/1.15 var(--serif);text-wrap:balance}
   <div class="wrap">
     <h2>Je schuur staat al klaar</h2>
     <p>Loopt je kind vast op een onderwerp? Dan kunnen we er samen aan werken tijdens de bijles, thuis in Utrecht of online.</p>
-    <div class="knoppen"><a class="btn" href="/spelen">Speel RekenWereld</a><a class="btn lijn" href="/#aanvraag">Plan een kennismaking</a></div>
+    <div class="knoppen"><a class="btn" href="https://wa.me/31644977294?text=Hoi!%20Ik%20wil%20graag%20een%20account%20voor%20RekenWereld." target="_blank" rel="noopener">Account aanvragen</a><a class="btn lijn" href="/#aanvraag">Plan een kennismaking</a></div>
   </div>
 </section>
 </main>

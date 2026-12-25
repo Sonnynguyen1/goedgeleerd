@@ -1,4 +1,2 @@
-/spel/beeld/*
+/spel/beeld/uitleg/*
   Cache-Control: public, max-age=604800
-/spel/font/*
-  Cache-Control: public, max-age=2592000
