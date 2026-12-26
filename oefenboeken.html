@@ -245,6 +245,8 @@ dialog[open] .hang{animation:wiebel 1.2s var(--ease) .5s 2}
 label{display:grid;gap:4px;font-size:15px;font-weight:600}
 input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;border-radius:6px;background:#fff;color:var(--ink);font:16px/1.3 "Instrument Sans",system-ui,sans-serif}
 .klein{font-size:14px;opacity:.8}
+.akkoord{grid-template-columns:24px minmax(0,1fr);gap:12px;align-items:start;font-weight:400;line-height:1.45;cursor:pointer}
+.akkoord input{width:24px;min-height:24px;height:24px;margin:0;padding:0;accent-color:var(--act)}
 #bmsg:not(:empty){background:var(--yel);padding:10px 14px;border-radius:6px;font-size:15px}
 .mini{display:flex;justify-content:center;gap:0}
 .mini .boek{width:92px;margin:0 -8px}
@@ -372,7 +374,7 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
 </section>
 </main>
 
-<footer class="ft"><div class="wrap"><span>© 2026 Goedgeleerd · <a href="mailto:sonnyn175@gmail.com">sonnyn175@gmail.com</a></span><nav aria-label="Voettekst"><a href="/">Bijles</a><a href="#boeken">Oefenboeken</a><a href="/rekenwereld">RekenWereld</a><a href="/#aanvraag">Plan een kennismaking</a></nav></div></footer>
+<footer class="ft"><div class="wrap"><span>© 2026 Goedgeleerd · <a href="mailto:sonnyn175@gmail.com">sonnyn175@gmail.com</a></span><nav aria-label="Voettekst"><a href="/">Bijles</a><a href="#boeken">Oefenboeken</a><a href="/rekenwereld">RekenWereld</a><a href="/#aanvraag">Plan een kennismaking</a><a href="/over-ons">Over ons</a><a href="/voorwaarden">Voorwaarden</a><a href="/voorwaarden#annuleren">Aankoop annuleren</a><a href="/privacy">Privacy</a></nav></div></footer>
 
 <dialog id="kijk" aria-labelledby="kijk-t">
   <button class="sluit" type="button" aria-label="Sluiten" data-sluit>×</button>
@@ -389,9 +391,11 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
       <div class="tot"><span>Totaal</span><b id="btot"></b></div>
       <label for="b-naam">Naam<input id="b-naam" name="naam" autocomplete="name" required></label>
       <label for="b-mail">E-mailadres voor de PDF<input id="b-mail" name="mail" type="email" autocomplete="email" required></label>
+      <label class="akkoord" for="b-ok"><input id="b-ok" type="checkbox" required><span>Mail de PDF meteen na mijn betaling. Ik begrijp dat ik de koop niet meer kan annuleren zodra de PDF is verstuurd.</span></label>
       <button class="btn wa" type="submit" id="bknop"></button>
       <p id="bmsg" role="status"></p>
       <p class="klein" id="buitleg"></p>
+      <p class="klein">Lees de <a href="/voorwaarden#bedenktijd" target="_blank">voorwaarden</a> en de <a href="/privacy" target="_blank">privacyverklaring</a>.</p>
     </div>
   </form>
 </dialog>
@@ -702,7 +706,7 @@ function toonKoop(id){
   $('#btot').textContent=euro(b.prijs);
   $('#bknop').textContent=b.betaallink?'Ga naar betalen':'Bestel via WhatsApp';
   $('#buitleg').textContent=b.betaallink?'Je betaalt veilig online. Daarna krijg je de PDF in je mail.':'Je bericht staat klaar in WhatsApp. Je krijgt daarna een Tikkie, en na betaling de PDF in je mail.';
-  $('#bmsg').textContent='';
+  $('#bmsg').textContent='';$('#b-ok').checked=false;
   if(kijk.open)kijk.close();
   koop.showModal();
 }
@@ -714,7 +718,7 @@ bform.addEventListener('submit',ev=>{
   const b=gekozen;
   if(b.betaallink){location.href=b.betaallink;return}
   const wat=b.id.startsWith('bundel')?b.titel:b.vaknaam+': '+b.titel;
-  const tekst=`Hoi! Ik wil graag een oefenboek kopen.\n\n*Boek:* ${wat}\n*Niveau:* ${niveau.naam}\n*Prijs:* ${euro(b.prijs)}\n*Naam:* ${naam.value.trim()}\n*E-mail:* ${mail.value.trim()}\n\n(besteld via de website van Goedgeleerd)`;
+  const tekst=`Hoi! Ik wil graag een oefenboek kopen.\n\n*Boek:* ${wat}\n*Niveau:* ${niveau.naam}\n*Prijs:* ${euro(b.prijs)}\n*Naam:* ${naam.value.trim()}\n*E-mail:* ${mail.value.trim()}\n\nMail de PDF meteen na mijn betaling. Ik begrijp dat ik de koop niet meer kan annuleren zodra de PDF is verstuurd.\n\n(besteld via de website van Goedgeleerd)`;
   window.open('https://wa.me/'+NUMMER+'?text='+encodeURIComponent(tekst),'_blank','noopener');
   $('#bmsg').textContent='WhatsApp gaat open met je bestelling. Druk daar op verzenden, dan krijg je een Tikkie.';
 });
