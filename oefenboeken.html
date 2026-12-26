@@ -127,6 +127,7 @@ h3{font:400 clamp(22px,2vw,28px)/1.15 var(--serif)}
 .winkel{padding:clamp(40px,8vh,90px) 0 clamp(50px,9vh,100px)}
 .kop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
 .kop p{max-width:30em;margin-top:.6em}
+.kop .meer{color:var(--act);font-weight:600;text-underline-offset:3px}
 .kop .actie{background:var(--yel);padding:10px 14px;border-radius:6px;width:fit-content}
 .filter{display:flex;flex-wrap:wrap;gap:8px}
 .filter button{min-height:46px;padding:0 18px;border:1.5px solid #857d68;border-radius:999px;background:#fff;color:var(--ink);font:500 16px "Instrument Sans","Tekst vervanger",sans-serif;cursor:pointer;transition:background .25s,border-color .25s,transform .2s var(--ease)}
@@ -165,6 +166,15 @@ h3{font:400 clamp(22px,2vw,28px)/1.15 var(--serif)}
 .bundel[hidden]{display:none}
 .bundel .glans{position:absolute;inset:-50% auto -50% -30%;width:30%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.08),transparent);transform:skewX(-20deg);animation:glans 5s ease-in-out 1s infinite}
 @keyframes glans{0%{left:-30%}40%,100%{left:130%}}
+
+/* alle niveaus */
+.alle{padding:0 0 clamp(50px,9vh,100px)}
+.alle p{margin-top:.6em}
+.alle dl{margin:clamp(20px,4vh,36px) 0 0;border-top:2px solid var(--ink)}
+.alle dl>div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:0 32px;align-items:baseline;padding:12px 0;border-bottom:1.5px solid rgba(31,28,20,.2)}
+.alle dt{font:400 clamp(22px,2vw,27px)/1.2 var(--serif)}
+.alle dd{display:flex;flex-wrap:wrap;gap:0 24px;margin:0}
+.alle a{display:inline-flex;align-items:center;min-height:44px;color:var(--act);text-underline-offset:3px}
 
 /* zo werkt het */
 .werkt{background:var(--soft);padding:clamp(50px,9vh,100px) 0}
@@ -277,7 +287,7 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
  .hero .wrap{grid-template-columns:minmax(0,1fr)}
  .stapel{height:260px;margin-top:6px}
  .stapel .boek{width:120px}
- .rij,.stap,.faq{grid-template-columns:minmax(0,1fr)}
+ .rij,.stap,.faq,.alle dl>div{grid-template-columns:minmax(0,1fr)}
  .stap li::after{display:none}
  .bundel{grid-template-columns:minmax(0,1fr)}
  .spread{grid-template-columns:minmax(0,1fr)}
@@ -306,7 +316,7 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
   <div class="wrap">
     <div>
       <h1>Oefenboeken die het <em>wél</em> uitleggen</h1>
-      <p class="sub">Voor rekenen, Nederlands en Engels, van groep 1 tot het vwo. Eerst een heldere uitleg in gewone taal, dan veel oefenen, en achterin alle antwoorden. Als PDF, om thuis te printen.</p>
+      <p class="sub">Voor rekenen, Nederlands en Engels, van groep 1 tot het vwo. Eerst een heldere uitleg in gewone taal, dan veel oefenen, en achterin alle antwoorden. Je krijgt het boek na betaling als PDF in je mail.</p>
       <div class="knoppen"><a class="btn" href="#boeken">Kies je niveau</a><a class="btn lijn" href="#boeken" id="naarExamen">Examentraining</a><a class="btn lijn" href="/leerpad">Oefen online als spel</a></div>
     </div>
     <div class="stapel" id="stapel" aria-hidden="true"></div>
@@ -327,7 +337,7 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
       <div class="niv" id="niv" role="group" aria-label="Niveau"></div>
     </div>
     <div class="kop">
-      <div><h2 class="voor" id="voor"></h2><p id="voorsub"></p><p class="actie"><b>Volg je bijles bij ons?</b> Dan krijg je 30% korting op de oefenboeken.</p></div>
+      <div><h2 class="voor" id="voor"></h2><p id="voorsub"></p><p><a class="meer" id="meer" href="/oefenboeken/groep-8"></a></p><p class="actie"><b>Volg je bijles bij ons?</b> Dan krijg je 30% korting op de oefenboeken.</p></div>
       <div class="filter" role="group" aria-label="Filter op vak">
         <button type="button" aria-pressed="true" data-f="alle">Alle vakken</button>
         <button type="button" aria-pressed="false" data-f="rekenen" id="f-rek">Rekenen</button>
@@ -363,11 +373,23 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
   </div>
 </section>
 
+<section class="alle" id="niveaus">
+  <div class="wrap">
+    <h2>Alle niveaus op een rij</h2>
+    <p>Per niveau lees je wat je leert en welk boek past, en kun je een paar vragen proberen.</p>
+    <dl>
+      <div><dt>Basisschool</dt><dd><a href="/oefenboeken/groep-1-2">Groep 1 en 2</a><a href="/oefenboeken/groep-3">Groep 3</a><a href="/oefenboeken/groep-4">Groep 4</a><a href="/oefenboeken/groep-5">Groep 5</a><a href="/oefenboeken/groep-6">Groep 6</a><a href="/oefenboeken/groep-7">Groep 7</a><a href="/oefenboeken/groep-8">Groep 8</a><a href="/oefenboeken/doorstroomtoets">Doorstroomtoets</a></dd></div>
+      <div><dt>Middelbare school</dt><dd><a href="/oefenboeken/vmbo">Vmbo en mavo</a><a href="/oefenboeken/havo">Havo</a><a href="/oefenboeken/vwo">Vwo</a></dd></div>
+      <div><dt>Eindexamen</dt><dd><a href="/oefenboeken/examentraining">Examentraining</a><a href="/oefenboeken/examentraining-vmbo">Vmbo</a><a href="/oefenboeken/examentraining-havo">Havo</a><a href="/oefenboeken/examentraining-vwo">Vwo</a></dd></div>
+    </dl>
+  </div>
+</section>
+
 <section class="werkt">
   <div class="wrap">
     <h2 data-in>Zo werkt het</h2>
     <ol class="stap">
-      <li data-in style="--w:.05s"><h3>Kies een boek</h3><p>Kijk gratis in het boek. De eerste bladzijden zijn open, de rest ontgrendel je met je aankoop.</p></li>
+      <li data-in style="--w:.05s"><h3>Kies een boek</h3><p>Kijk gratis in het boek. Je ziet de inhoud en een paar oefeningen. Het hele boek krijg je na betaling in je mail.</p></li>
       <li data-in style="--w:.15s"><h3>Bestel en betaal</h3><p>Je bestelling staat klaar in WhatsApp. Je krijgt een Tikkie, dus betalen gaat gewoon met iDEAL.</p></li>
       <li data-in style="--w:.25s"><h3>Ontvang je PDF</h3><p>Na betaling krijg je het boek als PDF in je mail. Print het zo vaak als je wilt voor je eigen gezin.</p></li>
     </ol>
@@ -378,7 +400,7 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
   <div class="wrap">
     <h2 data-in>Vragen over de boeken</h2>
     <div class="faq" data-in>
-      <details><summary>Is het een papieren boek?</summary><p>Nee, je krijgt een PDF. Die kun je printen of op een tablet gebruiken. Zo is hij meteen bij je en kun je oefeningen opnieuw printen.</p></details>
+      <details><summary>Is het een papieren boek?</summary><p>Nee, je krijgt een PDF. Die kun je printen of op een tablet gebruiken. Je downloadt hem niet zelf: we mailen hem zodra je betaald hebt. Oefeningen kun je zo vaak printen als je wilt.</p></details>
       <details><summary>Voor welk niveau zijn de boeken?</summary><p>Er is een boek voor elke groep van de basisschool, en voor vmbo basis, kader, gt, havo en vwo in de onderbouw. Op de basisschool zijn er ook boeken voor de zaakvakken: wereldoriëntatie in groep 1 t/m 4, aardrijkskunde, geschiedenis en natuur en techniek in groep 5 t/m 8, en verkeer in groep 4 t/m 8. Voor groep 8 en de examenklas is er ook examentraining. Kies bovenaan je niveau. Twijfel je? Stuur een berichtje, dan denk ik mee.</p></details>
       <details><summary>Wat zit er in de zaakvakkenboeken?</summary><p>Wat je kind in die groep moet weten, volgens de kerndoelen voor de basisschool: kaarten en topografie, de tijdvakken van de geschiedenis, proefjes en techniek, en de verkeersregels. Elk jaar hoort er topografie bij. Bij verkeer in groep 7 hoort een proefexamen voor het verkeersexamen.</p></details>
       <details><summary>Zitten de antwoorden erbij?</summary><p>Ja, achterin elk boek staan alle antwoorden, met bij de lastige opgaven een korte uitleg waarom.</p></details>
@@ -444,6 +466,7 @@ const NUMMER='31644977294';
 const BETAALLINKS={};
 
 // Niveaus. "prijs" is de prijs per boek op dat niveau.
+// De pagina's in /oefenboeken/ worden hieruit gemaakt. Draai na een wijziging tot "Opbouw": node bouw/niveaupaginas.mjs
 const NIVEAUS=[
   {id:'groep-1-2',naam:'Groep 1 en 2',kort:'groep 1 en 2',school:'basis',prijs:9.95},
   {id:'groep-3',naam:'Groep 3',kort:'groep 3',school:'basis',prijs:9.95},
@@ -485,7 +508,7 @@ const INHOUD={
   'groep-5':'Alle tafels en meten|7×8|Ken je 7 × 8 niet? Doe 7 × 4 = 28 en dat twee keer: 56.|Alle tafels;Delen met tafels;Sommen tot 1000;Afronden;Meten: cm, m en km;Elke dag tien minuten;Eindtoets;Antwoorden|10 × 3 =;6 × 4 =;5 × 7 =;3 × 7 =;6 × 9 =',
   'groep-6':'Breuken en kommagetallen|¾|Gelijknamig maken: zoek een getal waar beide noemers in passen. Bij ⅓ en ¼ is dat 12.|Wat is een breuk?;Gelijknamig maken;Breuken optellen;Kommagetallen;Breuk en kommagetal;Verhaalsommen;Elke dag tien minuten;Eindtoets;Antwoorden|1/5 van 30 =;1/2 van 8 =;2/3 van 12 =;3/4 van 40 =;2/5 van 35 =',
   'groep-7':'Procenten en verhoudingen|%|Procent betekent “van de honderd”. 25% is dus 25 van de 100, dat is een kwart.|Wat is een procent?;Procenten uitrekenen;Korting en btw;Verhoudingstabellen;Schaal en kaarten;Verhaalsommen;Elke dag tien minuten;Eindtoets;Antwoorden|7/20 = … %;21/50 = … %;0,43 = … %;0,46 = … %;37% = (kommagetal)',
-  'groep-8':'Klaar voor de doorstroomtoets|?|Lees een verhaalsom twee keer. Streep aan wat je moet uitrekenen.|Getallen en bewerkingen;Breuken en procenten;Verhoudingen;Meten en meetkunde;Tabellen en grafieken;Verhaalsommen met meer stappen;Elke dag tien minuten;Oefentoets;Antwoorden|46 × 33 =;46 × 39 =;135 : 5 =;1782 : 11 =;7,8 × 9 =',
+  'groep-8':'Rekenen: klaar voor de doorstroomtoets|?|Lees een verhaalsom twee keer. Streep aan wat je moet uitrekenen.|Getallen en bewerkingen;Breuken en procenten;Verhoudingen;Meten en meetkunde;Tabellen en grafieken;Verhaalsommen met meer stappen;Elke dag tien minuten;Oefentoets;Antwoorden|46 × 33 =;46 × 39 =;135 : 5 =;1782 : 11 =;7,8 × 9 =',
   'vmbo-b':'Rekenen in het dagelijks leven|€|Bij korting reken je eerst 10% uit. Dat is de prijs gedeeld door 10.|Geld en wisselgeld;Tijd en roosters;Procenten en korting;Meten en eenheden;Tabellen lezen;Elke dag tien minuten;Eindtoets;Antwoorden|€ 20 − € 13,40 =;€ 20 − € 6,90 =;Twee broodjes van € 2,75 en een drankje van € 1,90. Hoeveel betaal je?;Je betaalt contant. Rond af op 5 cent: € 8,67;Rond af op 5 cent: € 12,98',
   'vmbo-k':'Getallen en verhoudingen|:|Een verhoudingstabel houdt alles eerlijk: wat je boven doet, doe je ook onder.|Negatieve getallen;Breuken en kommagetallen;Verhoudingstabellen;Procenten;Grafieken;Formules lezen;Elke dag tien minuten;Eindtoets;Antwoorden|−9 + 6 =;−10 + 3 =;−4 − 14 =;−5 − 9 =;−6 × 2 =',
   'vmbo-gt':'Algebra: de start|x|Een letter is een getal dat je nog niet weet. Wat je links doet, doe je ook rechts.|Rekenen met letters;Haakjes wegwerken;Vergelijkingen oplossen;Formules en grafieken;Stelling van Pythagoras;Elke dag tien minuten;Eindtoets;Antwoorden|9x + 9x =;3x + 9x =;7a + 8b + 4a =;9a + 8b + 5a =;7x × 5x =',
@@ -499,7 +522,7 @@ const INHOUD={
   'groep-5':'Spelling en zinnen|?!|Een vraag eindigt op een vraagteken. Een zin die iets uitroept op een uitroepteken.|Leestekens;Woordsoorten;Open en gesloten lettergrepen;Samenstellingen;Zinnen maken;Eindtoets;Woordkaartjes;Antwoorden|Kies punt, vraagteken of uitroepteken: Waar woon jij_, Help, brand_, Ik lees een boek_;Welk leesteken? Hoe laat is het_ (? / . / !);Welk leesteken? Pas op, een auto_ (! / . / ?);Welk leesteken? Wij gaan morgen naar het bos_ (? / ! / .);Zet komma’s: Ik koop brood melk kaas en eieren.',
   'groep-6':'Begrijpend lezen|¶|Lees eerst de vragen. Dan weet je waar je in de tekst op moet letten.|Waar gaat de tekst over?;Hoofdgedachte vinden;Signaalwoorden;Moeilijke woorden snappen;Feit of mening;Eindtoets;Woordkaartjes;Antwoorden|Welk woord laat een tegenstelling zien? (en / maar / want);Kies: Ik ben moe, … ik ga naar bed. (maar / dus / toch);Kies: Hij kwam te laat, … de bus reed niet. (want / maar / dus);Kies: Ik hou van fruit, … appels en peren. (daarna / toch / zoals);Kies: Zij is klein. … springt ze het hoogst van allemaal. (Dus / Want / Toch)',
   'groep-7':'Werkwoordspelling|d/t|Stap 1: zoek de persoonsvorm. Stap 2: zoek het onderwerp. Stap 3: ik-vorm + t? Dan: hij vindt, jij wordt.|Persoonsvorm vinden;Tegenwoordige tijd: d, t of dt;Verleden tijd en ’t kofschip;Voltooid deelwoord;Sterke werkwoorden;Dictees;Eindtoets;Antwoorden|Schrijf de persoonsvorm op: De hond blaft hard. / Wij hebben gewonnen. / Morgen komt oma eten.;Schrijf het onderwerp op: De hond blaft hard. / Morgen komt oma eten. / Kun jij mij helpen?;Zoek pv en onderwerp: Na de les fietsen Bo en Lars naar het veld.;Zet in de verleden tijd en onderstreep de pv: Zij schrijft een brief.;Zoek de pv: De taart die op tafel staat, is voor jou.',
-  'groep-8':'Klaar voor de doorstroomtoets|Taal|Bij een lastige vraag: streep eerst de antwoorden weg die zeker niet kunnen.|Spelling;Werkwoorden;Begrijpend lezen;Woordenschat;Zinsbouw;Oefentoets;Woordkaartjes;Antwoorden|Schrijf het meervoud op: foto, baby, tafel;Welke is goed? Schrijf het goede woord op: chauffeur / sjauffeur, interessant / intresant, onmiddellijk / onmiddelijk;Maak één woord: hond + hok;Maak één woord: zon + scherm;Kies: Ik kom … naar je toe. (meteen / met een)',
+  'groep-8':'Nederlands: klaar voor de doorstroomtoets|Taal|Bij een lastige vraag: streep eerst de antwoorden weg die zeker niet kunnen.|Spelling;Werkwoorden;Begrijpend lezen;Woordenschat;Zinsbouw;Oefentoets;Woordkaartjes;Antwoorden|Schrijf het meervoud op: foto, baby, tafel;Welke is goed? Schrijf het goede woord op: chauffeur / sjauffeur, interessant / intresant, onmiddellijk / onmiddelijk;Maak één woord: hond + hok;Maak één woord: zon + scherm;Kies: Ik kom … naar je toe. (meteen / met een)',
   'vmbo-b':'Lezen en spellen|abc|Lees een opdracht hardop. Zo mis je geen woord.|Teksten uit het dagelijks leven;Spelling van veelgebruikte woorden;Werkwoorden in de tegenwoordige tijd;Formulieren invullen;Een kort bericht schrijven;Eindtoets;Woordkaartjes;Antwoorden|Maak het meervoud: raam, pan, boom;Vul in: ei of ij: tr__n, t__d, pl__n;Vul in: au of ou: bl__w, vr__w, k__d;Eindigt het op d of t? hon_, kran_, bro_d: ik eet broo_;Welk woord is goed? (intresse / interesse / intereese)',
   'vmbo-k':'Zinsontleding en werkwoorden|pv|De persoonsvorm verandert als je de zin in een andere tijd zet.|Persoonsvorm en onderwerp;Werkwoordelijk gezegde;Lijdend voorwerp;d, t of dt;Verleden tijd;Eindtoets;Woordkaartjes;Antwoorden|Wat is de persoonsvorm? Morgen gaat Noor op reis. / Heb jij mijn sleutels gezien? / De honden blaffen de hele nacht.;Wat is het onderwerp? Gisteren viel mijn zusje. / Op het dak zitten twee duiven. / Wanneer begint de les?;Zet in de verleden tijd en onderstreep de pv: ‘De bus stopt hier niet.’;Verander het onderwerp in meervoud: ‘De leerling levert zijn werk in.’;Hoeveel persoonsvormen? ‘Ik blijf thuis omdat ik ziek ben.’',
   'vmbo-gt':'Schrijven en formuleren|Aa|Een goede alinea heeft één onderwerp. De eerste zin zegt waar het over gaat.|Een tekst opbouwen;Alinea’s schrijven;Verwijswoorden;Formeel en informeel;Een brief en een e-mail;Eindtoets;Woordkaartjes;Antwoorden|Kies die, dat of wat: het boek … ik lees, de film … draait, alles … je zegt;Kies hun, hen of zij: Ik geef het aan …, … komen morgen. / Dat is … auto.;Waar verwijst ‘die’ naar? ‘De trainer sprak met de vader. Die was boos.’ Wat is het probleem en hoe los je het op?;Verbeter: ‘Hun hebben het meisje die viel geholpen.’;Verbeter: ‘De gemeente heeft haar plannen klaar. Hun willen snel beginnen.’',
@@ -661,6 +684,9 @@ const BOEK={
   'engels/ex-vwo':[25,149,4,[4,5,7,9,12,14,19,23,24]]
 };
 
+// Een bundel is 22% goedkoper dan de boeken los, afgerond op hele euro's.
+const bundelPrijs=los=>Math.round(los*.78);
+
 // ---- Opbouw ----
 const $=s=>document.querySelector(s),e=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
 const euro=p=>'€ '+p.toFixed(2).replace('.',',').replace(',00',',-');
@@ -678,18 +704,23 @@ function maakBoek(vak,niv){
     wat:ex?examen+'.':'Over '+(v.zaak?inhoud.slice(0,3).map(h=>/^(Karel|Willem)/.test(h)?h:h[0].toLowerCase()+h.slice(1)):inhoud.slice(0,3).map(h=>h.toLowerCase())).join(', ')+' en meer.',
     punten:ex?['Uitleg per soort examenvraag','Een volledig proefexamen'+(niv.id==='ex-doorstroom'?'':' met normering'),'Uitwerkingen bij elke vraag']:[klein?'Grote letters en veel plaatjes':'Uitleg in gewone taal met voorbeelden',opgaven+' oefeningen',klein?'Om samen met een ouder te doen':'Alle antwoorden achterin']};
 }
-let niveau=NIVEAUS.find(n=>'#'+n.id===location.hash)||NIVEAUS[6],boeken=[],bundel={},zbundel={};
+// Pagina met leerdoelen per niveau, waar die anders heet dan het niveau zelf
+const PAGINA={'vmbo-b':'vmbo','vmbo-k':'vmbo','vmbo-gt':'vmbo','ex-doorstroom':'doorstroomtoets','ex-vmbo-b':'examentraining-vmbo','ex-vmbo-k':'examentraining-vmbo','ex-vmbo-gt':'examentraining-vmbo','ex-havo':'examentraining-havo','ex-vwo':'examentraining-vwo'};
+// Adressen: #groep-8 kiest een niveau, #groep-8/rekenen opent de bestelling (ook /bundel en /bundel-zaak), #groep-8/rekenen/kijk het inkijkexemplaar.
+const uitAdres=()=>{const [id,wat,kijk]=location.hash.slice(1).split('/');return {n:NIVEAUS.find(n=>n.id===id),wat,kijk:kijk==='kijk'}};
+const start=uitAdres();
+let niveau=start.n||NIVEAUS[6],boeken=[],bundel={},zbundel={};
 const telwoord=n=>['nul','een','twee','drie','vier','vijf','zes','zeven'][n]||String(n);
 function maakBundel(id,lijst,n,titel){
   const los=lijst.reduce((a,b)=>a+b.prijs,0);
-  return {id,titel,boeken:lijst,prijs:Math.round(los*.78),los,betaallink:BETAALLINKS[id+'/'+n.id]||''};
+  return {id,titel,boeken:lijst,prijs:bundelPrijs(los),los,betaallink:BETAALLINKS[id+'/'+n.id]||''};
 }
 
 function boek(b,klein){
   const w=e('div','boek'),b3=e('div','b3');
   w.style.setProperty('--kl',b.kl);w.style.setProperty('--kt',b.kt);
   const kaft=e('div','kaft');
-  const kt=b.ex?b.titel.replace(/^Examentraining (\w)/,(m,c)=>c.toUpperCase()):b.titel;
+  const kt=b.titel.replace(/^(?:Examentraining|Rekenen:|Nederlands:) (\w)/,(m,c)=>c.toUpperCase());
   const tt=e('b',null,kt);if(b.vak==='engels'&&!b.ex)tt.lang='en';
   if(b.ex)kaft.classList.add('exk');
   const top=e('div');if(kt.length>20)tt.className='lang';top.append(e('small',null,b.vaknaam),tt);
@@ -735,6 +766,7 @@ function kiesNiveau(n,nieuweSchool){
   const {los,prijs:bp}=bundel;
   const voor=$('#voor');voor.replaceChildren(ex?'Examentraining voor ':'Oefenboeken voor ',Object.assign(e('em'),{textContent:n.kort}));
   $('#voorsub').textContent=ex?(n.id==='ex-doorstroom'?'Rekenen, lezen en taalverzorging: de drie onderdelen van de doorstroomtoets. Met een proeftoets en uitwerkingen.':'Opgebouwd zoals het echte centraal examen, met dezelfde soort vragen, tips per vraagsoort en een proefexamen met normering.'):n.school==='vo'?'Voor de onderbouw: klas 1 en 2. Elk boek volgt dezelfde aanpak als de bijles: eerst snappen, dan oefenen.':'Elk boek volgt dezelfde aanpak als de bijles: eerst snappen waar het misgaat, dan pas oefenen.';
+  $('#meer').href='/oefenboeken/'+(PAGINA[n.id]||n.id);$('#meer').textContent='Leerdoelen en voorbeeldvragen voor '+n.kort;
   $('#f-rek').textContent=boeken[0].vaknaam;
   $('#btitel').textContent=bundel.titel;
   const namen=bundel.boeken.map(b=>b.vaknaam);
@@ -754,7 +786,7 @@ function toonKaarten(){
     const k=e('article','kaart nieuw');k.dataset.vak=b.vak;k.style.animationDelay=i*.09+'s';k.style.setProperty('--bg',b.bg);
     const lab=e('div','lab');if(b.ex)lab.append(e('span','examen',b.niv.id==='ex-doorstroom'?'Doorstroomtoets':'Eindexamen'));lab.append(e('span',null,b.vaknaam));if(b.niv.id!=='ex-doorstroom')lab.append(e('span',null,b.niveau));lab.append(e('span',null,b.blz+' bladzijden'));
     const ul=e('ul');b.punten.forEach(p=>ul.append(e('li',null,p)));
-    const onder=e('div','onder'),pr=e('p','prijs',euro(b.prijs));pr.append(e('small',null,'PDF, direct te printen'));
+    const onder=e('div','onder'),pr=e('p','prijs',euro(b.prijs));pr.append(e('small',null,'PDF per mail, na betaling'));
     const ac=e('div','acties'),kijk=e('button','btn lijn','Kijk binnen'),koop=e('button','btn','Koop');
     kijk.type=koop.type='button';kijk.dataset.kijk=b.id;koop.dataset.koop=b.id;
     kijk.setAttribute('aria-label','Kijk binnen in '+b.titel);koop.setAttribute('aria-label','Koop '+b.titel+' voor '+euro(b.prijs));
@@ -794,8 +826,8 @@ function toonKijk(b){
   const ol2=e('ol','oef');b.oef.forEach(o=>{const li=e('li'),s=e('span',null,o);s.append(e('span','vak'));li.append(s);ol2.append(li)});
   r.append(e('p','ov',b.hfst?'Uit hoofdstuk '+b.hfst:'Uit dit boek'),e('h4',null,b.hfst?b.inhoud[b.hfst-1][0]:'Probeer het zelf'),e('p','uitleg',(b.ex?'Examentip: ':'Tip: ')+b.uitleg),ol2,e('span','nr','3'));
   const dicht=e('div','dicht'),inn=e('div','dicht-in');
-  const knop=e('button','btn','Ontgrendel voor '+euro(b.prijs));knop.type='button';knop.dataset.koop=b.id;
-  inn.append(slotSvg(),e('p',null,'Nog '+(b.blz-3)+' bladzijden achter slot'),knop,e('small',null,'Je krijgt het hele boek als PDF'));
+  const knop=e('button','btn','Bestel voor '+euro(b.prijs));knop.type='button';knop.dataset.koop=b.id;
+  inn.append(slotSvg(),e('p',null,'Nog '+(b.blz-3)+' bladzijden achter slot'),knop,e('small',null,'Na betaling krijg je het hele boek als PDF in je mail'));
   r.append(dicht,inn);spread.append(l,r);
   kijk.showModal();spread.scrollTop=0;
 }
@@ -823,7 +855,7 @@ bform.addEventListener('submit',ev=>{
   if(!bform.reportValidity())return;
   const b=gekozen;
   if(b.betaallink){location.href=b.betaallink;return}
-  const wat=b.id.startsWith('bundel')?b.titel:b.vaknaam+': '+b.titel;
+  const wat=b.id.startsWith('bundel')||b.titel.startsWith(b.vaknaam+':')?b.titel:b.vaknaam+': '+b.titel;
   const tekst=`Hoi! Ik wil graag een oefenboek kopen.\n\n*Boek:* ${wat}\n*Niveau:* ${niveau.naam}\n*Prijs:* ${euro(b.prijs)}\n*Naam:* ${naam.value.trim()}\n*E-mail:* ${mail.value.trim()}\n\nMail de PDF meteen na mijn betaling. Ik begrijp dat ik de koop niet meer kan annuleren zodra de PDF is verstuurd.\n\n(besteld via de website van Goedgeleerd)`;
   window.open('https://wa.me/'+NUMMER+'?text='+encodeURIComponent(tekst),'_blank','noopener');
   $('#bmsg').textContent='WhatsApp gaat open met je bestelling. Druk daar op verzenden, dan krijg je een Tikkie.';
@@ -837,8 +869,15 @@ document.addEventListener('click',ev=>{
 // klik naast het venster sluit het
 for(const d of [kijk,koop])d.addEventListener('click',ev=>{if(ev.target===d)d.close()});
 $('#naarExamen').addEventListener('click',()=>{if(niveau.school!=='ex')kiesNiveau(NIVEAUS.find(n=>n.id==='ex-havo'),true)});
-addEventListener('hashchange',()=>{const n=NIVEAUS.find(n=>'#'+n.id===location.hash);if(n&&n!==niveau)kiesNiveau(n,n.school!==niveau.school)});
+function openUitAdres({n,wat,kijk}){
+  if(!n||!wat)return;
+  const b=boeken.find(b=>b.vak===wat);
+  if(b)kijk?toonKijk(b):toonKoop(b.id);
+  else if(wat==='bundel'||wat==='bundel-zaak'&&zbundel.boeken.length>1)toonKoop(wat);
+}
+addEventListener('hashchange',()=>{const a=uitAdres();if(!a.n)return;if(a.n!==niveau||a.wat)kiesNiveau(a.n,a.n.school!==niveau.school);openUitAdres(a)});
 kiesNiveau(niveau,true);
+openUitAdres(start);
 }
 </script>
 </body>

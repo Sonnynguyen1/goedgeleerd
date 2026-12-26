@@ -1,0 +1,1852 @@
+{
+ "rekenen/groep-1-2": {
+  "leert": {
+   "Tellen tot 10": "Ik kan tellen tot 10 en ik weet hoeveel er zijn.",
+   "Meer, minder, evenveel": "Ik kan zien waar er meer, minder of evenveel zijn.",
+   "Vormen herkennen": "Ik ken de cirkel, het vierkant, de driehoek en de rechthoek.",
+   "Patronen maken": "Ik zie wat zich herhaalt en ik weet wat er daarna komt.",
+   "Tellen tot 20": "Ik kan verder tellen dan 10, tot en met 20.",
+   "Eindspel": "Kijk eens wat je al kunt!"
+  },
+  "vragen": [
+   [
+    "Waar zijn er meer? 🍎🍎🍎🍎🍌🍌 (appels / bananen)",
+    "appels"
+   ],
+   [
+    "Waar zijn er minder? 🐶🐶🐱🐱🐱🐱🐱 (honden / katten)",
+    "honden"
+   ],
+   [
+    "Zijn het er evenveel? 🍓🍓🍓🍓🍋🍋🍋🍋🍋 (ja / nee)",
+    "nee, er is één citroen meer"
+   ]
+  ]
+ },
+ "rekenen/groep-3": {
+  "leert": {
+   "Getallen tot 20": "Ik ken alle getallen tot 20 en ik weet waar ze horen.",
+   "Splitsen": "Ik kan een getal in twee stukken verdelen.",
+   "Plussommen": "Ik kan plussommen maken tot 20.",
+   "Minsommen": "Ik kan minsommen maken tot 20.",
+   "Dubbelen en helften": "Ik ken de dubbelen tot 20 en ik kan de helft nemen.",
+   "Geld tot 20 euro": "Ik kan geld tellen en betalen tot 20 euro.",
+   "Eindtoets": "Laat zien wat je kunt!"
+  },
+  "vragen": [
+   [
+    "10 is 7 en",
+    "3"
+   ],
+   [
+    "8 is 5 en",
+    "3"
+   ],
+   [
+    "14 is 6 en",
+    "8"
+   ]
+  ]
+ },
+ "rekenen/groep-4": {
+  "leert": {
+   "Tafels van 1, 2 en 10": "Ik ken de tafels van 1, 2 en 10 uit mijn hoofd.",
+   "Tafel van 5": "Ik ken de tafel van 5 en ik kan ermee op de klok rekenen.",
+   "Sommen tot 100": "Ik kan plus- en minsommen maken tot 100.",
+   "Hele en halve uren": "Ik kan hele en halve uren op de klok lezen en tekenen.",
+   "Kwartieren": "Ik kan kwart over en kwart voor lezen.",
+   "Eindtoets": "Alles door elkaar. Heb je er 11 of meer goed? Geweldig!"
+  },
+  "vragen": [
+   [
+    "6 × 10 =",
+    "60"
+   ],
+   [
+    "10 × 5 =",
+    "50"
+   ],
+   [
+    "… × 2 = 14",
+    "7"
+   ]
+  ]
+ },
+ "rekenen/groep-5": {
+  "leert": {
+   "Alle tafels": "Ik ken de tafels van 1 tot en met 10 en ik heb een truc als ik er een vergeet.",
+   "Delen met tafels": "Ik kan een deelsom oplossen door aan de tafels te denken.",
+   "Sommen tot 1000": "Ik kan optellen en aftrekken met getallen tot 1000.",
+   "Afronden": "Ik kan afronden op tientallen en honderdtallen.",
+   "Meten: cm, m en km": "Ik kan lengtes meten en omrekenen.",
+   "Eindtoets": "Alle onderdelen door elkaar. 13 of meer goed is een topscore!"
+  },
+  "vragen": [
+   [
+    "6 × 4 =",
+    "24"
+   ],
+   [
+    "5 × 7 =",
+    "35"
+   ],
+   [
+    "6 × 9 =",
+    "54"
+   ]
+  ]
+ },
+ "rekenen/groep-6": {
+  "leert": {
+   "Wat is een breuk?": "Ik weet wat de teller en de noemer zijn en ik kan een breuk aflezen, vergelijken en uitrekenen.",
+   "Gelijknamig maken": "Ik kan twee breuken dezelfde noemer geven, zodat ik ze kan vergelijken.",
+   "Breuken optellen": "Ik kan breuken bij elkaar optellen en van elkaar aftrekken.",
+   "Kommagetallen": "Ik kan kommagetallen lezen, vergelijken, optellen, aftrekken en keer 10 of 100 doen.",
+   "Breuk en kommagetal": "Ik kan een breuk omzetten in een kommagetal en andersom.",
+   "Verhaalsommen": "Ik kan in een verhaal ontdekken welke som ik moet maken.",
+   "Eindtoets": "Alles door elkaar. Heb je er 12 of meer goed? Dan heb je dit boek echt onder de knie."
+  },
+  "vragen": [
+   [
+    "1/5 van 30 =",
+    "6"
+   ],
+   [
+    "2/3 van 12 =",
+    "8"
+   ],
+   [
+    "3/4 van 40 =",
+    "30"
+   ]
+  ]
+ },
+ "rekenen/groep-7": {
+  "leert": {
+   "Wat is een procent?": "Ik weet dat procent “van de honderd” betekent en ik kan procent, breuk en kommagetal omwisselen.",
+   "Procenten uitrekenen": "Ik kan een percentage van een getal uitrekenen.",
+   "Korting en btw": "Ik kan uitrekenen wat iets kost na korting of met btw erbij.",
+   "Verhoudingstabellen": "Ik kan een verhoudingstabel invullen en gebruiken.",
+   "Schaal en kaarten": "Ik kan met schaal rekenen op kaarten en tekeningen.",
+   "Verhaalsommen": "Ik kan procenten, verhoudingen en schaal herkennen in een verhaal.",
+   "Eindtoets": "13 of meer goed? Dan ben je klaar voor groep 8."
+  },
+  "vragen": [
+   [
+    "7/20 = … %",
+    "35%"
+   ],
+   [
+    "0,43 = … %",
+    "43%"
+   ],
+   [
+    "37% = (kommagetal)",
+    "0,37"
+   ]
+  ]
+ },
+ "rekenen/groep-8": {
+  "leert": {
+   "Getallen en bewerkingen": "Ik kan vlot rekenen met grote getallen, kommagetallen en in de goede volgorde.",
+   "Breuken en procenten": "Ik kan rekenen met breuken en procenten, en ze met elkaar vergelijken.",
+   "Verhoudingen": "Ik kan verhoudingen, schaal en snelheid uitrekenen.",
+   "Meten en meetkunde": "Ik kan omtrek, oppervlakte en inhoud berekenen en maten omrekenen.",
+   "Tabellen en grafieken": "Ik kan gegevens aflezen uit een tabel of grafiek en een gemiddelde berekenen.",
+   "Verhaalsommen met meer stappen": "Ik kan een lange som in kleine stappen verdelen.",
+   "Oefentoets": "Neem 45 minuten de tijd. Schrijf je berekening op. Elke vraag is 1 punt."
+  },
+  "vragen": [
+   [
+    "46 × 33 =",
+    "1518"
+   ],
+   [
+    "1782 : 11 =",
+    "162"
+   ],
+   [
+    "7,8 × 9 =",
+    "70,2"
+   ]
+  ]
+ },
+ "rekenen/vmbo-b": {
+  "leert": {
+   "Geld en wisselgeld": "Ik kan bedragen optellen, afronden en wisselgeld uitrekenen.",
+   "Tijd en roosters": "Ik kan rekenen met uren en minuten en een rooster lezen.",
+   "Procenten en korting": "Ik kan een percentage en een nieuwe prijs uitrekenen.",
+   "Meten en eenheden": "Ik kan maten omrekenen en omtrek, oppervlakte en inhoud uitrekenen.",
+   "Tabellen lezen": "Ik kan snel iets opzoeken en ermee rekenen.",
+   "Eindtoets": "14 vragen, 45 minuten. Rekenmachine mag."
+  },
+  "vragen": [
+   [
+    "€ 20 − € 13,40 =",
+    "€ 6,60"
+   ],
+   [
+    "Twee broodjes van € 2,75 en een drankje van € 1,90. Hoeveel betaal je?",
+    "€ 7,40"
+   ],
+   [
+    "Je betaalt contant. Rond af op 5 cent: € 8,67",
+    "€ 8,65"
+   ]
+  ]
+ },
+ "rekenen/vmbo-k": {
+  "leert": {
+   "Negatieve getallen": "Ik kan rekenen met getallen onder nul.",
+   "Breuken en kommagetallen": "Ik kan breuken vereenvoudigen, optellen, vermenigvuldigen en omzetten.",
+   "Verhoudingstabellen": "Ik kan met een verhoudingstabel rekenen.",
+   "Procenten": "Ik kan rekenen met procenten, ook met een groeifactor.",
+   "Grafieken": "Ik kan een grafiek lezen en tekenen.",
+   "Formules lezen": "Ik kan een formule invullen en zelf een woordformule maken.",
+   "Eindtoets": "15 vragen, 45 minuten."
+  },
+  "vragen": [
+   [
+    "−9 + 6 =",
+    "−3"
+   ],
+   [
+    "−4 − 14 =",
+    "−18"
+   ],
+   [
+    "−6 × 2 =",
+    "−12"
+   ]
+  ]
+ },
+ "rekenen/vmbo-gt": {
+  "leert": {
+   "Rekenen met letters": "Ik kan gelijksoortige termen samennemen.",
+   "Haakjes wegwerken": "Ik kan haakjes wegwerken.",
+   "Vergelijkingen oplossen": "Ik kan een lineaire vergelijking oplossen met de balansmethode.",
+   "Formules en grafieken": "Ik kan bij een lineaire formule een grafiek tekenen en andersom.",
+   "Stelling van Pythagoras": "Ik kan een zijde van een rechthoekige driehoek berekenen.",
+   "Eindtoets": "15 vragen, 50 minuten."
+  },
+  "vragen": [
+   [
+    "9x + 9x =",
+    "18x"
+   ],
+   [
+    "7a + 8b + 4a =",
+    "11a + 8b"
+   ],
+   [
+    "7x × 5x =",
+    "35x²"
+   ]
+  ]
+ },
+ "rekenen/havo": {
+  "leert": {
+   "Haakjes en merkwaardige producten": "Ik kan dubbele haakjes wegwerken en merkwaardige producten herkennen.",
+   "Lineaire vergelijkingen": "Ik kan lineaire vergelijkingen oplossen, ook met haakjes en breuken.",
+   "Lineaire formules": "Ik kan een formule van een lijn opstellen en snijpunten berekenen.",
+   "Kwadratische vergelijkingen": "Ik kan kwadratische vergelijkingen oplossen met drie methodes.",
+   "Machten en wortels": "Ik kan rekenen met machten en wortels vereenvoudigen.",
+   "Eindtoets": "16 vragen, 60 minuten, zonder rekenmachine waar het kan."
+  },
+  "vragen": [
+   [
+    "(x + 5)(x + 9) =",
+    "x² + 14x + 45"
+   ],
+   [
+    "(x + 8)(x − 5) =",
+    "x² + 3x − 40"
+   ],
+   [
+    "(x + 11)² =",
+    "x² + 22x + 121"
+   ]
+  ]
+ },
+ "rekenen/vwo": {
+  "leert": {
+   "Machten en wortels": "Ik kan rekenen met negatieve en gebroken exponenten.",
+   "Ontbinden in factoren": "Ik kan herkennen welke manier van ontbinden past.",
+   "Kwadratische vergelijkingen": "Ik kan elke kwadratische vergelijking oplossen en de discriminant gebruiken.",
+   "Functies en grafieken": "Ik ken functienotatie, toppen, nulpunten en transformaties.",
+   "Ongelijkheden": "Ik kan lineaire en kwadratische ongelijkheden oplossen.",
+   "Eindtoets": "16 vragen, 70 minuten, exact en zonder rekenmachine."
+  },
+  "vragen": [
+   [
+    "Bereken exact: 2⁻³",
+    "⅛"
+   ],
+   [
+    "√48 − √27 =",
+    "4√3 − 3√3 = √3"
+   ],
+   [
+    "Maak de noemer wortelvrij: 6/√3",
+    "2√3"
+   ]
+  ]
+ },
+ "rekenen/ex-doorstroom": {
+  "leert": {
+   "Zo werkt de doorstroomtoets": "Ik weet wat de toets is en hoe ik hem rustig maak.",
+   "Getallen en bewerkingen": "Ik kan handig rekenen met hele getallen, kommagetallen en breuken.",
+   "Verhoudingen en procenten": "Ik kan rekenen met verhoudingen, procenten en schaal.",
+   "Meten en meetkunde": "Ik kan maten omrekenen en omtrek, oppervlakte en inhoud berekenen.",
+   "Tabellen en grafieken": "Ik kan gegevens aflezen en ermee rekenen.",
+   "Proeftoets 1F en 1S": "25 vragen, 45 minuten, geen rekenmachine. Vraag 1 tot 13 is ongeveer 1F, vanaf 14 wordt het 1S.",
+   "Proeftoets 2 met nieuwe opgaven": "25 vragen, 45 minuten, geen rekenmachine. Vergelijk je score met proeftoets 1."
+  },
+  "vragen": [
+   [
+    "8 × 81 =",
+    "648"
+   ],
+   [
+    "234 : 6 =",
+    "39"
+   ],
+   [
+    "18 − 1,75 =",
+    "16,25"
+   ]
+  ]
+ },
+ "rekenen/ex-vmbo-b": {
+  "leert": {
+   "Zo werkt het digitale examen": "Ik weet hoe het examen eruitziet en hoe ik punten pak.",
+   "Rekenen met geld en tijd": "Ik kan bedragen en tijden berekenen in echte situaties.",
+   "Verhoudingen en procenten": "Ik kan met verhoudingstabellen en procenten rekenen.",
+   "Meten: oppervlakte en inhoud": "Ik kan oppervlakte en inhoud berekenen met formules.",
+   "Tabellen, grafieken en formules": "Ik kan een grafiek aflezen en een woordformule gebruiken.",
+   "Proefexamen": "60 minuten, 36 punten. Rekenmachine en geodriehoek mogen. Schrijf berekeningen op.",
+   "Proefexamen 2": "60 minuten, 36 punten. Rekenmachine en geodriehoek mogen. Schrijf berekeningen op."
+  },
+  "vragen": [
+   [
+    "3,25 uur = … minuten",
+    "195 minuten"
+   ],
+   [
+    "Je vertrekt om 10.50 uur en komt aan om 13.15 uur. Hoelang was je onderweg?",
+    "2 uur en 25 minuten"
+   ],
+   [
+    "Een scooter huren: € 25 per dag plus € 0,15 per km. Wat kost 2 dagen en 80 km?",
+    "€ 62"
+   ]
+  ]
+ },
+ "rekenen/ex-vmbo-k": {
+  "leert": {
+   "Zo werkt het digitale examen": "Ik weet hoe het examen werkt en waar de punten zitten.",
+   "Formules en grafieken": "Ik kan werken met lineaire formules, tabellen en andere verbanden.",
+   "Procenten en groei": "Ik kan met groeifactoren rekenen.",
+   "Pythagoras": "Ik kan zijden berekenen, ook in praktische situaties.",
+   "Oppervlakte en inhoud": "Ik kan oppervlakte en inhoud van samengestelde figuren berekenen.",
+   "Proefexamen": "75 minuten, 44 punten. Schrijf bij elke vraag je berekening op.",
+   "Proefexamen 2": "75 minuten, 49 punten. Schrijf bij elke vraag je berekening op."
+  },
+  "vragen": [
+   [
+    "y = 5x + 12 en y = 87, dus x =",
+    "15"
+   ],
+   [
+    "Los op: 12 + 3x = 5x + 2",
+    "5"
+   ],
+   [
+    "kosten A = 8t + 30, kosten B = 11t. Vanaf welk heel aantal is A goedkoper?",
+    "vanaf 11, want bij 10 zijn ze gelijk"
+   ]
+  ]
+ },
+ "rekenen/ex-vmbo-gt": {
+  "leert": {
+   "Zo werkt het centraal examen": "Ik weet hoe het examen is opgebouwd en hoe ik mijn tijd verdeel.",
+   "Lineaire en kwadratische verbanden": "Ik kan formules, tabellen en grafieken van beide verbanden gebruiken.",
+   "Pythagoras en goniometrie": "Ik kan met sinus, cosinus, tangens en Pythagoras rekenen.",
+   "Ruimtemeetkunde": "Ik kan inhoud, oppervlakte en lichaamsdiagonalen berekenen.",
+   "Schaal en vergroten": "Ik kan rekenen met schaal en vergrotingsfactoren.",
+   "Proefexamen met normering": "120 minuten, 63 punten. Laat steeds je berekening zien.",
+   "Proefexamen 2 met normering": "120 minuten, 64 punten. Laat steeds je berekening zien."
+  },
+  "vragen": [
+   [
+    "3x − 8 = 7, x =",
+    "5"
+   ],
+   [
+    "Los op: 3x + 8 = 5x − 10",
+    "x = 9"
+   ],
+   [
+    "Los op: x² − 9x + 20 = 0",
+    "x = 4 of x = 5"
+   ]
+  ]
+ },
+ "rekenen/ex-havo": {
+  "leert": {
+   "Zo werkt het centraal examen": "Ik weet hoe het examen eruitziet en hoe ik maximaal punten haal.",
+   "Verhoudingen en algebra": "Ik kan formules omschrijven en met procenten en verhoudingen rekenen.",
+   "Formules en grafieken": "Ik kan lineaire formules opstellen, interpoleren en grafieken beoordelen.",
+   "Exponentiële groei": "Ik kan groeifactoren omrekenen en exponentiële formules opstellen.",
+   "Statistiek en de normale verdeling": "Ik kan gegevens samenvatten, groepen vergelijken en uitspraken doen over een populatie.",
+   "Proefexamen met normering": "120 minuten, 60 punten. GR en formuleblad mogen. Laat zien wat je invoert.",
+   "Proefexamen 2 met normering": "120 minuten, 65 punten. GR en formuleblad mogen. Laat zien wat je invoert."
+  },
+  "vragen": [
+   [
+    "Maak x vrij: y = 3x + 12",
+    "x = ⅓y − 4"
+   ],
+   [
+    "Los op: 0,4x + 5 = 0,1x + 14",
+    "0,3x = 9, x = 30"
+   ],
+   [
+    "R = p · q en p = 60 − 2q. Schrijf R als formule van q.",
+    "R = 60q − 2q²"
+   ]
+  ]
+ },
+ "rekenen/ex-vwo": {
+  "leert": {
+   "Zo werkt het centraal examen": "Ik weet wat er gevraagd wordt en welke uitleg punten oplevert.",
+   "Functies en formules herleiden": "Ik kan formules combineren, herschrijven en variabelen vrijmaken.",
+   "Exponentiële en logaritmische groei": "Ik kan met logaritmen rekenen en exponentiële formules herleiden.",
+   "Rijen en telproblemen": "Ik kan met rekenkundige en meetkundige rijen en met telproblemen werken.",
+   "Differentiëren en optimaliseren": "Ik kan afgeleiden berekenen en gebruiken om extremen te vinden.",
+   "Proefexamen met normering": "150 minuten, 70 punten. GR mag, behalve waar ‘algebraïsch’ of ‘exact’ staat.",
+   "Proefexamen 2 met normering": "150 minuten, 68 punten. GR mag, behalve waar ‘algebraïsch’ of ‘exact’ staat."
+  },
+  "vragen": [
+   [
+    "Maak t vrij: A = 12 − 3t",
+    "t = 4 − ⅓A"
+   ],
+   [
+    "Maak x vrij: y = 20/(x + 3)",
+    "x = 20/y − 3"
+   ],
+   [
+    "Schrijf zonder haakjes: (2x − 3)² − 4x²",
+    "−12x + 9"
+   ]
+  ]
+ },
+ "nederlands/groep-1-2": {
+  "leert": {
+   "Goed luisteren": "Ik kan luisteren naar een verhaaltje en er iets over vertellen.",
+   "Rijmen": "Ik hoor welke woorden op elkaar lijken aan het eind.",
+   "Klappen en hakken": "Ik kan een woord in stukjes klappen.",
+   "De eerste klank": "Ik hoor met welke klank een woord begint.",
+   "Letters herkennen": "Ik ken een paar letters en ik kan ze terugvinden.",
+   "Eindspel": "Laat eens horen wat je kunt!"
+  },
+  "vragen": [
+   [
+    "Wat rijmt op huis? 🏠 (muis / boot)",
+    "muis"
+   ],
+   [
+    "Wat rijmt op maan? 🌙 (ster / haan)",
+    "haan"
+   ],
+   [
+    "Wat rijmt op beer? 🐻 (peer / boom)",
+    "peer"
+   ]
+  ]
+ },
+ "nederlands/groep-3": {
+  "leert": {
+   "Korte klanken": "Ik kan woorden lezen met a, e, i, o en u.",
+   "Lange klanken": "Ik kan woorden lezen met aa, ee, oo, uu, ie, oe en eu.",
+   "Woorden hakken en plakken": "Ik kan een woord in klanken hakken en weer plakken.",
+   "Zinnen lezen": "Ik kan een zin lezen en ik snap wat er staat.",
+   "Kleine verhaaltjes": "Ik kan een verhaaltje lezen en er vragen over maken.",
+   "Eindtoets": "Je kunt al zoveel lezen!"
+  },
+  "vragen": [
+   [
+    "Plak: r – oo – s =",
+    "roos"
+   ],
+   [
+    "Plak: v – i – s =",
+    "vis"
+   ],
+   [
+    "Plak: b – oe – k =",
+    "boek"
+   ]
+  ]
+ },
+ "nederlands/groep-4": {
+  "leert": {
+   "Ei en ij": "Ik weet bij veel woorden of ik ei of ij moet schrijven.",
+   "Au en ou": "Ik weet bij veel woorden of ik au of ou moet schrijven.",
+   "Meervouden": "Ik kan van één ding er twee of meer maken.",
+   "Verkleinwoorden": "Ik kan een woord klein maken.",
+   "Hoofdletters en punten": "Ik weet waar een hoofdletter en een punt horen.",
+   "Eindtoets": "Alles door elkaar. Doe rustig aan en kijk na."
+  },
+  "vragen": [
+   [
+    "Meervoud van boek",
+    "boeken"
+   ],
+   [
+    "Meervoud van tafel",
+    "tafels"
+   ],
+   [
+    "Meervoud van stoel",
+    "stoelen"
+   ]
+  ]
+ },
+ "nederlands/groep-5": {
+  "leert": {
+   "Leestekens": "Ik kan punt, vraagteken, uitroepteken, komma en aanhalingstekens gebruiken.",
+   "Woordsoorten": "Ik herken lidwoord, zelfstandig naamwoord, bijvoeglijk naamwoord en werkwoord.",
+   "Open en gesloten lettergrepen": "Ik weet wanneer ik één of twee klinkers en medeklinkers schrijf.",
+   "Samenstellingen": "Ik kan van twee woorden één nieuw woord maken.",
+   "Zinnen maken": "Ik kan een goede zin maken en het werkwoord en het onderwerp vinden.",
+   "Eindtoets": "Alles door elkaar. 11 of meer goed is knap!"
+  },
+  "vragen": [
+   [
+    "Welk leesteken? Hoe laat is het_ (? / . / !)",
+    "?"
+   ],
+   [
+    "Welk leesteken? Pas op, een auto_ (! / . / ?)",
+    "!"
+   ],
+   [
+    "Welk leesteken? Wij gaan morgen naar het bos_ (? / ! / .)",
+    "."
+   ]
+  ]
+ },
+ "nederlands/groep-6": {
+  "leert": {
+   "Waar gaat de tekst over?": "Ik kan in één of twee woorden zeggen wat het onderwerp van een tekst is.",
+   "Hoofdgedachte vinden": "Ik kan zeggen wat het belangrijkste is dat de schrijver over het onderwerp vertelt.",
+   "Signaalwoorden": "Ik ken woorden die laten zien hoe zinnen bij elkaar horen.",
+   "Moeilijke woorden snappen": "Ik kan zonder woordenboek ontdekken wat een woord betekent.",
+   "Feit of mening": "Ik weet het verschil tussen een feit en een mening.",
+   "Eindtoets": "Lees de tekst twee keer en maak dan de vragen."
+  },
+  "vragen": [
+   [
+    "Welk woord laat een tegenstelling zien? (en / maar / want)",
+    "maar"
+   ],
+   [
+    "Kies: Ik ben moe, … ik ga naar bed. (maar / dus / toch)",
+    "dus"
+   ],
+   [
+    "Kies: Hij kwam te laat, … de bus reed niet. (want / maar / dus)",
+    "want"
+   ]
+  ]
+ },
+ "nederlands/groep-7": {
+  "leert": {
+   "Persoonsvorm vinden": "Ik kan in elke zin de persoonsvorm en het onderwerp vinden.",
+   "Tegenwoordige tijd: d, t of dt": "Ik schrijf werkwoorden in de tegenwoordige tijd zonder te gokken.",
+   "Verleden tijd en ’t kofschip": "Ik weet of ik -te(n) of -de(n) moet schrijven.",
+   "Voltooid deelwoord": "Ik schrijf het voltooid deelwoord goed: met een d of een t.",
+   "Sterke werkwoorden": "Ik ken de verleden tijd van werkwoorden die van klank veranderen.",
+   "Dictees": "Ik schrijf hele zinnen foutloos op.",
+   "Eindtoets": "Gebruik bij elke vraag het stappenplan. 16 van de 20 goed is sterk!"
+  },
+  "vragen": [
+   [
+    "Zoek pv en onderwerp: Na de les fietsen Bo en Lars naar het veld.",
+    "pv: fietsen, onderwerp: Bo en Lars"
+   ],
+   [
+    "Zet in de verleden tijd en onderstreep de pv: Zij schrijft een brief.",
+    "Zij schreef een brief."
+   ],
+   [
+    "Zoek de pv: De taart die op tafel staat, is voor jou.",
+    "is (en staat in de bijzin)"
+   ]
+  ]
+ },
+ "nederlands/groep-8": {
+  "leert": {
+   "Spelling": "Ik schrijf lastige woorden goed en ik ken de regels erachter.",
+   "Werkwoorden": "Ik beheers d, t en dt, ook in lastige zinnen.",
+   "Begrijpend lezen": "Ik kan een langere tekst lezen en er vragen over maken.",
+   "Woordenschat": "Ik ken veel schooltaalwoorden, uitdrukkingen en manieren om een woord te raden.",
+   "Zinsbouw": "Ik kan zinnen ontleden en maak goede, duidelijke zinnen.",
+   "Oefentoets": "Neem 40 minuten. Streep bij meerkeuze eerst weg wat zeker niet kan."
+  },
+  "vragen": [
+   [
+    "Maak één woord: hond + hok",
+    "hondenhok"
+   ],
+   [
+    "Maak één woord: zon + scherm",
+    "zonnescherm"
+   ],
+   [
+    "Kies: Ik kom … naar je toe. (meteen / met een)",
+    "meteen"
+   ]
+  ]
+ },
+ "nederlands/vmbo-b": {
+  "leert": {
+   "Teksten uit het dagelijks leven": "Ik kan snel vinden wat ik nodig heb in een korte tekst.",
+   "Spelling van veelgebruikte woorden": "Ik schrijf woorden die ik vaak nodig heb goed.",
+   "Werkwoorden in de tegenwoordige tijd": "Ik schrijf werkwoorden in de tegenwoordige tijd goed.",
+   "Formulieren invullen": "Ik kan een formulier goed invullen.",
+   "Een kort bericht schrijven": "Ik kan een duidelijk en beleefd bericht schrijven.",
+   "Eindtoets": "15 vragen, 40 minuten."
+  },
+  "vragen": [
+   [
+    "Maak het meervoud: raam, pan, boom",
+    "ramen, pannen, bomen"
+   ],
+   [
+    "Vul in: ei of ij: tr__n, t__d, pl__n",
+    "trein, tijd, plein"
+   ],
+   [
+    "Welk woord is goed? (intresse / interesse / intereese)",
+    "interesse"
+   ]
+  ]
+ },
+ "nederlands/vmbo-k": {
+  "leert": {
+   "Persoonsvorm en onderwerp": "Ik kan de persoonsvorm en het onderwerp vinden.",
+   "Werkwoordelijk gezegde": "Ik kan het werkwoordelijk gezegde vinden.",
+   "Lijdend voorwerp": "Ik kan het lijdend voorwerp vinden.",
+   "d, t of dt": "Ik kan de tegenwoordige tijd en het voltooid deelwoord goed spellen.",
+   "Verleden tijd": "Ik kan zwakke en sterke werkwoorden in de verleden tijd zetten.",
+   "Eindtoets": "16 vragen, 45 minuten."
+  },
+  "vragen": [
+   [
+    "Zet in de verleden tijd en onderstreep de pv: ‘De bus stopt hier niet.’",
+    "De bus stopte hier niet. (pv: stopte)"
+   ],
+   [
+    "Verander het onderwerp in meervoud: ‘De leerling levert zijn werk in.’",
+    "De leerlingen leveren hun werk in."
+   ],
+   [
+    "Hoeveel persoonsvormen? ‘Ik blijf thuis omdat ik ziek ben.’",
+    "Twee: blijf en ben"
+   ]
+  ]
+ },
+ "nederlands/vmbo-gt": {
+  "leert": {
+   "Een tekst opbouwen": "Ik kan een tekst verdelen in inleiding, middenstuk en slot.",
+   "Alinea’s schrijven": "Ik kan een alinea schrijven met een kernzin.",
+   "Verwijswoorden": "Ik gebruik verwijswoorden duidelijk en goed.",
+   "Formeel en informeel": "Ik kan mijn taal aanpassen aan de lezer.",
+   "Een brief en een e-mail": "Ik kan een zakelijke brief en e-mail schrijven.",
+   "Eindtoets": "14 vragen en een schrijfopdracht, 60 minuten."
+  },
+  "vragen": [
+   [
+    "Waar verwijst ‘die’ naar? ‘De trainer sprak met de vader. Die was boos.’ Wat is het probleem en hoe los je het op?",
+    "Onduidelijk wie boos was. Beter: De vader was boos."
+   ],
+   [
+    "Verbeter: ‘Hun hebben het meisje die viel geholpen.’",
+    "Zij hebben het meisje dat viel geholpen."
+   ],
+   [
+    "Verbeter: ‘De gemeente heeft haar plannen klaar. Hun willen snel beginnen.’",
+    "Bijvoorbeeld: Zij wil snel beginnen."
+   ]
+  ]
+ },
+ "nederlands/havo": {
+  "leert": {
+   "Tekstsoorten en doelen": "Ik kan bepalen welk doel en welke tekstsoort een tekst heeft.",
+   "Tekstverbanden": "Ik kan verbanden herkennen aan signaalwoorden.",
+   "Hoofd- en deelonderwerpen": "Ik kan het onderwerp, de deelonderwerpen en de hoofdgedachte van een tekst geven.",
+   "Samenvatten": "Ik kan een tekst samenvatten zonder voorbeelden en herhaling.",
+   "Argumenten herkennen": "Ik kan standpunt, argument, tegenargument en weerlegging herkennen.",
+   "Eindtoets": "14 vragen, 60 minuten."
+  },
+  "vragen": [
+   [
+    "Wat is het verschil tussen ‘doordat’ en ‘omdat’?",
+    "Doordat = oorzaak (gebeurt vanzelf), omdat = reden (iemand kiest)."
+   ],
+   [
+    "Vul in: ‘De boot vertrekt, … het te hard waait.’ (doordat / tenzij / mits)",
+    "tenzij"
+   ],
+   [
+    "Verbind met een toegevend verband: ‘De film kreeg slechte recensies. De zaal zat vol.’",
+    "Hoewel de film slechte recensies kreeg, zat de zaal vol."
+   ]
+  ]
+ },
+ "nederlands/vwo": {
+  "leert": {
+   "Standpunt en argumenten": "Ik kan standpunten en soorten argumenten onderscheiden.",
+   "Argumentatiestructuren": "Ik kan een redenering in een schema zetten.",
+   "Drogredenen": "Ik kan drogredenen herkennen en uitleggen waarom ze niet kloppen.",
+   "Weerleggen": "Ik kan een tegenargument eerlijk weergeven en weerleggen.",
+   "Een betoog schrijven": "Ik kan een betoog opbouwen en schrijven.",
+   "Eindtoets": "14 vragen, 60 minuten."
+  },
+  "vragen": [
+   [
+    "Wat is het standpunt? ‘Omdat kunst je anders leert kijken, hoort het vak op elke school verplicht te zijn.’",
+    "Kunst hoort op elke school verplicht te zijn."
+   ],
+   [
+    "Welke kritische vraag stel je bij een vergelijking?",
+    "Zijn de twee gevallen op de belangrijke punten echt vergelijkbaar?"
+   ],
+   [
+    "Verzwegen argument: ‘Hij is minister, dus hij kent de Grondwet.’ Wat wordt verzwegen?",
+    "Ministers kennen de Grondwet."
+   ]
+  ]
+ },
+ "nederlands/ex-doorstroom": {
+  "leert": {
+   "Zo werkt de doorstroomtoets": "Ik weet wat er bij lezen en taal gevraagd wordt.",
+   "Begrijpend lezen": "Ik kan vragen beantwoorden over de tekst en tussen de regels lezen.",
+   "Woordenschat": "Ik kan de betekenis van moeilijke woorden vinden.",
+   "Spelling en werkwoorden": "Ik kan moeilijke woorden en werkwoorden goed schrijven.",
+   "Leestekens en zinsbouw": "Ik kan hoofdletters, leestekens en goede zinnen gebruiken.",
+   "Proeftoets 1F en 2F": "24 vragen, 45 minuten.",
+   "Proeftoets 2 met een nieuwe tekst": "24 vragen, 45 minuten. Vergelijk je score met proeftoets 1."
+  },
+  "vragen": [
+   [
+    "‘De soep was zo flauw dat er zout bij moest.’ Wat betekent flauw hier? (koud / zonder smaak / niet grappig)",
+    "zonder smaak"
+   ],
+   [
+    "‘Hij heeft een gat in zijn hand.’ Wat betekent dat?",
+    "Hij geeft zijn geld te snel uit."
+   ],
+   [
+    "‘De kat uit de boom kijken’ betekent: (dieren redden / afwachten / brutaal zijn)",
+    "afwachten"
+   ]
+  ]
+ },
+ "nederlands/ex-vmbo-b": {
+  "leert": {
+   "Zo werkt het digitale examen": "Ik weet wat ik kan verwachten.",
+   "Waarom is de tekst geschreven?": "Ik kan het doel van een tekst vinden.",
+   "Informatie opzoeken": "Ik kan snel gegevens vinden in een tekst of tabel.",
+   "Signaalwoorden": "Ik weet wat signaalwoorden me vertellen.",
+   "Feiten en meningen": "Ik kan een feit van een mening onderscheiden.",
+   "Proefexamen": "60 minuten, 30 punten.",
+   "Proefexamen 2": "60 minuten, 32 punten."
+  },
+  "vragen": [
+   [
+    "Vul in: Ik ga niet mee, … ik ben ziek. (dus / maar / want)",
+    "want"
+   ],
+   [
+    "Vul in: Hij oefende veel. … zakte hij. (Want / Toch / Dus)",
+    "Toch"
+   ],
+   [
+    "Vul in: Er zijn veel sporten, … judo en hockey. (bijvoorbeeld / daarom / maar)",
+    "bijvoorbeeld"
+   ]
+  ]
+ },
+ "nederlands/ex-vmbo-k": {
+  "leert": {
+   "Zo werkt het digitale examen": "Ik weet wat er komt en hoe ik mijn tijd gebruik.",
+   "Tekstdoelen en tekstsoorten": "Ik kan doel, publiek en soort van een tekst bepalen.",
+   "Hoofdgedachte en kernzinnen": "Ik kan kernzinnen aanwijzen en de hoofdgedachte geven.",
+   "Signaalwoorden en verbanden": "Ik kan verbanden tussen zinnen en alinea’s herkennen.",
+   "Argumenten herkennen": "Ik kan mening, argument en tegenargument vinden.",
+   "Proefexamen": "75 minuten, 36 punten.",
+   "Proefexamen 2": "75 minuten, 37 punten."
+  },
+  "vragen": [
+   [
+    "Vul in: De bus was te laat, … miste ik mijn toets. (zoals / hoewel / waardoor)",
+    "waardoor"
+   ],
+   [
+    "Verbind met ‘hoewel’: ‘Het was koud. We gingen zwemmen.’",
+    "Hoewel het koud was, gingen we zwemmen."
+   ],
+   [
+    "Zet op volgorde: A ‘Daarna spoel je hem om.’ B ‘Kortom: vijf minuten werk.’ C ‘Haal eerst het filter eruit.’",
+    "C, A, B"
+   ]
+  ]
+ },
+ "nederlands/ex-vmbo-gt": {
+  "leert": {
+   "Zo werkt het centraal examen": "Ik ken de opbouw en de vraagtypen.",
+   "Tekstsoorten en tekstdoelen": "Ik kan doel en soort bepalen en verklaren.",
+   "Hoofdgedachte formuleren": "Ik kan een hoofdgedachte in één goede zin geven.",
+   "Tekstverbanden": "Ik kan verbanden benoemen en functiewoorden gebruiken.",
+   "Argumentatie": "Ik kan een redenering ontleden en beoordelen.",
+   "Proefexamen met normering": "120 minuten, 50 punten.",
+   "Proefexamen 2 met normering": "120 minuten, 49 punten."
+  },
+  "vragen": [
+   [
+    "‘Antwoord in maximaal 15 woorden.’ Je gebruikt er 22. Wat is het risico?",
+    "Je kunt punten verliezen; wat na het maximum staat, telt vaak niet."
+   ],
+   [
+    "Waarom lees je bij een vraag over alinea 4 ook alinea 3 en 5?",
+    "Verwijzingen en verbanden lopen door."
+   ],
+   [
+    "Vul in: ‘Je mag gaan, … je het beloofd hebt af te wassen.’ (waardoor / hoewel / mits)",
+    "mits"
+   ]
+  ]
+ },
+ "nederlands/ex-havo": {
+  "leert": {
+   "Zo werkt het centraal examen": "Ik weet hoe ik drie uur slim gebruik.",
+   "Tekstverbanden en signaalwoorden": "Ik kan functies van alinea’s benoemen.",
+   "Argumentatie en drogredenen": "Ik kan argumenten beoordelen en drogredenen aanwijzen.",
+   "Hoofdgedachte formuleren": "Ik kan een hoofdgedachte kort en volledig opschrijven.",
+   "De samenvattingsopdracht": "Ik kan gericht samenvatten met een woordlimiet.",
+   "Proefexamen met normering": "120 minuten, 46 punten.",
+   "Proefexamen 2 met normering": "120 minuten, 42 punten."
+  },
+  "vragen": [
+   [
+    "‘Zeker, het scheelt tijd. Maar tijd is niet alles.’ Benoem beide zinnen.",
+    "Toegeving (concessie) en tegenwerping/nuancering"
+   ],
+   [
+    "Wat is het verschil tussen nuancering en weerlegging?",
+    "Een nuancering zwakt een bewering af, een weerlegging toont aan dat ze niet klopt."
+   ],
+   [
+    "Schrijf een nuancering bij: ‘Jongeren lezen niet meer.’",
+    "Bijvoorbeeld: Dat geldt vooral voor boeken; online lezen ze juist veel."
+   ]
+  ]
+ },
+ "nederlands/ex-vwo": {
+  "leert": {
+   "Zo werkt het centraal examen": "Ik weet wat er gevraagd wordt en hoe ik nauwkeurig antwoord.",
+   "Argumentatiestructuren": "Ik kan een redenering volledig in een schema weergeven.",
+   "Drogredenen herkennen": "Ik kan een drogreden benoemen en uitleggen waarom de redenering faalt.",
+   "Tekstverbanden": "Ik kan de opbouw van een betoog op alineaniveau beschrijven.",
+   "Betoog en beschouwing": "Ik kan betoog en beschouwing onderscheiden aan toon, structuur en doel.",
+   "Open vragen beknopt beantwoorden": "Ik kan volledig en kort formuleren.",
+   "Proefexamen met normering": "120 minuten, 50 punten.",
+   "Proefexamen 2 met normering": "120 minuten, 46 punten."
+  },
+  "vragen": [
+   [
+    "‘Professor Ruiter, winnaar van een prijs voor sterrenkunde, waarschuwt voor dit vaccin.’ Benoem en leg uit.",
+    "Onjuist beroep op autoriteit: hij is deskundig in sterrenkunde, niet in vaccins."
+   ],
+   [
+    "‘Sinds de invoering van het rookverbod daalt de omzet van dit café. Het verbod is dus schuldig.’ Benoem en leg uit.",
+    "Onjuist oorzakelijk verband: na elkaar is niet door elkaar; andere oorzaken zijn mogelijk."
+   ],
+   [
+    "‘Mijn tegenstander wil minder defensie. Hij laat ons liever weerloos achter.’",
+    "Stroman: minder is niet hetzelfde als niets."
+   ]
+  ]
+ },
+ "engels/groep-1-2": {
+  "leert": {
+   "Hello and goodbye": "Ik kan hallo en dag zeggen in het Engels.",
+   "Colours": "Ik ken zes kleuren in het Engels.",
+   "Numbers 1 to 10": "Ik kan tot tien tellen in het Engels.",
+   "Animals": "Ik ken acht dieren in het Engels.",
+   "Songs": "Ik kan een Engels liedje meezingen.",
+   "Eindspel": "Show what you know! Laat zien wat je kunt!"
+  },
+  "vragen": [
+   [
+    "Je komt binnen. Wat zeg je? 👋 (Hello! / Goodbye!)",
+    "Hello!"
+   ],
+   [
+    "Je gaat weg. Wat zeg je? 🚪 (Hello! / Goodbye!)",
+    "Goodbye!"
+   ],
+   [
+    "Je krijgt een koekje. Wat zeg je? 🍪 (Thank you! / No!)",
+    "Thank you!"
+   ]
+  ]
+ },
+ "engels/groep-3": {
+  "leert": {
+   "Colours": "Ik ken alle kleuren en ik kan zeggen welke kleur iets heeft.",
+   "Animals": "Ik ken twaalf dieren in het Engels.",
+   "Food": "Ik kan vertellen wat ik lekker vind.",
+   "My body": "Ik kan delen van mijn lichaam noemen.",
+   "At school": "Ik ken dingen uit de klas.",
+   "My family": "Ik kan mijn familie voorstellen.",
+   "Eindtoets": "Well done! Nog één keer alles door elkaar."
+  },
+  "vragen": [
+   [
+    "What colour is grass?",
+    "green"
+   ],
+   [
+    "What colour is a banana? 🍌",
+    "yellow"
+   ],
+   [
+    "What colour is snow? ❄️",
+    "white"
+   ]
+  ]
+ },
+ "engels/groep-4": {
+  "leert": {
+   "My family": "Ik kan mijn familie voorstellen.",
+   "My house": "Ik ken de kamers en spullen in huis.",
+   "Days of the week": "Ik ken de dagen van de week in het Engels.",
+   "Clothes": "Ik kan zeggen wat ik aan heb.",
+   "Weather": "Ik kan praten over het weer.",
+   "Saying hello": "Ik kan iemand begroeten en iets over mezelf vertellen.",
+   "In the classroom": "Ik ken Engelse woorden voor dingen in de klas.",
+   "My body": "Ik ken Engelse woorden voor mijn lichaam.",
+   "Eindtoets": "You can do it! Alles door elkaar."
+  },
+  "vragen": [
+   [
+    "Wat is brother?",
+    "broer"
+   ],
+   [
+    "Who is your mum’s mum? (aunt / sister / grandma)",
+    "grandma"
+   ],
+   [
+    "Who is your dad’s brother? (cousin / grandpa / uncle)",
+    "uncle"
+   ]
+  ]
+ },
+ "engels/groep-5": {
+  "leert": {
+   "Hobbies": "Ik kan vertellen wat ik graag doe.",
+   "Time": "Ik kan vragen en zeggen hoe laat het is.",
+   "In town": "Ik ken plekken in de stad en ik kan zeggen waar iets is.",
+   "Shopping": "Ik kan vragen wat iets kost en iets kopen.",
+   "Sports": "Ik kan vertellen aan welke sport ik doe.",
+   "At home": "Ik kan vertellen waar iets staat in huis.",
+   "Weather and clothes": "Ik kan praten over het weer en kleren.",
+   "Am, are of is": "Ik kan am, are en is goed gebruiken.",
+   "Eindtoets": "Good luck! Alles door elkaar."
+  },
+  "vragen": [
+   [
+    "Wat betekent I like drawing?",
+    "Ik vind tekenen leuk."
+   ],
+   [
+    "Hoe zeg je zwemmen in het Engels?",
+    "swim (swimming)"
+   ],
+   [
+    "Do you like pizza? Yes, I … (do / like)",
+    "do"
+   ]
+  ]
+ },
+ "engels/groep-6": {
+  "leert": {
+   "To be": "Ik kan am, is en are goed gebruiken.",
+   "To have": "Ik kan have en has goed gebruiken.",
+   "Questions": "Ik kan een vraag maken met to be en met vraagwoorden.",
+   "Plurals": "Ik kan van één ding meer dingen maken in het Engels.",
+   "Short answers": "Ik kan kort en beleefd antwoord geven.",
+   "My day": "Ik kan vertellen hoe mijn dag eruitziet.",
+   "Sports and hobbies": "Ik kan vertellen wat ik leuk vind en wat ik kan.",
+   "Animals in the zoo": "Ik kan een korte Engelse tekst over dieren lezen.",
+   "Eindtoets": "Alles door elkaar. Denk aan he, she, it."
+  },
+  "vragen": [
+   [
+    "Maak ontkennend: He is tired.",
+    "He isn’t tired. / He is not tired."
+   ],
+   [
+    "Maak ontkennend: They are at home.",
+    "They aren’t at home."
+   ],
+   [
+    "Zeg in het Engels: Wij zijn klaar. (ready)",
+    "We are ready."
+   ]
+  ]
+ },
+ "engels/groep-7": {
+  "leert": {
+   "Present simple": "Ik kan vertellen wat iemand altijd, vaak of elke dag doet.",
+   "Do en does": "Ik weet wanneer ik do en wanneer ik does gebruik.",
+   "Questions": "Ik kan vragen maken in de present simple.",
+   "Negatives": "Ik kan zeggen dat iets niet zo is.",
+   "Telling the time": "Ik kan elke tijd zeggen in het Engels.",
+   "On the road": "Ik red me op een station en kan de weg vragen.",
+   "In a restaurant": "Ik kan eten bestellen in het Engels.",
+   "It’s happening now: -ing": "Ik kan vertellen wat er nu gebeurt.",
+   "Yesterday: de verleden tijd": "Ik kan vertellen wat er gisteren gebeurde.",
+   "Eindtoets": "Let op de -s! 15 of meer goed is heel knap."
+  },
+  "vragen": [
+   [
+    "Kies: My sister … coffee. (drink / drinks)",
+    "drinks"
+   ],
+   [
+    "Kies: My parents … early. (get up / gets up)",
+    "get up"
+   ],
+   [
+    "Zeg in het Engels: Hij leest elke avond.",
+    "He reads every evening."
+   ]
+  ]
+ },
+ "engels/groep-8": {
+  "leert": {
+   "To be en to have": "Ik gebruik to be en to have goed, ook in de verleden tijd.",
+   "Present simple": "Ik gebruik de present simple voor gewoontes en feiten.",
+   "Present continuous": "Ik kan zeggen wat er nu, op dit moment, gebeurt.",
+   "Past simple": "Ik kan vertellen wat er gisteren of vroeger gebeurde.",
+   "Irregular verbs": "Ik ken de belangrijkste onregelmatige werkwoorden.",
+   "Some en any": "Ik weet wanneer ik some of any gebruik.",
+   "Reading": "Ik kan een langere Engelse tekst begrijpen.",
+   "Alle tijden door elkaar": "Ik kan kiezen welke werkwoordstijd past.",
+   "Vergelijken": "Ik kan dingen vergelijken in het Engels.",
+   "Write a letter": "Ik kan een brief in het Engels schrijven.",
+   "Eindtoets": "Kijk steeds naar het signaalwoord. Dat vertelt je welke tijd je nodig hebt."
+  },
+  "vragen": [
+   [
+    "Zeg in het Engels: Gisteren was ik moe.",
+    "Yesterday I was tired."
+   ],
+   [
+    "Maak een vraag: They were angry.",
+    "Were they angry?"
+   ],
+   [
+    "Verbeter: You was right and I were wrong.",
+    "You were right and I was wrong."
+   ]
+  ]
+ },
+ "engels/vmbo-b": {
+  "leert": {
+   "Introducing yourself": "Ik kan mezelf voorstellen en iets vragen aan een ander.",
+   "Ordering food": "Ik kan iets bestellen en betalen.",
+   "Asking the way": "Ik kan de weg vragen en uitleggen.",
+   "Reading signs": "Ik begrijp Engelse borden en opschriften.",
+   "Short messages": "Ik kan een kort Engels bericht lezen en schrijven.",
+   "Shopping": "Ik kan iets kopen of ruilen in een Engelse winkel.",
+   "Werkwoorden in het Engels": "Ik kan de tegenwoordige en verleden tijd gebruiken.",
+   "Eindtoets": "16 vragen, 40 minuten."
+  },
+  "vragen": [
+   [
+    "Welke vraag hoort bij: ‘I’m fifteen.’? (Where do you live? / What’s your name? / How old are you?)",
+    "How old are you?"
+   ],
+   [
+    "Vertaal: Ik woon in Nederland.",
+    "I live in the Netherlands."
+   ],
+   [
+    "Vertaal: Mijn broer is zestien jaar oud.",
+    "My brother is sixteen (years old)."
+   ]
+  ]
+ },
+ "engels/vmbo-k": {
+  "leert": {
+   "Present simple en continuous": "Ik weet wanneer ik ‘I work’ of ‘I am working’ gebruik.",
+   "Past simple": "Ik kan vertellen wat er gebeurd is.",
+   "Irregular verbs": "Ik ken de belangrijkste onregelmatige werkwoorden.",
+   "Comparisons": "Ik kan dingen vergelijken.",
+   "Questions": "Ik kan vragen maken.",
+   "Reading": "Ik kan een Engels artikel begrijpen.",
+   "Words, words, words": "Ik kan de betekenis van woorden raden.",
+   "Present perfect": "Ik kan have of has + voltooid deelwoord gebruiken.",
+   "On the phone": "Ik kan beleefd iets regelen in het Engels.",
+   "Eindtoets": "16 vragen, 40 minuten."
+  },
+  "vragen": [
+   [
+    "My sister (walk) … to school every day.",
+    "walks"
+   ],
+   [
+    "Be quiet! The baby (sleep) …",
+    "is sleeping"
+   ],
+   [
+    "They (not / like) … fish.",
+    "don’t like"
+   ]
+  ]
+ },
+ "engels/vmbo-gt": {
+  "leert": {
+   "Past simple": "Ik kan de past simple gebruiken voor iets dat klaar is.",
+   "Present perfect": "Ik weet wanneer ik have/has + voltooid deelwoord gebruik.",
+   "Future: will en going to": "Ik kan over de toekomst praten.",
+   "Past continuous": "Ik kan zeggen wat er bezig was toen er iets gebeurde.",
+   "Reading skills": "Ik kan de juiste leesstrategie kiezen.",
+   "Linking words": "Ik kan verbanden tussen zinnen herkennen.",
+   "Passive en if-zinnen": "Ik kan de lijdende vorm en if-zinnen maken.",
+   "Formal e-mails": "Ik kan een zakelijke e-mail schrijven.",
+   "Eindtoets": "16 vragen, 45 minuten."
+  },
+  "vragen": [
+   [
+    "I (send) … the e-mail two hours ago.",
+    "sent"
+   ],
+   [
+    "Why (she / leave) … so early last night?",
+    "did she leave"
+   ],
+   [
+    "We (not / win) …, but we (have) … fun.",
+    "didn’t win, had"
+   ]
+  ]
+ },
+ "engels/havo": {
+  "leert": {
+   "Skimming and scanning": "Ik kan een tekst snel verkennen en gericht zoeken.",
+   "Signal words": "Ik kan Engelse signaalwoorden herkennen en gebruiken.",
+   "Formal letters and e-mails": "Ik kan een formele e-mail schrijven.",
+   "Conditionals": "Ik kan zinnen met ‘if’ maken.",
+   "Passive voice": "Ik kan de lijdende vorm maken en herkennen.",
+   "Grammar mix": "Ik kan alle tijden en woordsoorten door elkaar gebruiken.",
+   "Writing an article": "Ik kan een goed opgebouwd artikel schrijven.",
+   "Eindtoets": "16 vragen, 50 minuten."
+  },
+  "vragen": [
+   [
+    "Je schrijft aan ‘Dear Mr Evans,’. Hoe sluit je af?",
+    "Yours sincerely,"
+   ],
+   [
+    "Verbeter: ‘Hi! I wanna know how much the course is. Bye’",
+    "Bijvoorbeeld: Dear Sir or Madam, I would like to know the price of the course. Yours faithfully, …"
+   ],
+   [
+    "Vertaal: Ik schrijf u om te klagen over mijn bestelling.",
+    "I am writing to complain about my order."
+   ]
+  ]
+ },
+ "engels/vwo": {
+  "leert": {
+   "Conditionals 1, 2 en 3": "Ik kan alle drie de types gebruiken en mengen.",
+   "Reported speech": "Ik kan weergeven wat iemand zei.",
+   "Passive voice": "Ik kan de passive in alle tijden, ook met twee voorwerpen en met reporting verbs.",
+   "Gerund or infinitive": "Ik weet of er -ing of to + infinitive volgt.",
+   "Relative clauses": "Ik kan who, which, that, whose en komma’s goed gebruiken.",
+   "Reading: an essay": "Ik kan toon en redenering in een essay herkennen.",
+   "Advanced vocabulary": "Ik ken woorden op hoog niveau en hun nuance.",
+   "Grammar mix": "Ik beheers lastige constructies.",
+   "Academic writing": "Ik kan een helder en formeel essay schrijven.",
+   "Eindtoets": "16 vragen, 50 minuten."
+  },
+  "vragen": [
+   [
+    "If you (ask) … her, she will help. (1)",
+    "ask"
+   ],
+   [
+    "If I (speak) … Greek, I would work in Athens. (2)",
+    "spoke"
+   ],
+   [
+    "If they (leave) … earlier, they would have arrived on time. (3)",
+    "had left"
+   ]
+  ]
+ },
+ "engels/ex-vmbo-b": {
+  "leert": {
+   "Zo werkt het digitale examen": "Ik weet wat ik kan verwachten en hoe ik het aanpak.",
+   "Scannen: snel iets opzoeken": "Ik kan tijden, prijzen en regels vinden.",
+   "Woorden raden uit de zin": "Ik kan de betekenis van een woord raden.",
+   "Advertenties, mails en folders": "Ik begrijp wat iemand van mij wil.",
+   "Korte artikelen": "Ik kan een kort artikel begrijpen.",
+   "Proefexamen": "60 minuten, 28 punten. Woordenboek mag.",
+   "Proefexamen 2": "60 minuten, 29 punten. Antwoord in het Nederlands, behalve als je moet kiezen."
+  },
+  "vragen": [
+   [
+    "‘It was freezing, so she put on her gloves.’ Wat zijn gloves? (brillen / slippers / handschoenen)",
+    "handschoenen"
+   ],
+   [
+    "‘He was so exhausted that he fell asleep at the table.’ Exhausted = (heel blij / heel moe / heel boos)",
+    "heel moe"
+   ],
+   [
+    "‘The path is slippery after rain. Walk slowly or you will fall.’ Slippery =",
+    "glad"
+   ]
+  ]
+ },
+ "engels/ex-vmbo-k": {
+  "leert": {
+   "Zo werkt het digitale examen": "Ik weet hoe het examen werkt.",
+   "Skimmen en scannen": "Ik kies de juiste leesmanier.",
+   "Woorden uit de context": "Ik kan betekenissen afleiden.",
+   "Signaalwoorden": "Ik kan verbanden herkennen in het Engels.",
+   "Artikelen en interviews": "Ik kan een interview begrijpen en meningen herkennen.",
+   "Proefexamen": "75 minuten, 34 punten. Woordenboek mag.",
+   "Proefexamen 2": "75 minuten, 32 punten. Antwoord in het Nederlands, tenzij er opties staan."
+  },
+  "vragen": [
+   [
+    "‘The shop was so crowded that we could hardly move.’ Crowded = (donker / druk / duur)",
+    "druk"
+   ],
+   [
+    "‘She refused the job because the pay was too low.’ Refused = (verloor / weigerde / nam aan)",
+    "weigerde"
+   ],
+   [
+    "‘His story was hard to believe, but the photos were convincing.’ Convincing =",
+    "overtuigend"
+   ]
+  ]
+ },
+ "engels/ex-vmbo-gt": {
+  "leert": {
+   "Zo werkt het centraal examen": "Ik weet hoe het examen eruitziet en hoe ik het aanpak.",
+   "Hoofdgedachte en details": "Ik kan hoofdzaak en details scheiden.",
+   "Signaalwoorden": "Ik kan gaten vullen met het juiste signaalwoord.",
+   "Mening van de schrijver": "Ik kan houding en toon herkennen.",
+   "Verschillende soorten teksten": "Ik pas mijn aanpak aan de soort tekst aan.",
+   "Proefexamen met normering": "100 minuten, 42 punten. Woordenboek mag.",
+   "Proefexamen 2 met normering": "120 minuten, 40 punten. Antwoord in het Nederlands, tenzij er opties staan of om Engels wordt gevraagd."
+  },
+  "vragen": [
+   [
+    "Fill in: The film got bad reviews. …, it was a huge success. (Therefore / Nevertheless / For example)",
+    "Nevertheless"
+   ],
+   [
+    "Fill in: Book early, … you won’t get a seat. (otherwise / instead / moreover)",
+    "otherwise"
+   ],
+   [
+    "Fill in: I didn’t take the car. …, I walked. (Instead / Because / Although)",
+    "Instead"
+   ]
+  ]
+ },
+ "engels/ex-havo": {
+  "leert": {
+   "Zo werkt het centraal examen": "Ik weet hoe ik tweeënhalf uur goed gebruik.",
+   "Hoofdgedachte en schrijversdoel": "Ik kan de main point en het doel van alinea’s bepalen.",
+   "Toon en houding van de schrijver": "Ik kan ironie, twijfel en waardering herkennen.",
+   "Gatenteksten en signaalwoorden": "Ik kan een gat vullen door het verband te bepalen.",
+   "Open vragen in het Nederlands": "Ik kan volledig en precies in het Nederlands antwoorden.",
+   "Proefexamen met normering": "120 minuten, 48 punten. Woordenboek mag.",
+   "Proefexamen 2 met normering": "120 minuten, 36 punten. Antwoord in het Nederlands, tenzij er opties staan."
+  },
+  "vragen": [
+   [
+    "‘Admittedly, the plan has its charms.’ What do you expect next?",
+    "Een tegenwerping, bijvoorbeeld: But …"
+   ],
+   [
+    "Which is stronger: ‘questionable’ or ‘outrageous’?",
+    "outrageous"
+   ],
+   [
+    "Herschrijf neutraal: ‘The council wasted another million on benches.’",
+    "The council spent another million on benches."
+   ]
+  ]
+ },
+ "engels/ex-vwo": {
+  "leert": {
+   "Zo werkt het centraal examen": "Ik ken de vraagtypen en de valkuilen.",
+   "Schrijversdoel en houding": "Ik kan functie, houding en impliciete betekenis bepalen.",
+   "Tekstverbanden en zinsvolgorde": "Ik kan zinnen en alinea’s logisch ordenen.",
+   "Gatenteksten": "Ik kan ook inhoudswoorden en hele zinsdelen invullen.",
+   "Open vragen in het Nederlands": "Ik kan compact en volledig antwoorden.",
+   "Proefexamen met normering": "120 minuten, 52 punten. Woordenboek mag.",
+   "Proefexamen 2 met normering": "150 minuten, 44 punten. Antwoord in het Nederlands, tenzij er opties staan."
+  },
+  "vragen": [
+   [
+    "Critics called the novel unreadable. Readers … : it sold a million copies. (apologised / disagreed / agreed)",
+    "disagreed"
+   ],
+   [
+    "The evidence is, at best, … : one interview and a blurred photograph. (legal / overwhelming / thin)",
+    "thin"
+   ],
+   [
+    "Far from … the debate, the report poured oil on the flames. (settling / starting / reading)",
+    "settling"
+   ]
+  ]
+ },
+ "wereld/groep-1-2": {
+  "leert": {
+   "Mijn lichaam en mijn zintuigen": "Ik weet waar mijn lichaamsdelen zitten en waarmee ik zie, hoor, ruik, proef en voel.",
+   "Gezond eten en slapen": "Ik weet wat goed is voor mijn lijf.",
+   "Seizoenen en het weer": "Ik ken de vier seizoenen.",
+   "Dieren en hun jongen": "Ik weet hoe het kindje van een dier heet.",
+   "Planten en bloemen": "Ik weet wat een plant nodig heeft.",
+   "Mijn huis en mijn straat": "Ik kan vertellen waar ik woon.",
+   "Veilig over straat": "Ik weet hoe ik veilig oversteek met een groot mens.",
+   "Vroeger en nu": "Ik weet dat dingen vroeger anders waren."
+  },
+  "vragen": [
+   [
+    "Waarmee hoor je? (je oren / je ogen)",
+    "je oren"
+   ],
+   [
+    "Waarmee ruik je een bloem? 🌸 (je neus / je hand)",
+    "je neus"
+   ],
+   [
+    "Waarmee proef je een ijsje? 🍦 (je tong / je oor)",
+    "je tong"
+   ]
+  ]
+ },
+ "wereld/groep-3": {
+  "leert": {
+   "Plattegronden": "Ik snap wat een plattegrond is en ik kan er een tekenen.",
+   "Mijn buurt": "Ik ken gebouwen en plekken in mijn buurt.",
+   "Werken in de buurt": "Ik ken beroepen en ik weet wat mensen doen.",
+   "Planten en zaadjes": "Ik weet hoe een zaadje een plant wordt.",
+   "Dag en nacht": "Ik weet waarom het ’s nachts donker is.",
+   "IJs, water en damp": "Ik weet dat water kan veranderen.",
+   "Veilig naar school": "Ik weet hoe ik veilig loop en oversteek.",
+   "Vroeger en nu": "Ik kan vertellen wat er veranderd is."
+  },
+  "vragen": [
+   [
+    "Waar koop je brood? (bij de bakker / bij de kapper)",
+    "bij de bakker"
+   ],
+   [
+    "Waar leen je boeken? (in de bieb / in het zwembad)",
+    "in de bieb"
+   ],
+   [
+    "Waar ga je heen als je ziek bent?",
+    "Naar de dokter"
+   ]
+  ]
+ },
+ "wereld/groep-4": {
+  "leert": {
+   "Tijdlijnen en mijn familie": "Ik kan een tijdlijn lezen en maken.",
+   "Kompas en windrichtingen": "Ik ken noord, oost, zuid en west.",
+   "Je lichaam en gezond leven": "Ik weet wat er in mijn lichaam zit en hoe ik gezond blijf.",
+   "Dieren en waar ze wonen": "Ik weet welk dier waar leeft en waarom.",
+   "Van rups tot vlinder": "Ik ken de levensloop van een vlinder en een kikker.",
+   "Magneten": "Ik weet wat een magneet aantrekt.",
+   "Afval scheiden": "Ik weet welk afval in welke bak hoort en waarom.",
+   "Feesten en geloven": "Ik weet dat mensen verschillende dingen geloven en vieren."
+  },
+  "vragen": [
+   [
+    "Waarmee adem je? (longen / maag)",
+    "longen"
+   ],
+   [
+    "Wat pompt je bloed rond?",
+    "Je hart"
+   ],
+   [
+    "Waar gaat je eten heen? (naar je maag / naar je longen)",
+    "naar je maag"
+   ]
+  ]
+ },
+ "aardrijkskunde/groep-5": {
+  "leert": {
+   "Kaart, legenda en plattegrond": "Ik weet hoe een kaart werkt.",
+   "Windrichtingen": "Ik ken acht windrichtingen en ik kan ze gebruiken.",
+   "Je eigen woonplaats": "Ik kan vertellen hoe mijn woonplaats in elkaar zit.",
+   "Wonen en werken": "Ik ken soorten huizen en soorten werk.",
+   "Stad en platteland": "Ik weet wat er verschilt tussen stad en platteland.",
+   "Water in Nederland": "Ik weet waarom water zo belangrijk is voor ons land.",
+   "Topografie: de twaalf provincies": "Ik kan alle provincies aanwijzen.",
+   "Eindtoets": "Wat weet je nog?"
+  },
+  "vragen": [
+   [
+    "Waar vind je de meeste winkels? (in het centrum / in het bos / op het bedrijventerrein)",
+    "in het centrum"
+   ],
+   [
+    "Waarom staan fabrieken vaak aan de rand van de stad?",
+    "Minder overlast, meer ruimte en dicht bij grote wegen"
+   ],
+   [
+    "Noem drie dingen waar de gemeente voor zorgt.",
+    "Bijvoorbeeld afval, speeltuinen, straten en paspoorten"
+   ]
+  ]
+ },
+ "aardrijkskunde/groep-6": {
+  "leert": {
+   "Schaal en afstand": "Ik kan met een schaal uitrekenen hoe ver iets is.",
+   "Landschappen: zand, klei, veen en heuvels": "Ik herken Nederlandse landschappen.",
+   "Polders en dijken": "Ik weet hoe je van water land maakt.",
+   "Rivieren en de Deltawerken": "Ik ken de grote rivieren en ik weet waarom de Deltawerken er zijn.",
+   "Boeren, fabrieken en havens": "Ik weet waar Nederland zijn geld mee verdient.",
+   "Verkeer en vervoer": "Ik kan uitleggen hoe mensen en spullen reizen.",
+   "Topografie: hoofdsteden, steden en wateren": "Ik ken de hoofdstad van elke provincie en de grote wateren.",
+   "Eindtoets": "Heb je alles onthouden?"
+  },
+  "vragen": [
+   [
+    "Zet op volgorde: leegpompen – ringdijk maken – boerderijen bouwen",
+    "ringdijk, leegpompen, boerderijen"
+   ],
+   [
+    "Welke dijk sluit de Zuiderzee af?",
+    "De Afsluitdijk"
+   ],
+   [
+    "Welke stad is genoemd naar Cornelis Lely?",
+    "Lelystad"
+   ]
+  ]
+ },
+ "aardrijkskunde/groep-7": {
+  "leert": {
+   "Landen en hoofdsteden": "Ik ken de landen van Europa en hun hoofdsteden.",
+   "Bergen, rivieren en zeeën": "Ik ken de belangrijkste bergen, rivieren en zeeën van Europa.",
+   "Klimaat en landschap in Europa": "Ik snap waarom het weer in Europa overal anders is.",
+   "Landbouw en energie": "Ik weet waar ons eten en onze stroom vandaan komen.",
+   "De Europese Unie": "Ik weet wat de EU is en wat je ervan merkt.",
+   "Vakantie en toerisme": "Ik kan voordelen en nadelen van toerisme noemen.",
+   "Topografie van Europa": "Ik kan landen en steden op de kaart van Europa vinden.",
+   "Eindtoets": "Bon voyage! Laat zien wat je weet."
+  },
+  "vragen": [
+   [
+    "Welk gebergte ligt tussen Frankrijk en Spanje?",
+    "De Pyreneeën"
+   ],
+   [
+    "In welk land begint de Rijn?",
+    "Zwitserland"
+   ],
+   [
+    "Welke zee ligt tussen Zweden en Polen?",
+    "De Oostzee"
+   ]
+  ]
+ },
+ "aardrijkskunde/groep-8": {
+  "leert": {
+   "Werelddelen en oceanen": "Ik ken de zeven werelddelen en de vijf oceanen.",
+   "Klimaatzones": "Ik ken de klimaatzones en ik weet het verschil tussen weer en klimaat.",
+   "Vulkanen en aardbevingen": "Ik kan uitleggen hoe een vulkaan en een aardbeving ontstaan.",
+   "Bevolking, steden en migratie": "Ik weet waar mensen wonen en waarom ze verhuizen.",
+   "Arm en rijk": "Ik kan uitleggen dat welvaart ongelijk verdeeld is.",
+   "Handel: van ver naar hier": "Ik weet welke reis een product maakt.",
+   "Klimaatverandering en duurzaamheid": "Ik weet waardoor de aarde opwarmt en wat we kunnen doen.",
+   "Topografie van de wereld": "Ik kan belangrijke landen en plekken op de wereldkaart aanwijzen.",
+   "Oefentoets": "Vijftien vragen over de hele wereld."
+  },
+  "vragen": [
+   [
+    "Hoe heet gesmolten steen buiten de vulkaan?",
+    "Lava"
+   ],
+   [
+    "Hoe snel bewegen de platen? (een paar cm per jaar / een paar km per uur)",
+    "een paar cm per jaar"
+   ],
+   [
+    "Waarom zijn er in Japan veel aardbevingen?",
+    "Japan ligt op een plek waar platen tegen elkaar botsen."
+   ]
+  ]
+ },
+ "geschiedenis/groep-5": {
+  "leert": {
+   "Bronnen en verhalen": "Ik weet hoe we iets te weten komen over vroeger.",
+   "De tien tijdvakken": "Ik kan de tien tijdvakken op volgorde zetten en ik weet wat v.C. betekent.",
+   "Jagers en boeren": "Ik weet hoe jagers-verzamelaars en de eerste boeren leefden.",
+   "Hunebedden": "Ik weet wat hunebedden zijn en wie ze maakten.",
+   "De Grieken": "Ik weet wat de oude Grieken ons hebben nagelaten.",
+   "De Romeinen": "Ik weet hoe groot en machtig het Romeinse Rijk was.",
+   "Romeinen in Nederland": "Ik weet waar de Romeinen in ons land waren.",
+   "Eindtoets": "Van vuursteen tot keizer: wat weet je nog?"
+  },
+  "vragen": [
+   [
+    "Wie graaft er naar resten van vroeger?",
+    "Een archeoloog"
+   ],
+   [
+    "Waarom weten we minder over de prehistorie dan over de Romeinen?",
+    "In de prehistorie schreven mensen niets op."
+   ],
+   [
+    "Een archeoloog vindt visgraten bij een oud kampvuur. Wat weet hij dan?",
+    "De mensen aten daar vis."
+   ]
+  ]
+ },
+ "geschiedenis/groep-6": {
+  "leert": {
+   "Monniken en kloosters": "Ik weet wat monniken deden en hoe het christendom hier kwam.",
+   "Karel de Grote": "Ik weet wie Karel de Grote was en hoe hij regeerde.",
+   "De Vikingen": "Ik weet waar de Vikingen vandaan kwamen en wat ze deden.",
+   "Leven op een kasteel": "Ik weet hoe ridders, edelen en boeren leefden.",
+   "De kruistochten": "Ik weet waarom mensen op kruistocht gingen.",
+   "Steden en gilden": "Ik weet hoe steden ontstonden en wat een gilde was.",
+   "De pest": "Ik weet wat de pest was en wat de gevolgen waren.",
+   "Eindtoets": "Van klooster tot stad."
+  },
+  "vragen": [
+   [
+    "Wat deden monniken in een klooster?",
+    "Bidden, werken, boeken overschrijven, zieken verzorgen"
+   ],
+   [
+    "Wie was Willibrord?",
+    "Een missionaris die het christendom naar onze streken bracht"
+   ],
+   [
+    "Waarom waren boeken toen zo duur?",
+    "Ze werden met de hand overgeschreven op perkament."
+   ]
+  ]
+ },
+ "geschiedenis/groep-7": {
+  "leert": {
+   "De boekdrukkunst": "Ik weet waarom drukken met losse letters de wereld veranderde.",
+   "De grote ontdekkingsreizen": "Ik weet waarom Europeanen de wereld over voeren en wat de gevolgen waren.",
+   "Kerk en hervorming": "Ik weet hoe er naast de katholieke kerk een protestantse kerk kwam.",
+   "Willem van Oranje en de Opstand": "Ik weet waarom de Nederlanden in opstand kwamen tegen Spanje.",
+   "De Republiek": "Ik weet hoe ons land werd bestuurd zonder koning.",
+   "De VOC en de WIC": "Ik weet wat de VOC en de WIC deden.",
+   "De Gouden Eeuw": "Ik weet waarom de 17e eeuw zo heet en voor wie die goud was.",
+   "Slavernij": "Ik weet wat slavernij was en waarom we die herdenken.",
+   "Eindtoets": "Vraag bij elk antwoord: waarom gebeurde het?"
+  },
+  "vragen": [
+   [
+    "Wie begon in Europa met drukken met losse letters?",
+    "Johannes Gutenberg"
+   ],
+   [
+    "Hoe werden boeken daarvoor gemaakt?",
+    "Met de hand overgeschreven"
+   ],
+   [
+    "Waarom was de boekdrukkunst zo belangrijk?",
+    "Boeken werden goedkoop en ideeën verspreidden zich snel."
+   ]
+  ]
+ },
+ "geschiedenis/groep-8": {
+  "leert": {
+   "De Franse tijd en Napoleon": "Ik weet wat er veranderde toen de Fransen kwamen.",
+   "Stoommachines en fabrieken": "Ik weet hoe machines het werk en de steden veranderden.",
+   "Kinderarbeid en de Grondwet": "Ik weet hoe burgers en kinderen meer rechten kregen.",
+   "De Eerste Wereldoorlog": "Ik ken de oorzaken en gevolgen van de Eerste Wereldoorlog.",
+   "De Tweede Wereldoorlog": "Ik weet wat er in Nederland gebeurde van 1940 tot 1945.",
+   "Indonesië wordt onafhankelijk": "Ik weet hoe Nederlands-Indië Indonesië werd.",
+   "Na de oorlog: Watersnood en wederopbouw": "Ik weet hoe Nederland na 1945 weer werd opgebouwd.",
+   "Televisie, computer en Europa": "Ik weet wat er sinds 1950 veranderde.",
+   "Oefentoets": "Alle grote gebeurtenissen op een rij."
+  },
+  "vragen": [
+   [
+    "Wat was de leus van de Franse Revolutie?",
+    "Vrijheid, gelijkheid, broederschap"
+   ],
+   [
+    "Waar werd Napoleon in 1815 verslagen?",
+    "Bij Waterloo"
+   ],
+   [
+    "Noem twee dingen uit de Franse tijd die we nog hebben.",
+    "Achternamen/burgerlijke stand, meter en kilo, wetboeken"
+   ]
+  ]
+ },
+ "natuur/groep-5": {
+  "leert": {
+   "Planten laten groeien": "Ik weet welke delen een plant heeft en wat hij nodig heeft.",
+   "Van ei tot dier": "Ik kan de levensloop van dieren beschrijven.",
+   "Zoogdieren, vogels, vissen en insecten": "Ik kan dieren in groepen indelen.",
+   "Voedselketens": "Ik weet wie wie eet in de natuur.",
+   "Je zintuigen": "Ik weet hoe mijn vijf zintuigen werken.",
+   "Je skelet en spieren": "Ik weet waar botten, gewrichten en spieren voor zijn.",
+   "Proefjes doen": "Ik kan een eerlijk proefje opzetten.",
+   "Eindtoets": "Denk als een onderzoeker!"
+  },
+  "vragen": [
+   [
+    "Zet op volgorde: pop – ei – vlinder – rups",
+    "ei, rups, pop, vlinder"
+   ],
+   [
+    "Uit een kikkerei komt een ….",
+    "kikkervisje"
+   ],
+   [
+    "Waarom moet een vogel zijn eieren broeden?",
+    "Om ze warm te houden, anders groeit het jong niet."
+   ]
+  ]
+ },
+ "natuur/groep-6": {
+  "leert": {
+   "Vast, vloeibaar en gas": "Ik ken de drie vormen van een stof en hoe die in elkaar overgaan.",
+   "De waterkringloop": "Ik kan uitleggen hoe water steeds rondgaat.",
+   "Het weer meten": "Ik weet waarmee je het weer meet.",
+   "Drijven en zinken": "Ik kan voorspellen of iets drijft.",
+   "Licht en schaduw": "Ik weet hoe licht beweegt en hoe schaduw ontstaat.",
+   "Geluid": "Ik weet dat geluid trilling is.",
+   "Materialen en recyclen": "Ik weet waarom iets van een bepaald materiaal is gemaakt.",
+   "Eindtoets": "Wat blijft er hangen (of drijven)?"
+  },
+  "vragen": [
+   [
+    "Bij hoeveel graden kookt water?",
+    "100 °C"
+   ],
+   [
+    "Waarom wordt de buitenkant van een koud glas nat?",
+    "Waterdamp uit de lucht condenseert op het koude glas."
+   ],
+   [
+    "Is een berg zand vast of vloeibaar? Leg uit.",
+    "Vast: elke korrel heeft een eigen vorm."
+   ]
+  ]
+ },
+ "natuur/groep-7": {
+  "leert": {
+   "Krachten: zwaartekracht en wrijving": "Ik weet wat krachten doen.",
+   "Magnetisme": "Ik weet hoe magneten werken.",
+   "Stroomkringen": "Ik kan uitleggen wanneer een lampje brandt.",
+   "Geleiders en isolatoren": "Ik weet welke stoffen stroom doorlaten.",
+   "Energie: zon, wind en fossiel": "Ik weet waar energie vandaan komt.",
+   "Hefbomen en katrollen": "Ik weet hoe je met een slim hulpmiddel iets zwaars optilt.",
+   "Sterke bouwwerken": "Ik weet wat een gebouw of brug stevig maakt.",
+   "Zelf iets ontwerpen": "Ik kan iets bedenken, maken en verbeteren.",
+   "Eindtoets": "Zet je denkkracht aan!"
+  },
+  "vragen": [
+   [
+    "Welke kracht laat een appel vallen?",
+    "Zwaartekracht"
+   ],
+   [
+    "Waarom glijd je op ijs makkelijker dan op zand?",
+    "IJs is glad en geeft weinig wrijving."
+   ],
+   [
+    "Wanneer is wrijving handig? Noem twee voorbeelden.",
+    "Bijvoorbeeld remmen van een fiets, schoenzolen, schrijven"
+   ]
+  ]
+ },
+ "natuur/groep-8": {
+  "leert": {
+   "Dag, nacht en seizoenen": "Ik kan uitleggen waardoor dag, nacht en seizoenen ontstaan.",
+   "De maan en het zonnestelsel": "Ik ken de planeten en de maanstanden.",
+   "Je organen": "Ik weet wat mijn organen doen.",
+   "Gezond leven": "Ik kan gezonde keuzes maken en uitleggen waarom.",
+   "Opgroeien en puberteit": "Ik weet wat er in de puberteit verandert.",
+   "Erfelijkheid en evolutie": "Ik weet waarom kinderen op hun ouders lijken en hoe soorten veranderen.",
+   "Natuur en milieu": "Ik weet hoe mensen de natuur beïnvloeden en beschermen.",
+   "Oefentoets": "Vijftien vragen over de aarde, de ruimte en jezelf."
+  },
+  "vragen": [
+   [
+    "Waardoor hebben we seizoenen?",
+    "Door de scheve stand van de aardas terwijl de aarde om de zon draait"
+   ],
+   [
+    "Hoe lang doet de aarde over een rondje om haar as?",
+    "24 uur"
+   ],
+   [
+    "Waarom hebben we een schrikkeljaar?",
+    "Een jaar duurt ongeveer 365¼ dag; de kwartjes tel je na vier jaar op."
+   ]
+  ]
+ },
+ "verkeer/groep-4": {
+  "leert": {
+   "Stoep en straat": "Ik weet waar ik veilig kan lopen en spelen.",
+   "Oversteken": "Ik kan in stappen veilig oversteken.",
+   "Het stoplicht": "Ik weet wat de kleuren van het licht betekenen.",
+   "Het zebrapad": "Ik weet hoe ik een zebrapad gebruik.",
+   "Zien en gezien worden": "Ik weet hoe ik zorg dat anderen mij zien.",
+   "In de auto en de bus": "Ik weet hoe ik veilig meerijd.",
+   "Je fiets": "Ik weet wat er op een veilige fiets zit.",
+   "Eindtoets": "Klaar om veilig op weg te gaan?"
+  },
+  "vragen": [
+   [
+    "Hoe kijk je bij oversteken?",
+    "Links, rechts, links"
+   ],
+   [
+    "Mag je rennen als je oversteekt?",
+    "Nee, je kunt vallen en je let minder goed op."
+   ],
+   [
+    "Er staat een grote vrachtwagen geparkeerd waar je wilt oversteken. Wat doe je?",
+    "Een andere plek zoeken waar je alles goed ziet"
+   ]
+  ]
+ },
+ "verkeer/groep-5": {
+  "leert": {
+   "De veilige fiets": "Ik kan mijn eigen fiets controleren.",
+   "Richting aangeven": "Ik weet hoe en wanneer ik mijn hand uitsteek.",
+   "Fietspad en fietsstrook": "Ik weet waar ik moet fietsen.",
+   "Rechts gaat voor": "Ik weet wie voorgaat op een kruispunt zonder borden.",
+   "Verkeersborden": "Ik herken de belangrijkste borden.",
+   "Fietsen in het donker": "Ik weet hoe ik in het donker veilig fiets.",
+   "Eindtoets": "Ben jij een topfietser?"
+  },
+  "vragen": [
+   [
+    "Welke kleur is het voorlicht? (wit / rood / blauw)",
+    "wit"
+   ],
+   [
+    "Welke kleur is de reflector achter?",
+    "Rood"
+   ],
+   [
+    "Je band is zacht. Waarom fiets je dan minder veilig?",
+    "Je stuurt en remt slechter en fietst zwaarder."
+   ]
+  ]
+ },
+ "verkeer/groep-6": {
+  "leert": {
+   "Soorten borden": "Ik kan borden in groepen indelen.",
+   "Voorrangsregels": "Ik ken de vier basisregels van voorrang.",
+   "Haaientanden": "Ik weet wat haaientanden betekenen.",
+   "Rotondes": "Ik kan veilig over een rotonde fietsen.",
+   "Linksaf slaan": "Ik kan de stappen van linksaf slaan uitvoeren.",
+   "De dode hoek": "Ik weet waar een chauffeur mij niet ziet.",
+   "Eindtoets": "Wie gaat voor?"
+  },
+  "vragen": [
+   [
+    "Waar mag je nooit gaan staan bij een vrachtwagen?",
+    "Rechts ernaast (en vlak ervoor of erachter)"
+   ],
+   [
+    "Hoeveel meter blijf je er minstens achter?",
+    "3 meter"
+   ],
+   [
+    "Een vrachtwagen staat voor het licht met zijn rechterknipperlicht aan. Wat doe je?",
+    "Erachter blijven wachten"
+   ]
+  ]
+ },
+ "verkeer/groep-7": {
+  "leert": {
+   "Alle borden": "Ik ken de borden die ik op het examen kan tegenkomen.",
+   "Voorrang in elke situatie": "Ik kan stap voor stap bepalen wie voorgaat.",
+   "Bijzondere weggebruikers": "Ik weet hoe ik omga met hulpdiensten, trams, blinden en stoeten.",
+   "Kruispunten met verkeerslichten": "Ik weet wat ik doe bij verkeerslichten.",
+   "Theorie-examen oefenen": "Ik kan meerkeuzevragen rustig en goed beantwoorden.",
+   "De praktijkroute": "Ik weet waar ze op letten als ik de route fiets.",
+   "Proefexamen": "25 vragen, 30 minuten. Vanaf 18 goed zit je op de goede weg."
+  },
+  "vragen": [
+   [
+    "Wat doe je bij een ambulance met sirene en zwaailicht?",
+    "Hem voor laten gaan: stoppen of aan de kant gaan"
+   ],
+   [
+    "Een politieauto heeft alleen blauw licht aan, geen sirene. Is het een voorrangsvoertuig?",
+    "Nee, zwaailicht en sirene moeten allebei aan zijn. Wees wel voorzichtig."
+   ],
+   [
+    "Waarom bel je niet vlak achter een paard?",
+    "Het kan schrikken."
+   ]
+  ]
+ },
+ "verkeer/groep-8": {
+  "leert": {
+   "Je nieuwe route plannen": "Ik kan een veilige route kiezen en mijn reistijd berekenen.",
+   "Drukke kruispunten": "Ik weet hoe ik een groot kruispunt aanpak.",
+   "Fietsen in een groep": "Ik weet hoe je met een groep veilig fietst.",
+   "Afleiding: telefoon en muziek": "Ik weet waarom afleiding gevaarlijk is.",
+   "Bus en trein": "Ik kan met het openbaar vervoer reizen.",
+   "Wat doe je bij een ongeluk?": "Ik weet hoe ik help en hulp haal.",
+   "Eindtoets": "Klaar voor de grote school!"
+  },
+  "vragen": [
+   [
+    "Hoelang doe je over 3 km als je 4 minuten per km fietst?",
+    "12 minuten"
+   ],
+   [
+    "Je route is 6 km en je les begint om 8.20 uur. Je wilt 10 minuten reserve. Hoe laat vertrek je?",
+    "7.46 uur (24 minuten fietsen en 10 minuten reserve)"
+   ],
+   [
+    "Noem drie dingen die een route veiliger maken.",
+    "Bijvoorbeeld een vrij fietspad, verlichting, weinig drukke kruispunten"
+   ]
+  ]
+ }
+}
