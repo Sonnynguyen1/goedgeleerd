@@ -1,0 +1,75 @@
+/* Aanvulling op bijles.css voor de pagina's per niveau: /oefenboeken/groep-8, /oefenboeken/examentraining enzovoort. */
+.kruimels{display:flex;flex-wrap:wrap;gap:0 10px;margin-bottom:12px;font-size:16px}
+.kruimels>*{display:inline-flex;align-items:center;min-height:32px}
+main .kruimels a:not(.btn){color:var(--ink)}
+.kruimels>*+*::before{content:"/";margin-right:10px;opacity:.6}
+.vanaf{margin-top:14px;font-size:16px}
+.btn.lijn{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
+.btn.lijn:hover{background:var(--ink);color:#fff}
+
+/* kaft */
+.omslag{aspect-ratio:3/4;container-type:inline-size;display:flex;flex-direction:column;padding:11% 10% 9% 13%;background:linear-gradient(90deg,rgba(0,0,0,.2) 0 4%,rgba(255,255,255,.16) 4% 5.5%,transparent 5.5%),var(--kl);color:var(--kt);border-radius:3px 8px 8px 3px;box-shadow:0 14px 30px rgba(60,45,0,.28);overflow:hidden}
+.omslag small{font-size:max(10px,6cqw);line-height:1.2;font-weight:600}
+.omslag b{font:400 13.5cqw/1.04 var(--serif);margin-top:5%;text-wrap:balance;hyphens:auto;hyphenate-limit-chars:16;overflow-wrap:break-word}
+.omslag b.lang{font-size:11.2cqw}
+.omslag b[lang=en]{hyphens:manual}
+.omslag i{font:400 30cqw/1 var(--serif);margin-top:auto;align-self:flex-end;font-variant-numeric:lining-nums}
+.omslag span{font-size:max(10px,6cqw);line-height:1.2;margin-top:6%}
+.waaier{display:grid;grid-template-columns:repeat(3,1fr);align-items:center;padding:0 4%}
+.waaier .omslag{width:134%;margin-left:-17%}
+.waaier .omslag:nth-child(1){transform:rotate(-8deg) translateY(6%)}
+.waaier .omslag:nth-child(2){z-index:1}
+.waaier .omslag:nth-child(3){transform:rotate(8deg) translateY(6%)}
+.waaier:has(.omslag:nth-child(2):last-child){grid-template-columns:repeat(2,38%);justify-content:center}
+.waaier .omslag:nth-child(2):last-child{transform:rotate(7deg) translateY(4%)}
+
+/* boeken onder elkaar */
+.niveaukop{font-size:clamp(28px,3vw,40px);margin-top:clamp(48px,8vh,88px);padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.boekblok{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr);gap:28px clamp(32px,5vw,80px);align-items:start;padding:clamp(36px,6vh,64px) 0;border-bottom:1.5px solid rgba(31,28,20,.22);scroll-margin-top:70px}
+.boekblok .zij{position:sticky;top:90px}
+.boekblok h3{font-size:clamp(28px,2.8vw,38px)}
+.cijfers{margin-top:6px}
+.leert{width:100%;border-collapse:collapse;margin-top:20px}
+.leert th,.leert td{text-align:left;vertical-align:top;padding:9px 20px 9px 0;border-bottom:1px solid rgba(31,28,20,.16);line-height:1.45}
+.leert th{font-size:16px;font-weight:600}
+.leert td:first-child{width:42%;font-weight:600}
+.ook{margin-top:16px}
+.proef{margin-top:24px;padding:20px 24px;background:var(--bg);border-radius:8px}
+.proef h4{margin:0;font:400 24px/1.2 var(--serif)}
+.proef ol{counter-reset:v;margin-top:6px}
+.proef li{counter-increment:v;border-bottom:1px solid rgba(31,28,20,.2)}
+.proef summary{display:flex;gap:12px;align-items:baseline;padding:12px 0;cursor:pointer;list-style:none}
+.proef summary::-webkit-details-marker{display:none}
+.proef summary::before{content:counter(v) ".";font-weight:600}
+.proef summary::after{content:"Toon antwoord";flex:none;margin-left:auto;font-size:15px;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+.proef details[open] summary::after{content:"Verberg"}
+.proef details p{padding:0 0 14px 28px;font-weight:600}
+.proef .tip{margin-top:14px}
+.koop{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;margin-top:24px}
+.koop .knoppen{display:flex;flex-wrap:wrap;gap:10px}
+.koop .btn{min-height:52px;padding:0 26px;font-size:17px}
+.prijs{font:400 40px/1 var(--serif);font-variant-numeric:lining-nums}
+.prijs small{display:block;margin-top:5px;font:500 15px/1.3 "Instrument Sans","Tekst vervanger",sans-serif}
+.bundels{margin-top:0;border-top:0}
+.rij.bundels>div{grid-template-columns:minmax(0,17em) minmax(0,1fr)}
+
+.data{padding-top:0}
+.bron{margin-top:16px;font-size:16px;max-width:44em}
+.niveaus{margin-top:clamp(24px,4vh,40px);border-top:2px solid var(--ink)}
+.niveaus>div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:4px 32px;align-items:baseline;padding:14px 0;border-bottom:1.5px solid rgba(31,28,20,.22)}
+.niveaus p{display:flex;flex-wrap:wrap;gap:0 24px}
+.niveaus a{display:inline-flex;align-items:center;min-height:44px}
+main .niveaus a[aria-current]{color:var(--ink);text-decoration:none;font-weight:600}
+
+@media(max-width:860px){.waaier{max-width:420px}}
+@media(max-width:760px){
+ .boekblok{grid-template-columns:minmax(0,1fr)}
+ .boekblok .zij{position:static;width:150px}
+ .leert td:first-child{width:40%}
+ .leert th,.leert td{padding-right:12px;font-size:16px}
+ .proef{padding:16px 18px}
+ .proef summary{display:grid;grid-template-columns:18px minmax(0,1fr);gap:2px 10px}
+ .proef summary::after{grid-column:2;margin:0}
+ .rij.bundels>div,.niveaus>div{grid-template-columns:minmax(0,1fr)}
+ .koop .knoppen{width:100%}
+}

@@ -1,4 +1,5 @@
-/* Gedeelde opmaak van de bijlespagina's: bijles-rekenen-utrecht, bijles-nederlands-utrecht, bijles-engels-utrecht en online-bijles.
+/* Gedeelde opmaak van de bijlespagina's (bijles-rekenen-utrecht, bijles-nederlands-utrecht, bijles-engels-utrecht, online-bijles)
+   en van de pagina's per niveau in /oefenboeken/, die daarbij niveau.css gebruiken.
    Kleuren, letters en balk zijn gelijk aan de homepagina. */
 /* eigen lettertypen; de vervangers hebben dezelfde maten, zodat er niets verspringt tijdens het laden */
 @font-face{font-family:"DM Serif Display";src:url(/font/dm-serif-display.woff2) format("woff2");font-display:swap}
