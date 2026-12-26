@@ -1,0 +1,5 @@
+{
+  "version": 1,
+  "include": ["/*"],
+  "exclude": ["/", "/oefenboeken", "/rekenwereld", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/og.png", "/og-oefenboeken.png", "/og-rekenwereld.png", "/robots.txt", "/sitemap.xml"]
+}

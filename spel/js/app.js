@@ -3,6 +3,8 @@ const app=document.getElementById('app'),worlds=WorldArt.worlds;
 const ORDER=['farm','ski','hotel','park'],KEY='rekenwereld-save-v1';
 const capacity=key=>worlds[key].plots.length,TARGET=25,MAX_ATTEMPTS=3;
 let testMode=false,realState=null;
+// Door de server ingevuld bij het openen van /spelen: beheerder of speler met een account.
+const toegang=document.documentElement.dataset,isBeheerder=toegang.rol==='beheer';
 function initialWorld(key){return {coins:20,builds:key==='park'?[]:[{id:worlds[key].plots[0][0],plot:0}],correct:0,attempts:0,streak:0,best:0,missionLevel:null,warmups:{},progress:{},pending:{},history:{},review:{},errors:{},extras:ownExtras()}}
 const validLevel=n=>MathGame.levels.some(v=>v.id===n);
 const missionTopics=(key,data)=>key==='park'?[]:routeTopics(data.worlds[key].missionLevel||data.level);
@@ -83,10 +85,15 @@ function levelData(id=state.level){return MathGame.levels.find(l=>l.id===id)||Ma
 const coin=(large=false)=>rwIcon('coin',large?'coin-large':'coin-small');
 function esc(s){return String(s).replace(/[&<>"']/g,v=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[v]))}
 function toggleTestMode(){
+ if(!isBeheerder)return;
  extraMode=null;extraFeedback=null;bookActive=null;clearAchievementNotices();
  if(!testMode){save();realState=state;state=JSON.parse(JSON.stringify(state));testMode=true;for(const key of ORDER){state.worlds[key].coins=Math.max(state.worlds[key].coins,50000);state.worlds[key].extras.stars=9999}state.tycoon.cash=999999;state.tycoon.learned=9999}
  else{testMode=false;state=realState;realState=null}
  lobby();window.scrollTo({top:0,behavior:'instant'});
+}
+function accountBanner(){
+ const tot=toegang.tot?new Date(toegang.tot+'T12:00:00').toLocaleDateString('nl-NL',{day:'numeric',month:'long',year:'numeric'}):'';
+ return '<div class="test-banner"><div><strong>'+(isBeheerder?'Ingelogd als beheerder':'Account '+esc(toegang.account||''))+'</strong>'+(tot?'<p>Werkt tot en met '+tot+'.</p>':'')+'</div><form method="post" action="/uitloggen"><button class="secondary">Uitloggen</button></form></div>';
 }
 function testBanner(){return '<div class="test-banner '+(testMode?'test-active':'')+'"><div><strong>'+(testMode?'Testmodus actief':'Voor ouders / makers')+'</strong><p>'+(testMode?'Alle werelden zijn toegankelijk. Je hebt testmunten. Niets in deze modus verandert je echte spelvoortgang.':'Bekijk en test alle werelden zonder je echte voortgang te wijzigen.')+'</p></div><button class="secondary" id="testToggle">'+(testMode?'Testmodus afsluiten':'Testmodus openen')+'</button></div>'}
 // Balloon stitched in six gores, with a separate swinging basket.
@@ -149,10 +156,10 @@ function lobby(){
  if(next)others=[next,...others.filter(k=>k!==next)];
  if(selectedWorld==='park')others=[routeWorld(),...others.filter(k=>k!==routeWorld())];
  app.innerHTML='<section class="atlas"><div class="home-tools"><h2>'+(state.hasPlayed?'Jouw wereld':'Welkom bij RekenWereld')+'</h2>'+(testMode?'<button class="secondary" id="testToggle">Testmodus afsluiten</button>':'<button id="playerMenu" class="player-name" aria-expanded="false" aria-controls="playerOptions">'+avatarArt(profile().avatar)+esc(profile().name)+'<i></i></button>')+'</div>'+
- (testMode?'':'<div id="playerOptions" hidden>'+profilePanel()+testBanner()+'</div>')+
+ (testMode?'':'<div id="playerOptions" hidden>'+profilePanel()+(isBeheerder?testBanner():'')+accountBanner()+'</div>')+
  streakBanner(daily)+'<div id="journey">'+travelScene(selectedWorld,true)+'<div class="home-actions">'+mixCard()+(selectedWorld==='park'?'':parkTicket())+'</div><section class="route-list"><h2>'+(selectedWorld==='park'?'Rekenwerelden':selectedWorld==='farm'?'Volgende werelden':'Andere werelden')+'</h2>'+others.map(k=>travelScene(k,false)).join('')+'</section></div></section>';
  if(!testMode)el('playerMenu').addEventListener('click',()=>{let pane=el('playerOptions');pane.hidden=!pane.hidden;el('playerMenu').setAttribute('aria-expanded',!pane.hidden)});
- el('testToggle').addEventListener('click',toggleTestMode);bindProfiles();
+ el('testToggle')?.addEventListener('click',toggleTestMode);bindProfiles();
  el('streakDetails').addEventListener('click',openRewards);
  el('dailyPush').addEventListener('click',streakAction);
  drawRewardArt();
