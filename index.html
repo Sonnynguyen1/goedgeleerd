@@ -424,7 +424,7 @@ function measure(){
   });
   const last=sheets.at(-1);last.turn=last.start+last.h-H;
   space.style.height=last.turn+H+'px';
-  if(!first&&part>0&&part<=1)scrollTo(0,old.start+part*(old.turn-old.start));
+  if(!first&&part>-.01&&part<=1)scrollTo(0,old.start+part*(old.turn-old.start));
   render();
 }
 function render(){
