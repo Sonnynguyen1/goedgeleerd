@@ -81,16 +81,16 @@
  ]
 }
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/font/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/font/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/bijles.css">
 </head>
 <body>
 <header class="nav">
   <a class="brand" href="/">Goedgeleerd</a>
-  <nav aria-label="Hoofdmenu"><a href="/bijles-rekenen-utrecht" aria-current="page">Rekenen</a><a href="/bijles-nederlands-utrecht">Nederlands</a><a href="/bijles-engels-utrecht">Engels</a><a href="/online-bijles">Online</a><a href="/oefenboeken">Oefenboeken</a><a class="cta" href="/?vak=Rekenen#aanvraag">Plan een kennismaking</a></nav>
-  <details class="klap"><summary>Menu</summary><div><a href="/bijles-rekenen-utrecht" aria-current="page">Rekenen</a><a href="/bijles-nederlands-utrecht">Nederlands</a><a href="/bijles-engels-utrecht">Engels</a><a href="/online-bijles">Online</a><a href="/oefenboeken">Oefenboeken</a><a href="/#tarieven">Tarief</a><a href="/?vak=Rekenen#aanvraag">Plan een kennismaking</a></div></details>
+  <nav aria-label="Hoofdmenu">
+    <div class="lijst" id="menu"><a href="/bijles-rekenen-utrecht" aria-current="page">Rekenen</a><a href="/bijles-nederlands-utrecht">Nederlands</a><a href="/bijles-engels-utrecht">Engels</a><a href="/online-bijles">Online</a><a href="/oefenboeken">Oefenboeken</a></div><a class="cta" href="/?vak=Rekenen#aanvraag"><span class="lang">Plan een kennismaking</span><span class="kort">Kennismaken</span></a><button class="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button>
+  </nav>
 </header>
 
 <main>
@@ -170,7 +170,7 @@
       <details><summary>Komen jullie bij ons thuis?</summary><p>Ja, als je in Utrecht woont. De les is dan gewoon aan de keukentafel, met de schriften van school erbij. Woon je buiten Utrecht, dan kan het met <a href="/online-bijles">online bijles</a>.</p></details>
       <details><summary>Rekenen we op dezelfde manier als op school?</summary><p>Neem het schrift of een foto van het werk mee, dan zien we welke aanpak de school gebruikt en sluiten we daarop aan. Twee methodes door elkaar maakt het vaak lastiger.</p></details>
       <details><summary>Mijn kind heeft wiskunde in plaats van rekenen. Kan dat ook?</summary><p>We geven rekenen. In de eerste jaren van de mavo en havo leunt wiskunde daar sterk op: breuken, procenten en verhoudingen komen steeds terug. Vertel bij de kennismaking waar het om gaat, dan zeggen we eerlijk of we de juiste hulp zijn.</p></details>
-      <details><summary>Wat kan mijn kind tussen de lessen door doen?</summary><p>Liever elke dag tien minuten dan één keer een uur. Dat kan met een <a href="/oefenboeken">oefenboek</a> op het eigen niveau, of met <a href="/rekenwereld">RekenWereld</a>, ons rekenspel voor groep 4 tot en met 8.</p></details>
+      <details><summary>Wat kan mijn kind tussen de lessen door doen?</summary><p>Liever elke dag tien minuten dan één keer een uur. Dat kan met een <a href="/oefenboeken">oefenboek</a> op het eigen niveau, of met <a href="/rekenwereld">RekenWereld</a>, ons rekenspel voor groep 4 tot en met 8. Met bijles krijg je 30% korting op de oefenboeken.</p></details>
       <details><summary>Wat kost het?</summary><p>€ 20 per uur, thuis of online. Je betaalt na elke les, contant of met een Tikkie.</p></details>
     </div>
   </div>
@@ -185,6 +185,16 @@
 </section>
 </main>
 <footer class="ft"><div class="wrap"><span>© 2026 Goedgeleerd</span><nav aria-label="Voettekst"><a href="/">Bijles in Utrecht</a><a href="/bijles-rekenen-utrecht" aria-current="page">Rekenen</a><a href="/bijles-nederlands-utrecht">Nederlands</a><a href="/bijles-engels-utrecht">Engels</a><a href="/online-bijles">Online</a><a href="/oefenboeken">Oefenboeken</a><a href="/rekenwereld">RekenWereld</a></nav></div></footer>
+<script>
+// Menu op kleine schermen: de knop opent de lijst, een klik ernaast, een link of Escape sluit hem.
+{
+const knop=document.querySelector('.menuknop'),balk=knop.parentElement;
+const zet=o=>{balk.classList.toggle('open',o);knop.setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>zet(knop.contains(e.target)&&!balk.classList.contains('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&balk.classList.contains('open')){zet(false);knop.focus()}});
+balk.addEventListener('focusout',e=>{if(e.relatedTarget&&!balk.contains(e.relatedTarget))zet(false)});
+}
+</script>
 <script>
 {
 // Kijkt de vijf sommen na en noemt de eerste die misging: daar begint het gat meestal.
