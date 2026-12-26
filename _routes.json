@@ -1,5 +1,5 @@
 {
   "version": 1,
   "include": ["/*"],
-  "exclude": ["/", "/oefenboeken", "/rekenwereld", "/font/dm-serif-display.woff2", "/font/dm-serif-display-cursief.woff2", "/font/instrument-sans.woff2", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/og.png", "/og-oefenboeken.png", "/og-rekenwereld.png", "/robots.txt", "/sitemap.xml"]
+  "exclude": ["/", "/oefenboeken", "/rekenwereld", "/bijles-rekenen-utrecht", "/bijles-nederlands-utrecht", "/bijles-engels-utrecht", "/online-bijles", "/bijles.css", "/font/dm-serif-display.woff2", "/font/dm-serif-display-cursief.woff2", "/font/instrument-sans.woff2", "/favicon.ico", "/icon-192.png", "/icon-512.png", "/apple-touch-icon.png", "/og.png", "/og-oefenboeken.png", "/og-rekenwereld.png", "/robots.txt", "/sitemap.xml"]
 }
