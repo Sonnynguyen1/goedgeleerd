@@ -2,7 +2,7 @@
 // Dit draait voor de hele site en niet alleen voor /spel/*: Cloudflare geeft een bestand ook terug
 // op een vermomd adres zoals /%73pel/js/app.js, en dat zou een controle op alleen /spel/* missen.
 // _routes.json slaat de drukste openbare pagina's over.
-import { wieIsDit } from './_toegang.js';
+import { SITE, wieIsDit } from './_toegang.js';
 
 // Het echte pad achter een adres: %-codes, dubbele schuine strepen en ../ uitgewerkt.
 function echtPad(pad) {
@@ -19,7 +19,13 @@ function echtPad(pad) {
 }
 
 export async function onRequest({ request, env, next }) {
-  const adres = new URL(request.url).pathname;
+  const url = new URL(request.url);
+  const adres = url.pathname;
+  // Eén vast adres: inloggen en het bewaarde spel gelden per domein, dus www zou een tweede, leeg spel geven.
+  // /api/ blijft werken op www, want een formulier van de openbare pagina's kan zo'n omleiding niet volgen.
+  if (url.hostname === 'www.' + new URL(SITE).hostname && request.method === 'GET' && !adres.startsWith('/api/')) {
+    return Response.redirect(SITE + adres + url.search, 301);
+  }
   const pad = echtPad(adres);
   if (pad === null) return new Response('Onbekend adres', { status: 400 });
   if (!pad.toLowerCase().startsWith('/spel/')) return next();

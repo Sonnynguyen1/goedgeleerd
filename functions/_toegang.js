@@ -14,6 +14,7 @@ const MAX_FOUT = 8;
 // De wachtwoorden zijn willekeurig gemaakt, en het gratis Workers-plan geeft 10 ms rekentijd per verzoek.
 const RONDES = 20000;
 export const WHATSAPP = '31644977294';
+export const SITE = 'https://goedgeleerd.com';
 
 const enc = new TextEncoder();
 const hex = (buf) => [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, '0')).join('');
