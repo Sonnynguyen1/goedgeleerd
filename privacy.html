@@ -28,16 +28,15 @@
 {"@type":"ListItem","position":2,"name":"Privacyverklaring","item":"https://goedgeleerd.com/privacy"}]}
 ]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/font/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/font/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/pagina.css">
 </head>
 <body>
 <header class="nav">
   <a class="brand" href="/">Goedgeleerd</a>
   <nav aria-label="Hoofdmenu">
-    <a href="/#vakken">Vakken</a><a href="/#tarieven">Bijles</a><a href="/oefenboeken">Oefenboeken</a><a href="/rekenwereld">RekenWereld</a><a href="/#reviews">Reviews</a><a class="cta" href="/#aanvraag">Plan een kennismaking</a>
+    <div class="lijst" id="menu"><a href="/#vakken">Vakken</a><a href="/#tarieven">Bijles</a><a href="/oefenboeken">Oefenboeken</a><a href="/rekenwereld">RekenWereld</a><a href="/#reviews">Reviews</a></div><a class="cta" href="/#aanvraag"><span class="lang">Plan een kennismaking</span><span class="kort">Kennismaken</span></a><button class="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button>
   </nav>
 </header>
 
@@ -107,7 +106,7 @@
 <dl class="tabel">
 <div><dt>Cloudflare</dt><dd>Hier draait de website. Reviews en accounts zijn er opgeslagen.</dd></div>
 <div><dt>WhatsApp (Meta)</dt><dd>Voor berichten en bestellingen.</dd></div>
-<div><dt>Google</dt><dd>Voor onze e-mail (Gmail) en de lettertypen op de site. Je browser haalt die lettertypen bij Google op en geeft daarbij je IP-adres door.</dd></div>
+<div><dt>Google</dt><dd>Voor onze e-mail (Gmail).</dd></div>
 <div><dt>Tikkie (ABN AMRO) en onze bank</dt><dd>Voor betalingen.</dd></div>
 </dl>
 <p>Cloudflare, Meta en Google zijn Amerikaanse bedrijven, dus gegevens kunnen ook buiten Europa terechtkomen. Zij gebruiken daarvoor afspraken die de Europese Commissie heeft goedgekeurd. Wil je geen WhatsApp gebruiken? Mail ons dan gewoon.</p>
@@ -155,5 +154,15 @@
 </main>
 
 <footer class="ft"><div class="wrap"><span>© 2026 Goedgeleerd · <a href="mailto:sonnyn175@gmail.com">sonnyn175@gmail.com</a></span><nav aria-label="Voettekst"><a href="/over-ons">Over ons</a><a href="/oefenboeken">Oefenboeken</a><a href="/rekenwereld">RekenWereld</a><a href="/voorwaarden">Voorwaarden</a><a href="/voorwaarden#annuleren">Aankoop annuleren</a><a href="/privacy">Privacy</a></nav></div></footer>
+<script>
+// Menu op kleine schermen: de knop opent de lijst, een klik ernaast, een link of Escape sluit hem.
+{
+const knop=document.querySelector('.menuknop'),balk=knop.parentElement;
+const zet=o=>{balk.classList.toggle('open',o);knop.setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>zet(knop.contains(e.target)&&!balk.classList.contains('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&balk.classList.contains('open')){zet(false);knop.focus()}});
+balk.addEventListener('focusout',e=>{if(e.relatedTarget&&!balk.contains(e.relatedTarget))zet(false)});
+}
+</script>
 </body>
 </html>
