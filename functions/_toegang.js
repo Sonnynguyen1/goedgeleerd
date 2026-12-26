@@ -208,9 +208,8 @@ export function pagina(titel, inhoud, { status = 200, breed = false } = {}) {
 <title>${esc(titel)} | Goedgeleerd</title>
 <meta name="robots" content="noindex">
 <link rel="icon" href="/favicon.ico" sizes="any">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/font/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/font/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>${STIJL}</style>
 </head>
 <body>
@@ -231,9 +230,16 @@ ${inhoud}
 }
 
 const STIJL = `
-:root{color-scheme:light;--ink:#1f1c14;--act:#2340d0;--act2:#172d9c;--yel:#ffd23f;--soft:#fff3c4;--paper:#fffefb;--rood:#a3220f;--serif:"DM Serif Display",Georgia,serif}
+/* eigen lettertypen; de vervangers hebben dezelfde maten, zodat er niets verspringt tijdens het laden */
+@font-face{font-family:"DM Serif Display";src:url(/font/dm-serif-display.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"DM Serif Display";font-style:italic;src:url(/font/dm-serif-display-cursief.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";font-weight:400 700;src:url(/font/instrument-sans.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Kop vervanger";src:local("Georgia");ascent-override:103.6%;descent-override:33.5%;line-gap-override:0%}
+@font-face{font-family:"Kop vervanger 2";src:local("Times New Roman"),local("Liberation Serif");size-adjust:109.8%;ascent-override:94.4%;descent-override:30.5%;line-gap-override:0%}
+@font-face{font-family:"Tekst vervanger";src:local("Arial"),local("Liberation Sans");size-adjust:102.7%;ascent-override:94.5%;descent-override:24.3%;line-gap-override:0%}
+:root{color-scheme:light;--ink:#1f1c14;--act:#2340d0;--act2:#172d9c;--yel:#ffd23f;--soft:#fff3c4;--paper:#fffefb;--rood:#a3220f;--serif:"DM Serif Display","Kop vervanger","Kop vervanger 2",Georgia,serif}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;min-height:100vh;background:var(--yel);color:var(--ink);font:18px/1.5 "Instrument Sans",system-ui,sans-serif}
+body{margin:0;min-height:100vh;background:var(--yel);color:var(--ink);font:18px/1.5 "Instrument Sans","Tekst vervanger",system-ui,sans-serif}
 :focus-visible{outline:3px solid var(--act);outline-offset:3px}
 h1,h2,p,ul{margin:0;padding:0}ul{list-style:none}
 h1{font:400 clamp(36px,6vw,54px)/1.05 var(--serif);text-wrap:balance}
@@ -250,9 +256,9 @@ main.breed{width:min(1000px,100% - 32px)}
 form.velden{display:grid;gap:16px;margin-top:22px}
 label{display:grid;gap:5px;font-size:16px;font-weight:600}
 label small{font-size:15px;font-weight:400}
-input,select,textarea{width:100%;min-height:50px;border:1.5px solid #857d68;border-radius:8px;background:#fff;color:var(--ink);font:400 18px/1.4 "Instrument Sans",system-ui,sans-serif;padding:10px 14px}
+input,select,textarea{width:100%;min-height:50px;border:1.5px solid #857d68;border-radius:8px;background:#fff;color:var(--ink);font:400 18px/1.4 "Instrument Sans","Tekst vervanger",system-ui,sans-serif;padding:10px 14px}
 textarea{min-height:190px;resize:vertical}
-button,.knop{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--act);color:#fff;font:600 18px "Instrument Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+button,.knop{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--act);color:#fff;font:600 18px "Instrument Sans","Tekst vervanger",system-ui,sans-serif;text-decoration:none;cursor:pointer}
 button:hover,.knop:hover{background:var(--act2)}
 .lijn{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
 .lijn:hover{background:var(--ink);color:#fff}
