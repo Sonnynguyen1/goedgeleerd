@@ -28,14 +28,20 @@
 {"@type":"ListItem","position":2,"name":"RekenWereld","item":"https://goedgeleerd.com/rekenwereld"}]}
 ]}
 </script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preload" href="/font/dm-serif-display.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="/font/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-:root{color-scheme:light;--ink:#1f1c14;--act:#2340d0;--act2:#172d9c;--yel:#ffd23f;--soft:#fff3c4;--paper:#fffefb;--serif:"DM Serif Display",Georgia,serif;--ease:cubic-bezier(.2,.8,.2,1)}
+/* eigen lettertypen; de vervangers hebben dezelfde maten, zodat er niets verspringt tijdens het laden */
+@font-face{font-family:"DM Serif Display";src:url(/font/dm-serif-display.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"DM Serif Display";font-style:italic;src:url(/font/dm-serif-display-cursief.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";font-weight:400 700;src:url(/font/instrument-sans.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Kop vervanger";src:local("Georgia");ascent-override:103.6%;descent-override:33.5%;line-gap-override:0%}
+@font-face{font-family:"Kop vervanger 2";src:local("Times New Roman"),local("Liberation Serif");size-adjust:109.8%;ascent-override:94.4%;descent-override:30.5%;line-gap-override:0%}
+@font-face{font-family:"Tekst vervanger";src:local("Arial"),local("Liberation Sans");size-adjust:102.7%;ascent-override:94.5%;descent-override:24.3%;line-gap-override:0%}
+:root{color-scheme:light;--ink:#1f1c14;--act:#2340d0;--act2:#172d9c;--yel:#ffd23f;--soft:#fff3c4;--paper:#fffefb;--serif:"DM Serif Display","Kop vervanger","Kop vervanger 2",Georgia,serif;--ease:cubic-bezier(.2,.8,.2,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:80px}
-body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Instrument Sans",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Instrument Sans","Tekst vervanger",system-ui,sans-serif;overflow-x:clip}
 :focus-visible{outline:3px solid var(--act);outline-offset:3px}
 h1,h2,h3,p,ul,ol,figure{margin:0;padding:0}
 ul,ol{list-style:none}
@@ -44,7 +50,7 @@ h2{font:400 clamp(34px,4.6vw,62px)/1.05 var(--serif);text-wrap:balance}
 h3{font:400 clamp(24px,2.4vw,34px)/1.15 var(--serif);text-wrap:balance}
 .wrap{width:100%;max-width:1240px;margin-inline:auto;padding-inline:max(22px,4vw)}
 .lead{max-width:36em;margin-top:.8em;font-size:clamp(18px,1.5vw,21px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 32px;border-radius:999px;border:0;background:var(--act);color:#fff;font:600 19px "Instrument Sans",system-ui,sans-serif;text-decoration:none;cursor:pointer}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 32px;border-radius:999px;border:0;background:var(--act);color:#fff;font:600 19px "Instrument Sans","Tekst vervanger",system-ui,sans-serif;text-decoration:none;cursor:pointer}
 .btn:hover{background:var(--act2)}
 .btn:active{transform:scale(.97)}
 .btn.lijn{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
@@ -55,12 +61,21 @@ h3{font:400 clamp(24px,2.4vw,34px)/1.15 var(--serif);text-wrap:balance}
 .nav>*{pointer-events:auto;background:var(--paper);border-radius:999px;box-shadow:0 2px 10px rgba(50,40,10,.16)}
 .nav a{color:var(--ink);text-decoration:none;display:flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap}
 .nav .brand{font:22px/1 var(--serif);padding:0 18px}
-.nav nav{display:flex}
+.nav nav{display:flex;position:relative}
+.nav .lijst{display:flex}
+.nav .kort,.menuknop{display:none}
 .nav nav a:hover,.nav nav a.on{background:var(--yel)}
 .nav nav .cta{background:var(--act);color:#fff;font-weight:600}
 .nav nav .cta:hover{background:var(--act2)}
-@media(max-width:900px){.nav nav a:not(.cta):not(.on){display:none}}
-@media(max-width:480px){.nav nav a.on{display:none}.nav .brand{font-size:20px;padding:0 14px}}
+@media(max-width:900px){
+ .menuknop{display:grid;place-items:center;width:48px;height:44px;padding:0;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer}
+ .menuknop::before{content:"";width:20px;height:14px;background:linear-gradient(currentColor 0 0) 0 0/100% 2px,linear-gradient(currentColor 0 0) 0 50%/100% 2px,linear-gradient(currentColor 0 0) 0 100%/100% 2px;background-repeat:no-repeat}
+ .open .menuknop::before{width:18px;height:18px;background:linear-gradient(45deg,transparent calc(50% - 1px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(-45deg,transparent calc(50% - 1px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
+ .nav .lijst{display:none;position:absolute;top:calc(100% + 8px);right:0;width:max-content;min-width:230px;max-height:calc(100dvh - 84px);overflow-y:auto;padding:8px;background:var(--paper);border-radius:18px;box-shadow:0 10px 34px rgba(50,40,10,.28)}
+ .nav .open .lijst{display:block}
+ .nav .lijst a{min-height:48px;font-size:17px}
+}
+@media(max-width:480px){.nav .brand{font-size:20px;padding:0 14px}.nav .lang{display:none}.nav .kort{display:inline}}
 
 /* omslag met proefsommen */
 .hero{background:var(--yel);padding:112px 0 0;text-align:center}
@@ -75,10 +90,10 @@ h3{font:400 clamp(24px,2.4vw,34px)/1.15 var(--serif);text-wrap:balance}
 .som .stand{display:flex;justify-content:space-between;gap:12px;font-size:15px;font-weight:600}
 .som form{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;margin-top:8px}
 .som label{font:400 34px/1 var(--serif);font-variant-numeric:lining-nums;white-space:nowrap}
-.som input{width:100%;min-height:50px;border:1.5px solid #857d68;border-radius:8px;background:#fff;color:var(--ink);font:600 21px "Instrument Sans",sans-serif;padding:0 14px}
+.som input{width:100%;min-height:50px;border:1.5px solid #857d68;border-radius:8px;background:#fff;color:var(--ink);font:600 21px "Instrument Sans","Tekst vervanger",sans-serif;padding:0 14px}
 .som .btn{min-height:50px;padding:0 22px;font-size:17px}
 .som [role=status]{font-size:16px;line-height:1.4;margin-top:10px;min-height:1.4em}
-.som.klaar form{display:none}.som .naar{display:none}.som.klaar .naar{display:flex;margin-top:12px}
+.som.klaar form{display:none}.som .naar{display:none}.som.klaar .naar{display:flex;width:100%;margin-top:12px}
 
 /* stappen */
 .werkt{padding:clamp(60px,11vh,130px) 0 clamp(40px,7vh,80px)}
@@ -134,15 +149,15 @@ h3{font:400 clamp(24px,2.4vw,34px)/1.15 var(--serif);text-wrap:balance}
 <header class="nav">
   <a class="brand" href="/">Goedgeleerd</a>
   <nav aria-label="Hoofdmenu">
-    <a href="/#vakken">Vakken</a><a href="/#tarieven">Bijles</a><a href="/oefenboeken">Oefenboeken</a><a class="on" href="/rekenwereld" aria-current="page">RekenWereld</a><a class="cta" href="/spelen">Inloggen</a>
+    <div class="lijst" id="menu"><a href="/#vakken">Vakken</a><a href="/#tarieven">Bijles</a><a href="/oefenboeken">Oefenboeken</a><a class="on" href="/rekenwereld" aria-current="page">RekenWereld</a></div><a class="cta" href="/spelen">Inloggen</a><button class="menuknop" type="button" aria-label="Menu" aria-expanded="false" aria-controls="menu"></button>
   </nav>
 </header>
 
 <main>
 <section class="hero">
   <div class="wrap">
-    <h1>Maak een som, bouw een boerderij</h1>
-    <p class="sub">RekenWereld is een rekenspel voor groep 4 tot en met 8. Met goede antwoorden verdien je munten en daarmee bouw je je eigen wereld.</p>
+    <h1>RekenWereld, het online rekenspel voor groep 4 t/m 8</h1>
+    <p class="sub">Maak een som, bouw een boerderij. Met goede antwoorden verdien je munten en daarmee bouw je je eigen wereld.</p>
     <div class="knoppen"><a class="btn" href="https://wa.me/31644977294?text=Hoi!%20Ik%20wil%20graag%20een%20account%20voor%20RekenWereld." target="_blank" rel="noopener">Account aanvragen</a><a class="btn lijn" href="/spelen">Inloggen en spelen</a></div>
     <p class="prijs">€ 10 per maand. Probeer hieronder eerst drie sommen.</p>
   </div>
@@ -155,11 +170,12 @@ h3{font:400 clamp(24px,2.4vw,34px)/1.15 var(--serif);text-wrap:balance}
           <img src="/spel/beeld/uitleg/boerderij-2.webp" width="1400" height="887" alt="" loading="lazy">
           <img src="/spel/beeld/uitleg/boerderij-3.webp" width="1400" height="887" alt="" loading="lazy">
         </div>
-        <div class="som" id="proef" hidden>
+        <div class="som" id="proef">
           <div class="stand"><span>Probeer het hier</span><span id="stand">Som 1 van 3</span></div>
           <form id="somform"><label for="antw" id="vraag">6 × 4 =</label><input id="antw" inputmode="numeric" autocomplete="off" maxlength="6"><button class="btn" type="submit">Bouw</button></form>
           <p role="status" id="uitslag">Goed? Dan komt er een akker bij.</p>
           <a class="btn naar" href="https://wa.me/31644977294?text=Hoi!%20Ik%20wil%20graag%20een%20account%20voor%20RekenWereld." target="_blank" rel="noopener">Vraag een account aan</a>
+          <button class="btn lijn naar" type="button" id="opnieuw">Speel de demo opnieuw</button>
         </div>
       </div>
     </div>
@@ -241,6 +257,16 @@ h3{font:400 clamp(24px,2.4vw,34px)/1.15 var(--serif);text-wrap:balance}
 <footer class="ft"><div class="wrap"><span>© 2026 Goedgeleerd · <a href="mailto:sonnyn175@gmail.com">sonnyn175@gmail.com</a></span><nav aria-label="Voettekst"><a href="/">Bijles</a><a href="/oefenboeken">Oefenboeken</a><a href="/#aanvraag">Plan een kennismaking</a></nav></div></footer>
 
 <script>
+// Menu op kleine schermen: de knop opent de lijst, een klik ernaast, een link of Escape sluit hem.
+{
+const knop=document.querySelector('.menuknop'),balk=knop.parentElement;
+const zet=o=>{balk.classList.toggle('open',o);knop.setAttribute('aria-expanded',o)};
+document.addEventListener('click',e=>zet(knop.contains(e.target)&&!balk.classList.contains('open')));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&balk.classList.contains('open')){zet(false);knop.focus()}});
+balk.addEventListener('focusout',e=>{if(e.relatedTarget&&!balk.contains(e.relatedTarget))zet(false)});
+}
+</script>
+<script>
 // Drie proefsommen. Elk goed antwoord laat de boerderij groeien.
 (() => {
   const $ = id => document.getElementById(id);
@@ -250,8 +276,8 @@ h3{font:400 clamp(24px,2.4vw,34px)/1.15 var(--serif);text-wrap:balance}
     {v: '72 : 8 =', a: 9, hint: 'Welk getal keer 8 is 72?', goed: 'Je boerderij is af! In het spel bouw je elk gebouw zelf.', alt: 'De boerderij met alle twintig gebouwen'}
   ];
   const kaders = [...$('beeld').children];
+  const begin = {alt: $('beeld').getAttribute('aria-label'), uitslag: $('uitslag').textContent};
   let i = 0;
-  $('proef').hidden = false;
   $('somform').addEventListener('submit', e => {
     e.preventDefault();
     const som = SOMMEN[i], tekst = $('antw').value.trim();
@@ -271,6 +297,17 @@ h3{font:400 clamp(24px,2.4vw,34px)/1.15 var(--serif);text-wrap:balance}
     $('stand').textContent = 'Som ' + (i + 1) + ' van 3';
     $('vraag').textContent = SOMMEN[i].v;
     $('antw').value = '';
+    $('antw').focus({preventScroll: true});
+  });
+  $('opnieuw').addEventListener('click', () => {
+    i = 0;
+    kaders.forEach((k, n) => k.classList.toggle('zien', n === 0));
+    $('beeld').setAttribute('aria-label', begin.alt);
+    $('uitslag').textContent = begin.uitslag;
+    $('stand').textContent = 'Som 1 van 3';
+    $('vraag').textContent = SOMMEN[0].v;
+    $('antw').value = '';
+    $('proef').classList.remove('klaar');
     $('antw').focus({preventScroll: true});
   });
 })();
