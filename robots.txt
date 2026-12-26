@@ -4,4 +4,4 @@ Disallow: /api/
 Disallow: /functions/
 Disallow: /beheer
 
-Sitemap: https://goedgeleerd.pages.dev/sitemap.xml
+Sitemap: https://goedgeleerd.com/sitemap.xml

@@ -1,5 +1,5 @@
 // Beheerpagina voor RekenWereld-accounts. Het wachtwoord staat in Cloudflare als BEHEER_WACHTWOORD.
-import { alleAccounts, beheerKlaar, beheerLogin, bewaarAccount, eigenSite, esc, isBeheer, isDatum, isNaam, leesAccount, mooieDatum, naar, netteNaam, nieuwWachtwoord, pagina, plusDagen, plusMaanden, teVaakFout, telFout, vandaag, verwijderAccount } from './_toegang.js';
+import { SITE, alleAccounts, beheerKlaar, beheerLogin, bewaarAccount, eigenSite, esc, isBeheer, isDatum, isNaam, leesAccount, mooieDatum, naar, netteNaam, nieuwWachtwoord, pagina, plusDagen, plusMaanden, teVaakFout, telFout, vandaag, verwijderAccount } from './_toegang.js';
 
 const DUUR = {
   '1m': ['1 maand', (d) => plusMaanden(d, 1)],
@@ -39,8 +39,8 @@ function rij({ naam, tot, notitie }) {
 </details></li>`;
 }
 
-function kaartje(url, { naam, wachtwoord, tot }) {
-  const tekst = `Hoi! Je kunt RekenWereld spelen op ${url.origin}/spelen\n\nGebruikersnaam: ${naam}\nWachtwoord: ${wachtwoord}\n\nJe account werkt tot en met ${mooieDatum(tot)}. Speel steeds op hetzelfde apparaat, want daar wordt het spel bewaard.`;
+function kaartje({ naam, wachtwoord, tot }) {
+  const tekst = `Hoi! Je kunt RekenWereld spelen op ${SITE}/spelen\n\nGebruikersnaam: ${naam}\nWachtwoord: ${wachtwoord}\n\nJe account werkt tot en met ${mooieDatum(tot)}. Speel steeds op hetzelfde apparaat, want daar wordt het spel bewaard.`;
   return `<section class="blad nieuw" role="status">
 <h2>Stuur dit naar de ouder</h2>
 <p>Je ziet het wachtwoord alleen nu. Het kan een minuut duren voordat het werkt.</p>
@@ -57,7 +57,7 @@ async function overzicht(request, env, { melding = '', fout = '', nieuw, gewijzi
   if (gewijzigd) lijst.push(gewijzigd);
   lijst.sort((a, b) => a.tot.localeCompare(b.tot) || a.naam.localeCompare(b.naam)); // wie het eerst afloopt bovenaan
   return pagina('Beheer', `<div class="kop"><h1>Accounts</h1><div class="rij" style="margin:0"><a class="knop klein" href="/spelen">Zelf spelen</a><form method="post" action="/uitloggen"><button class="lijn klein">Uitloggen</button></form></div></div>
-${nieuw ? kaartje(new URL(request.url), nieuw) : ''}
+${nieuw ? kaartje(nieuw) : ''}
 ${melding ? `<section class="blad" role="status"><b>${esc(melding)}</b></section>` : ''}
 <section class="blad">
 <h2>Nieuw account</h2>
