@@ -2,7 +2,7 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
     <loc>https://goedgeleerd.com/</loc>
-    <lastmod>2026-12-20</lastmod>
+    <lastmod>2026-12-26</lastmod>
   </url>
   <url>
     <loc>https://goedgeleerd.com/oefenboeken</loc>
@@ -15,5 +15,33 @@
   <url>
     <loc>https://goedgeleerd.com/leerpad</loc>
     <lastmod>2026-12-19</lastmod>
+  </url>
+  <url>
+    <loc>https://goedgeleerd.com/bijles-rekenen-utrecht</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://goedgeleerd.com/bijles-nederlands-utrecht</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://goedgeleerd.com/bijles-engels-utrecht</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://goedgeleerd.com/online-bijles</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://goedgeleerd.com/over-ons</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://goedgeleerd.com/voorwaarden</loc>
+    <lastmod>2026-12-26</lastmod>
+  </url>
+  <url>
+    <loc>https://goedgeleerd.com/privacy</loc>
+    <lastmod>2026-12-26</lastmod>
   </url>
 </urlset>
