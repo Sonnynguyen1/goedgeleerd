@@ -1,5 +1,5 @@
 /* Stijl van /over-ons, /privacy en /voorwaarden. De andere pagina's hebben hun stijl in de pagina zelf. */
-/* eigen lettertypen; de vervangers hebben dezelfde maten, zodat er niets verspringt tijdens het laden */
+/* eigen lettertypen, gelijk aan de andere pagina's */
 @font-face{font-family:"DM Serif Display";src:url(/font/dm-serif-display.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"DM Serif Display";font-style:italic;src:url(/font/dm-serif-display-cursief.woff2) format("woff2");font-display:swap}
 @font-face{font-family:"Instrument Sans";font-weight:400 700;src:url(/font/instrument-sans.woff2) format("woff2");font-display:swap}
@@ -31,7 +31,7 @@ a{color:var(--act2)}
 .nav nav{display:flex;position:relative}
 .nav .lijst{display:flex}
 .nav .kort,.menuknop{display:none}
-.nav nav a:hover{background:var(--yel)}
+.nav nav a:hover,.nav nav a.on{background:var(--yel)}
 .nav nav .cta{background:var(--act);color:#fff;font-weight:600}
 .nav nav .cta:hover{background:var(--act2)}
 @media(max-width:900px){
@@ -56,13 +56,13 @@ a{color:var(--act2)}
 .inhoud a{display:block;padding:7px 0;color:var(--ink);text-decoration:none;line-height:1.35}
 .inhoud a:hover{text-decoration:underline}
 .tekst section+section{margin-top:clamp(40px,7vh,68px)}
-.tekst p,.tekst ul,.tekst ol,.tekst .tabel,.tekst .kort{margin-top:.9em}
+.tekst p,.tekst ul,.tekst ol,.tekst .tabel,.tekst .kader{margin-top:.9em}
 .tekst h3{margin-top:1.4em}
 .tekst h3+p{margin-top:.4em}
 .tekst ul,.tekst ol{padding-left:1.2em}
 .tekst li+li{margin-top:.4em}
-div.kort{background:var(--soft);border-radius:12px;padding:clamp(20px,3vw,34px)}
-.tekst .kort>:first-child{margin-top:0}
+.kader{background:var(--soft);border-radius:12px;padding:clamp(20px,3vw,34px)}
+.tekst .kader>:first-child{margin-top:0}
 .tabel{border-top:2px solid var(--ink)}
 .tabel>div{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:4px 24px;padding:14px 0;border-bottom:1.5px solid rgba(31,28,20,.2)}
 .tabel dt{font-weight:600}
