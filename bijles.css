@@ -1,0 +1,144 @@
+/* Gedeelde opmaak van de bijlespagina's: bijles-rekenen-utrecht, bijles-nederlands-utrecht, bijles-engels-utrecht en online-bijles.
+   Kleuren, letters en balk zijn gelijk aan de homepagina. */
+/* eigen lettertypen; de vervangers hebben dezelfde maten, zodat er niets verspringt tijdens het laden */
+@font-face{font-family:"DM Serif Display";src:url(/font/dm-serif-display.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"DM Serif Display";font-style:italic;src:url(/font/dm-serif-display-cursief.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";font-weight:400 700;src:url(/font/instrument-sans.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Kop vervanger";src:local("Georgia");ascent-override:103.6%;descent-override:33.5%;line-gap-override:0%}
+@font-face{font-family:"Kop vervanger 2";src:local("Times New Roman"),local("Liberation Serif");size-adjust:109.8%;ascent-override:94.4%;descent-override:30.5%;line-gap-override:0%}
+@font-face{font-family:"Tekst vervanger";src:local("Arial"),local("Liberation Sans");size-adjust:102.7%;ascent-override:94.5%;descent-override:24.3%;line-gap-override:0%}
+:root{color-scheme:light;--ink:#1f1c14;--act:#2340d0;--act2:#172d9c;--yel:#ffd23f;--soft:#fff3c4;--paper:#fffefb;--serif:"DM Serif Display","Kop vervanger","Kop vervanger 2",Georgia,serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 "Instrument Sans","Tekst vervanger",system-ui,sans-serif;overflow-x:clip}
+:focus-visible{outline:3px solid var(--act);outline-offset:3px}
+h1,h2,h3,p,ul,ol,dl,dd,figure{margin:0;padding:0}
+ul,ol{list-style:none}
+main a:not(.btn){color:var(--act);text-underline-offset:3px}
+h1{font:400 clamp(42px,5.6vw,80px)/1.02 var(--serif);text-wrap:balance}
+h2{font:400 clamp(34px,4.4vw,58px)/1.06 var(--serif);text-wrap:balance}
+h3{font:400 clamp(23px,2vw,28px)/1.2 var(--serif)}
+.wrap{width:100%;max-width:1240px;margin-inline:auto;padding-inline:max(22px,4vw)}
+.lead{max-width:36em;margin-top:.8em;font-size:clamp(18px,1.5vw,21px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:58px;padding:0 32px;border-radius:999px;border:0;background:var(--act);color:#fff;font:600 19px "Instrument Sans","Tekst vervanger",system-ui,sans-serif;text-decoration:none;text-align:center;cursor:pointer}
+.btn:hover{background:var(--act2)}
+
+/* balk, zelfde als de homepagina */
+.nav{position:fixed;inset:0 0 auto;z-index:90;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px max(16px,4vw);pointer-events:none}
+.nav>*{pointer-events:auto;background:var(--paper);border-radius:999px;box-shadow:0 2px 10px rgba(50,40,10,.16)}
+.nav a{color:var(--ink);text-decoration:none;display:flex;align-items:center;min-height:44px;padding:0 15px;border-radius:999px;font-size:15px;font-weight:500;white-space:nowrap}
+.nav .brand{font:22px/1 var(--serif);padding:0 18px}
+.nav nav{display:flex;position:relative}
+.nav .lijst{display:flex}
+.nav .kort,.menuknop{display:none}
+.nav nav a:hover,.nav nav a[aria-current]{background:var(--yel)}
+.nav nav .cta{background:var(--act);color:#fff;font-weight:600}
+.nav nav .cta:hover{background:var(--act2)}
+@media(max-width:1000px){
+ .menuknop{display:grid;place-items:center;width:48px;height:44px;padding:0;border:0;border-radius:999px;background:none;color:var(--ink);cursor:pointer}
+ .menuknop::before{content:"";width:20px;height:14px;background:linear-gradient(currentColor 0 0) 0 0/100% 2px,linear-gradient(currentColor 0 0) 0 50%/100% 2px,linear-gradient(currentColor 0 0) 0 100%/100% 2px;background-repeat:no-repeat}
+ .open .menuknop::before{width:18px;height:18px;background:linear-gradient(45deg,transparent calc(50% - 1px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px)),linear-gradient(-45deg,transparent calc(50% - 1px),currentColor calc(50% - 1px) calc(50% + 1px),transparent calc(50% + 1px))}
+ .nav .lijst{display:none;position:absolute;top:calc(100% + 8px);right:0;width:max-content;min-width:230px;max-height:calc(100dvh - 84px);overflow-y:auto;padding:8px;background:var(--paper);border-radius:18px;box-shadow:0 10px 34px rgba(50,40,10,.28)}
+ .nav .open .lijst{display:block}
+ .nav .lijst a{min-height:48px;font-size:17px}
+}
+@media(max-width:480px){.nav .brand{font-size:20px;padding:0 14px}.nav .lang{display:none}.nav .kort{display:inline}}
+
+/* omslag: tekst links, een blad uit het schrift rechts */
+.hero{background:var(--yel);padding:clamp(108px,17vh,170px) 0 clamp(56px,10vh,110px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:44px clamp(36px,6vw,96px);align-items:center}
+.hero .sub{font-size:clamp(18px,1.6vw,22px);line-height:1.5;margin:1em 0 1.5em;max-width:31em}
+.blad{background:#fff;padding:0 26px 0 60px;font:400 clamp(23px,2.1vw,30px)/44px var(--serif);font-variant-numeric:lining-nums;transform:rotate(1.6deg);background-image:linear-gradient(90deg,transparent 43px,#e8a99b 43px,#e8a99b 45px,transparent 45px),repeating-linear-gradient(transparent 0 42px,#c9d3ee 42px 44px);box-shadow:0 14px 34px rgba(90,65,0,.24)}
+.blad.ruit{background-image:repeating-linear-gradient(90deg,transparent 0 20px,#d5ddf2 20px 22px),repeating-linear-gradient(transparent 0 20px,#d5ddf2 20px 22px);padding-inline:44px}
+.blad p{min-height:44px}
+.blad .r{display:flex;justify-content:space-between;gap:16px}
+.blad .pen{color:var(--act);font-style:italic}
+.blad s{text-decoration-color:var(--act);text-decoration-thickness:3px}
+.blad.ruit>figcaption{width:fit-content;background:#fff;line-height:22px;padding:0 6px;margin:11px 0 11px -6px}
+.blad figcaption{font:500 15px/44px "Instrument Sans","Tekst vervanger",system-ui,sans-serif}
+
+section{padding:clamp(56px,10vh,112px) 0}
+.zacht{background:var(--soft)}
+.geel{background:var(--yel)}
+.twee{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:32px clamp(36px,6vw,96px);align-items:start}
+.tekst p+p{margin-top:.9em}
+.tekst{max-width:38em}
+
+/* rijen met een lijn ertussen */
+.rij{border-top:2px solid var(--ink);margin-top:clamp(28px,5vh,52px)}
+.twee .rij{margin-top:0}
+.rij>div,.rij>li{display:grid;grid-template-columns:minmax(0,12em) minmax(0,1fr);gap:4px 32px;align-items:baseline;padding:18px 0;border-bottom:1.5px solid rgba(31,28,20,.22)}
+.rij dt,.rij h3{font:400 clamp(22px,2vw,27px)/1.2 var(--serif);font-variant-numeric:lining-nums}
+
+/* genummerde stappen */
+.stap{counter-reset:s;display:grid;gap:26px}
+.stap li{counter-increment:s;position:relative;padding-left:62px}
+.stap li::before{content:counter(s);position:absolute;left:0;top:-2px;width:42px;height:42px;border-radius:50%;background:var(--yel);display:grid;place-items:center;font:400 23px/1 var(--serif);font-variant-numeric:lining-nums}
+.zacht .stap li::before{background:var(--ink);color:#fff}
+
+/* sommenladder (rekenen) */
+.ladder{border-top:2px solid var(--ink)}
+.ladder li{display:grid;grid-template-columns:minmax(0,1fr) 112px;gap:4px 16px;align-items:center;padding:13px 0;border-bottom:1.5px solid rgba(31,28,20,.18)}
+.ladder label{font-size:18px;line-height:1.4}
+.ladder label b{display:block;font:400 25px/1.25 var(--serif);font-variant-numeric:lining-nums}
+.ladder input{width:100%;min-height:50px;border:1.5px solid #857d68;border-radius:6px;background:#fff;color:var(--ink);font:600 20px "Instrument Sans","Tekst vervanger",system-ui,sans-serif;padding:0 12px}
+.ladder .uit{grid-column:1/-1;font-size:16px;line-height:1.45}
+.ladder .uit:empty{display:none}
+.ladder .btn{margin-top:20px}
+.ladder output{display:block;margin-top:18px}
+.ladder output:not(:empty){background:var(--yel);padding:14px 18px;border-radius:6px}
+
+/* uitklappen: zinnen en vragen */
+.klapper{border-top:2px solid var(--ink)}
+.klapper details{border-bottom:1.5px solid rgba(31,28,20,.22)}
+.klapper summary{display:flex;justify-content:space-between;gap:18px;align-items:baseline;padding:17px 0;cursor:pointer;list-style:none;font:400 clamp(21px,1.9vw,26px)/1.3 var(--serif)}
+.klapper summary::-webkit-details-marker{display:none}
+.klapper summary::after{content:"+";flex:none;font:400 28px/1 "Instrument Sans","Tekst vervanger",sans-serif}
+.klapper details[open] summary::after{content:"−"}
+.klapper details p{padding:0 40px 20px 0;max-width:38em}
+.gat{font-style:italic;color:var(--act)}
+
+/* leestekst (Nederlands) */
+.lees{background:var(--paper);padding:clamp(22px,3.4vw,44px);font:400 clamp(23px,2.2vw,30px)/1.55 var(--serif);border-radius:6px}
+.lees mark{background:var(--yel);color:inherit;padding:0 .15em}
+
+/* verbeterde zinnen (Engels) en vergelijking (online) */
+.tab{width:100%;border-collapse:collapse;margin-top:clamp(28px,5vh,52px);border-top:2px solid var(--ink)}
+.tab th,.tab td{text-align:left;vertical-align:top;padding:16px 24px 16px 0;border-bottom:1.5px solid rgba(31,28,20,.22)}
+.tab thead th{font-size:16px;font-weight:600}
+.tab tbody th{font-weight:600}
+.zin td:nth-child(-n+2){font:400 clamp(21px,1.8vw,25px)/1.35 var(--serif)}
+.zin s{text-decoration-color:var(--act);text-decoration-thickness:2px}
+.zin b,.blad b{font-weight:400;color:var(--act)}
+.woord{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px clamp(28px,4vw,64px)}
+.woord dt{font:400 clamp(28px,3vw,40px)/1.1 var(--serif)}
+.woord dd{margin-top:.3em}
+
+/* digitaal schoolbord (online) */
+.bord{background:#fff;border-radius:10px;box-shadow:0 14px 34px rgba(90,65,0,.24);overflow:hidden}
+.bord svg{display:block;width:100%;height:auto}
+.bord figcaption{padding:12px 20px;background:var(--ink);color:#fff;font-size:15px}
+
+.slot .lead{margin-bottom:1.5em}
+.ft{background:var(--yel);padding:22px 0 26px;border-top:1px solid rgba(31,28,20,.3)}
+.ft .wrap{display:flex;flex-wrap:wrap;gap:4px 28px;justify-content:space-between;align-items:center;font-size:15px}
+.ft nav{display:flex;flex-wrap:wrap;gap:0 20px}
+.ft a{color:var(--ink);display:inline-flex;align-items:center;min-height:44px}
+
+@media(max-width:860px){
+ .hero .wrap,.twee{grid-template-columns:minmax(0,1fr)}
+ .blad,.bord{max-width:480px}
+}
+@media(max-width:640px){
+ .rij>div,.rij>li,.woord{grid-template-columns:minmax(0,1fr)}
+ .btn{width:100%}
+ .ladder li{grid-template-columns:minmax(0,1fr) 92px}
+ .tab thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .tab,.tab tbody,.tab tr,.tab td,.tab tbody th{display:block}
+ .tab tr{padding:16px 0;border-bottom:1.5px solid rgba(31,28,20,.22)}
+ .tab td,.tab tbody th{padding:0 0 6px;border:0}
+ .verg td::before{content:attr(data-k) ": ";font-weight:600}
+ .verg tbody th{font:400 23px/1.3 var(--serif)}
+}
+@media(max-width:380px){.blad{font-size:18px;padding:0 10px 0 52px}.blad.ruit{padding-inline:22px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}

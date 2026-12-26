@@ -156,6 +156,8 @@ textarea{resize:vertical;min-height:84px}
 .boek form{grid-column:2;grid-row:1/span 2}.boek .split{align-items:start;row-gap:10px}.boek .split>div{align-self:end}
 .kies{display:inline-flex;align-items:center;min-height:46px;margin-top:16px;padding:0 20px;border:2px solid var(--ink);border-radius:999px;color:var(--ink);font-weight:600;text-decoration:none}
 .kies:hover{background:var(--ink);color:#fff}
+.over{display:flex;align-items:center;width:fit-content;min-height:44px;margin-top:6px;color:var(--ink);text-underline-offset:3px}
+.forms a{color:inherit;text-underline-offset:3px}
 fieldset{border:0;margin:0;padding:0}
 legend{font-size:15px;font-weight:600;padding:0;margin-bottom:6px}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
@@ -266,9 +268,9 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:6px}
   <h2 data-d="50">Drie vakken, alle aandacht</h2>
   <p class="lead" data-d="50">We zijn nog klein. Daarom houden we het bij drie vakken die je elke dag op school nodig hebt.</p>
   <div class="cols">
-    <div data-d="60"><h3>Rekenen</h3><ul><li>Tafels en hoofdrekenen</li><li>Breuken</li><li>Procenten</li><li>Verhaalsommen</li></ul><a class="kies" href="#aanvraag" data-vak="Rekenen">Kies rekenen</a></div>
-    <div data-d="130"><h3>Nederlands</h3><ul><li>Spelling</li><li>Werkwoorden</li><li>Begrijpend lezen</li><li>Teksten schrijven</li></ul><a class="kies" href="#aanvraag" data-vak="Nederlands">Kies Nederlands</a></div>
-    <div data-d="200"><h3>Engels</h3><ul><li>Woordenschat</li><li>Grammatica</li><li>Lezen en luisteren</li><li>Spreken</li></ul><a class="kies" href="#aanvraag" data-vak="Engels">Kies Engels</a></div>
+    <div data-d="60"><h3>Rekenen</h3><ul><li>Tafels en hoofdrekenen</li><li>Breuken</li><li>Procenten</li><li>Verhaalsommen</li></ul><a class="kies" href="#aanvraag" data-vak="Rekenen">Kies rekenen</a><a class="over" href="/bijles-rekenen-utrecht">Meer over bijles rekenen</a></div>
+    <div data-d="130"><h3>Nederlands</h3><ul><li>Spelling</li><li>Werkwoorden</li><li>Begrijpend lezen</li><li>Teksten schrijven</li></ul><a class="kies" href="#aanvraag" data-vak="Nederlands">Kies Nederlands</a><a class="over" href="/bijles-nederlands-utrecht">Meer over bijles Nederlands</a></div>
+    <div data-d="200"><h3>Engels</h3><ul><li>Woordenschat</li><li>Grammatica</li><li>Lezen en luisteren</li><li>Spreken</li></ul><a class="kies" href="#aanvraag" data-vak="Engels">Kies Engels</a><a class="over" href="/bijles-engels-utrecht">Meer over bijles Engels</a></div>
   </div>
   <p class="lev" data-d="240">Voor de basisschool, de mavo en havo 1 tot en met 3. <a class="kies" href="/oefenboeken">Of oefen zelf met onze oefenboeken</a> <a class="kies" href="/rekenwereld">Speel het rekenspel RekenWereld</a></p>
   <span class="fol">bladzijde 2</span>
@@ -308,7 +310,7 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:6px}
   <div class="split">
     <div class="forms" data-d="50"><h2>Eén tarief voor alle vakken</h2>
       <p><b>Thuis, in Utrecht</b>Eén op één aan de keukentafel. Dit kan alleen in Utrecht.</p>
-      <p><b>Online</b>Videobellen met een gedeeld digitaal schoolbord. Voor heel Nederland, en ook als je in Utrecht woont.</p>
+      <p><b>Online</b>Videobellen met een gedeeld digitaal schoolbord. Voor heel Nederland, en ook als je in Utrecht woont. <a href="/online-bijles">Zo werkt online bijles</a></p>
       <p><b>Praktisch</b>Een les duurt 60 minuten. Je betaalt na elke les, contant of met een Tikkie.</p>
     </div>
     <div class="prijs" data-d="130"><p><b>€ 20</b>per uur, voor rekenen, Nederlands en Engels</p><p class="pak">Met bijles krijg je 30% korting op onze <a href="/oefenboeken">oefenboeken</a>.</p></div>
@@ -353,7 +355,7 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:6px}
       <label class="hp" aria-hidden="true">Website<input name="website" tabindex="-1" autocomplete="off"></label>
       <button class="btn" type="submit" id="rsend">Plaats review</button>
       <p id="rmsg" role="status"></p>
-      <p class="klein">Je review staat direct op de site, met je voornaam. Ik haal alleen spam, scheldwoorden en reviews van mensen die geen les hebben gehad weg.</p>
+      <p class="klein">Je review staat direct op de site, met je voornaam. Ik haal alleen spam, scheldwoorden en reviews van mensen die geen les hebben gehad weg. Lees ook onze <a href="/privacy">privacyverklaring</a>.</p>
     </form>
   </div>
   <span class="fol">bladzijde 7</span>
@@ -378,10 +380,11 @@ legend{font-size:15px;font-weight:600;padding:0;margin-bottom:6px}
       <label for="f-city">Woonplaats<input id="f-city" name="city" autocomplete="address-level2" required></label>
       <button class="btn wa" type="submit"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 20.5l1.3-4A8.3 8.3 0 1 1 8.4 19.300z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8.600 12h.01M12.200 12h.01M15.800 12h.01" stroke="currentColor" stroke-width="2.400" stroke-linecap="round"/></svg>Verstuur via WhatsApp</button>
       <p id="fmsg" role="status"></p>
+      <p class="klein">De website bewaart je gegevens niet. Zo gaan we ermee om: <a href="/privacy">privacyverklaring</a>.</p>
     </form>
     <div class="chat"><p>Zo ziet je bericht eruit</p><div id="bub"></div></div>
   </div>
-  <footer class="ft"><span>© 2026 Goedgeleerd · <a href="mailto:sonnyn175@gmail.com">sonnyn175@gmail.com</a></span><nav aria-label="Voettekst"><a href="#vakken">Vakken</a><a href="#tarieven">Tarief</a><a href="/oefenboeken">Oefenboeken</a><a href="/rekenwereld">RekenWereld</a><a href="#omslag">Terug naar de omslag</a></nav></footer>
+  <footer class="ft"><span>© 2026 Goedgeleerd · <a href="mailto:sonnyn175@gmail.com">sonnyn175@gmail.com</a></span><nav aria-label="Voettekst"><a href="#vakken">Vakken</a><a href="/bijles-rekenen-utrecht">Bijles rekenen</a><a href="/bijles-nederlands-utrecht">Bijles Nederlands</a><a href="/bijles-engels-utrecht">Bijles Engels</a><a href="/online-bijles">Online bijles</a><a href="#tarieven">Tarief</a><a href="/oefenboeken">Oefenboeken</a><a href="/rekenwereld">RekenWereld</a><a href="/over-ons">Over ons</a><a href="/voorwaarden">Voorwaarden</a><a href="/voorwaarden#annuleren">Aankoop annuleren</a><a href="/privacy">Privacy</a><a href="#omslag">Terug naar de omslag</a></nav></footer>
 </section>
 <div id="roll" aria-hidden="true"><div id="cast"></div><div id="flap"></div></div>
 </main>
@@ -421,7 +424,7 @@ function measure(){
   });
   const last=sheets.at(-1);last.turn=last.start+last.h-H;
   space.style.height=last.turn+H+'px';
-  if(!first&&part>0&&part<=1)scrollTo(0,old.start+part*(old.turn-old.start));
+  if(!first&&part>-.01&&part<=1)scrollTo(0,old.start+part*(old.turn-old.start));
   render();
 }
 function render(){
@@ -539,6 +542,8 @@ rform.addEventListener('submit',async e=>{
 });
 laadReviews();
 document.querySelectorAll('[data-vak]').forEach(a=>a.addEventListener('click',()=>{vak.forEach(c=>c.checked=c.value===a.dataset.vak);bericht()}));
+// Vanaf een vakpagina (/?vak=Rekenen#aanvraag) staat het vak al aangevinkt.
+const gekozen=new URLSearchParams(location.search).get('vak');if(gekozen)vak.forEach(c=>c.checked=c.value===gekozen);
 bericht();
 setup();
 calm.addEventListener('change',setup);
