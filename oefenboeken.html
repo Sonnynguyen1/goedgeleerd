@@ -112,6 +112,7 @@ h3{font:400 clamp(22px,2vw,28px)/1.15 var(--serif)}
 .winkel{padding:clamp(40px,8vh,90px) 0 clamp(50px,9vh,100px)}
 .kop{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px}
 .kop p{max-width:30em;margin-top:.6em}
+.kop .actie{background:var(--yel);padding:10px 14px;border-radius:6px;width:fit-content}
 .filter{display:flex;flex-wrap:wrap;gap:8px}
 .filter button{min-height:46px;padding:0 18px;border:1.5px solid #857d68;border-radius:999px;background:#fff;color:var(--ink);font:500 16px "Instrument Sans",sans-serif;cursor:pointer;transition:background .25s,border-color .25s,transform .2s var(--ease)}
 .filter button:hover{border-color:var(--ink)}
@@ -308,7 +309,7 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
       <div class="niv" id="niv" role="group" aria-label="Niveau"></div>
     </div>
     <div class="kop">
-      <div><h2 class="voor" id="voor"></h2><p id="voorsub"></p></div>
+      <div><h2 class="voor" id="voor"></h2><p id="voorsub"></p><p class="actie"><b>Volg je bijles bij ons?</b> Dan krijg je 30% korting op de oefenboeken.</p></div>
       <div class="filter" role="group" aria-label="Filter op vak">
         <button type="button" aria-pressed="true" data-f="alle">Alle vakken</button>
         <button type="button" aria-pressed="false" data-f="rekenen" id="f-rek">Rekenen</button>
@@ -364,6 +365,7 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
       <details><summary>Wat zit er in de zaakvakkenboeken?</summary><p>Wat je kind in die groep moet weten, volgens de kerndoelen voor de basisschool: kaarten en topografie, de tijdvakken van de geschiedenis, proefjes en techniek, en de verkeersregels. Elk jaar hoort er topografie bij. Bij verkeer in groep 7 hoort een proefexamen voor het verkeersexamen.</p></details>
       <details><summary>Zitten de antwoorden erbij?</summary><p>Ja, achterin elk boek staan alle antwoorden, met bij de lastige opgaven een korte uitleg waarom.</p></details>
       <details><summary>Heb ik bijles nodig om het boek te gebruiken?</summary><p>Nee. De boeken zijn gemaakt om zelf mee te werken. Volg je ook bijles? Dan gebruiken we het boek in de les.</p></details>
+      <details><summary>Hoe krijg ik 30% korting?</summary><p>Volg je bijles bij ons, dan krijg je 30% korting op de oefenboeken. Zet bij je bestelling in WhatsApp dat je bijles volgt. De korting gaat dan van je Tikkie af. Nog geen bijles? <a href="/#aanvraag">Plan een kennismaking</a>.</p></details>
       <details><summary>Zijn dit de echte examens?</summary><p>Nee. De examentraining is opgebouwd zoals de echte centrale examens en de doorstroomtoets, met dezelfde soort vragen. De opgaven zijn zelf geschreven. Oude examens oefen je er gratis naast op examenblad.nl.</p></details>
       <details><summary>Hoe snel krijg ik het boek?</summary><p>Zodra je betaald hebt, meestal dezelfde dag. Uiterlijk de volgende dag staat de PDF in je mail.</p></details>
       <details><summary>Mag ik het boek delen?</summary><p>Je mag het printen voor jezelf en je eigen gezin. Doorsturen naar anderen mag niet. Zo kan ik nieuwe boeken blijven maken.</p></details>
@@ -387,6 +389,7 @@ input{width:100%;min-height:46px;padding:10px 12px;border:1.5px solid #857d68;bo
       <h3 id="koop-t"></h3>
       <p class="klein" id="bwat"></p>
       <div class="tot"><span>Totaal</span><b id="btot"></b></div>
+      <p class="klein">Volg je bijles bij ons? Zet dat in je WhatsApp-bericht, dan gaat er 30% van dit bedrag af.</p>
       <label for="b-naam">Naam<input id="b-naam" name="naam" autocomplete="name" required></label>
       <label for="b-mail">E-mailadres voor de PDF<input id="b-mail" name="mail" type="email" autocomplete="email" required></label>
       <button class="btn wa" type="submit" id="bknop"></button>
