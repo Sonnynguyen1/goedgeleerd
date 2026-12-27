@@ -3,5 +3,6 @@ Allow: /
 Disallow: /api/
 Disallow: /functions/
 Disallow: /beheer
+Disallow: /cdn-cgi/
 
 Sitemap: https://goedgeleerd.com/sitemap.xml
