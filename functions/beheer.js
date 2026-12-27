@@ -8,6 +8,9 @@ const DUUR = {
   '7d': ['Proefweek (7 dagen)', (d) => plusDagen(d, 6)],
 };
 
+// De rest van vandaag plus drie hele dagen, zodat een proef die 's avonds begint niet korter is.
+const PROEF_DAGEN = 3;
+
 const loginScherm = (fout = '', status = 200) => pagina('Beheer', `<section class="blad">
 <h1>Beheer</h1>
 <form class="velden" method="post" action="/beheer">
@@ -26,21 +29,21 @@ const instellen = (env) => pagina('Beheer instellen', `<section class="blad">
 
 const knop = (actie, naam, tekst, { extra = '', stijl = 'lijn' } = {}) => `<form method="post" action="/beheer"><input type="hidden" name="actie" value="${actie}"><input type="hidden" name="naam" value="${esc(naam)}">${extra}<button class="${stijl} klein">${tekst}</button></form>`;
 
-function rij({ naam, tot, notitie }) {
+function rij({ naam, tot, notitie, proef }) {
   const nu = vandaag();
   const verlopen = tot < nu;
   // De nieuwe datum zit in de knop zelf, dus dubbel klikken verlengt niet twee keer.
   const nieuw = plusMaanden(verlopen ? nu : tot, 1);
   return `<li>
-<div><b>${esc(naam)}</b><p>${verlopen ? `<span class="fout">Verlopen op ${mooieDatum(plusDagen(tot, 1))}</span>` : `Werkt tot en met ${mooieDatum(tot)}`}${notitie ? ` · ${esc(notitie)}` : ''}</p></div>
-<div class="rij">${knop('verleng', naam, 'Maand erbij', { extra: `<input type="hidden" name="tot" value="${nieuw}">`, stijl: '' })}${knop('wachtwoord', naam, 'Nieuw wachtwoord')}</div>
+<div><b>${esc(naam)}</b>${proef ? '<span class="label">Gratis proef</span>' : ''}<p>${verlopen ? `<span class="fout">Verlopen op ${mooieDatum(plusDagen(tot, 1))}</span>` : `Werkt tot en met ${mooieDatum(tot)}`}${notitie ? ` · ${esc(notitie)}` : ''}</p></div>
+<div class="rij">${knop('verleng', naam, 'Maand erbij', { extra: `<input type="hidden" name="tot" value="${nieuw}"><input type="hidden" name="betaald" value="1">`, stijl: '' })}${knop('wachtwoord', naam, 'Nieuw wachtwoord')}</div>
 <details><summary>Datum wijzigen of verwijderen</summary>
 <div class="rij"><form class="rij" method="post" action="/beheer"><input type="hidden" name="actie" value="verleng"><input type="hidden" name="naam" value="${esc(naam)}"><input type="date" name="tot" value="${tot}" required aria-label="Laatste dag voor ${esc(naam)}" style="width:auto"><button class="lijn klein">Datum opslaan</button></form>${knop('verwijder', naam, 'Account verwijderen', { stijl: 'gevaar' })}</div>
 </details></li>`;
 }
 
-function kaartje({ naam, wachtwoord, tot }) {
-  const tekst = `Hoi! Je kunt RekenWereld spelen op ${SITE}/spelen\n\nGebruikersnaam: ${naam}\nWachtwoord: ${wachtwoord}\n\nJe account werkt tot en met ${mooieDatum(tot)}. Speel steeds op hetzelfde apparaat, want daar wordt het spel bewaard.`;
+function kaartje({ naam, wachtwoord, tot, proef }) {
+  const tekst = `Hoi! Je kunt RekenWereld ${proef ? `${PROEF_DAGEN} dagen gratis proberen` : 'spelen'} op ${SITE}/spelen\n\nGebruikersnaam: ${naam}\nWachtwoord: ${wachtwoord}\n\n${proef ? `Je proef loopt tot en met ${mooieDatum(tot)} en stopt vanzelf. Wil je daarna verder spelen? Stuur me dan een berichtje, het kost € 10 per maand.` : `Je account werkt tot en met ${mooieDatum(tot)}.`} Speel steeds op hetzelfde apparaat, want daar wordt het spel bewaard.`;
   return `<section class="blad nieuw" role="status">
 <h2>Stuur dit naar de ouder</h2>
 <p>Je ziet het wachtwoord alleen nu. Het kan een minuut duren voordat het werkt.</p>
@@ -67,7 +70,8 @@ ${melding ? `<section class="blad" role="status"><b>${esc(melding)}</b></section
 <label>Notitie voor jezelf<input name="notitie" value="${esc(invoer.notitie || '')}" maxlength="60" autocomplete="off" placeholder="mag leeg blijven"></label>
 <label>Hoe lang?<select name="duur">${Object.entries(DUUR).map(([k, [t]]) => `<option value="${k}"${k === invoer.duur ? ' selected' : ''}>${t}</option>`).join('')}</select></label>
 ${fout ? `<p class="fout" role="alert" style="grid-column:1/-1">${esc(fout)}</p>` : ''}
-<button>Account maken</button>
+<div class="rij"><button>Account maken</button><button class="lijn" name="proef" value="1">${PROEF_DAGEN} dagen gratis proef</button></div>
+<p style="grid-column:1/-1;font-size:16px">De gratis proef stopt vanzelf. Bij de proef telt 'Hoe lang?' niet mee.</p>
 </form>
 </section>
 <section class="blad">
@@ -101,11 +105,12 @@ export async function onRequestPost({ request, env }) {
     const invoer = { naam, notitie: String(form.get('notitie') ?? '').trim().slice(0, 60), duur: form.get('duur') };
     if (!isNaam(naam)) return overzicht(request, env, { invoer, fout: 'Gebruik voor de naam 3 tot 30 kleine letters, cijfers of streepjes, zonder spaties.' });
     if ((await alleAccounts(env)).some((a) => a.naam === naam)) return overzicht(request, env, { invoer, fout: `De naam ${naam} bestaat al. Kies een andere, of verleng het account hieronder.` });
-    const tot = (DUUR[invoer.duur] || DUUR['1m'])[1](vandaag());
-    const acc = { naam, tot, notitie: invoer.notitie };
+    const proef = form.get('proef') === '1';
+    const tot = proef ? plusDagen(vandaag(), PROEF_DAGEN) : (DUUR[invoer.duur] || DUUR['1m'])[1](vandaag());
+    const acc = { naam, tot, notitie: invoer.notitie, proef };
     const wachtwoord = await nieuwWachtwoord(env, naam);
     await bewaarAccount(env, naam, acc);
-    return overzicht(request, env, { gewijzigd: acc, nieuw: { naam, wachtwoord, tot } });
+    return overzicht(request, env, { gewijzigd: acc, nieuw: { naam, wachtwoord, tot, proef } });
   }
 
   const acc = isNaam(naam) && (await leesAccount(env, naam));
@@ -113,13 +118,13 @@ export async function onRequestPost({ request, env }) {
   if (actie === 'verleng') {
     const tot = String(form.get('tot') ?? '');
     if (!isDatum(tot)) return overzicht(request, env, { fout: 'Die datum klopt niet.' });
-    const na = { naam, tot, notitie: acc.notitie };
+    const na = { naam, tot, notitie: acc.notitie, proef: acc.proef && !form.get('betaald') }; // na een betaalde maand is het geen proef meer
     await bewaarAccount(env, naam, na);
     return overzicht(request, env, { gewijzigd: na, melding: `${naam} werkt nu tot en met ${mooieDatum(tot)}.` });
   }
   if (actie === 'wachtwoord') {
     const wachtwoord = await nieuwWachtwoord(env, naam);
-    return overzicht(request, env, { nieuw: { naam, wachtwoord, tot: acc.tot } });
+    return overzicht(request, env, { nieuw: { naam, wachtwoord, tot: acc.tot, proef: acc.proef } });
   }
   if (actie === 'verwijder') {
     await verwijderAccount(env, naam);
