@@ -1,6 +1,6 @@
 // Toegang tot RekenWereld: accounts, wachtwoorden, cookies en de paginastijl.
 // Dit bestand is zelf geen pagina. De accounts staan in dezelfde KV als de reviews (binding: REVIEWS):
-//   rw:acc:<naam>  metadata {tot, notitie}   tot = laatste dag waarop het account werkt
+//   rw:acc:<naam>  metadata {tot, notitie, proef}   tot = laatste dag waarop het account werkt, proef = gratis proef
 //   rw:ww:<naam>   {zout, hash, v}           v is de willekeurige inlogcode in de cookie, nieuw bij elk nieuw wachtwoord
 //   rw:mis:<hash>  teller van foute pogingen per internetverbinding, verdwijnt na een kwartier
 // tot en wachtwoord staan apart, zodat verlengen nooit een net gewijzigd wachtwoord terugzet.
@@ -133,7 +133,7 @@ export async function alleAccounts(env) {
   return lijst;
 }
 
-export const bewaarAccount = (env, naam, { tot, notitie }) => env.REVIEWS.put('rw:acc:' + naam, '1', { metadata: { tot, notitie } });
+export const bewaarAccount = (env, naam, { tot, notitie, proef }) => env.REVIEWS.put('rw:acc:' + naam, '1', { metadata: { tot, notitie, ...(proef && { proef: true }) } });
 
 export async function nieuwWachtwoord(env, naam) {
   const wachtwoord = maakWachtwoord();
@@ -257,7 +257,7 @@ form.velden{display:grid;gap:16px;margin-top:22px}
 label{display:grid;gap:5px;font-size:16px;font-weight:600}
 label small{font-size:15px;font-weight:400}
 input,select,textarea{width:100%;min-height:50px;border:1.5px solid #857d68;border-radius:8px;background:#fff;color:var(--ink);font:400 18px/1.4 "Instrument Sans","Tekst vervanger",system-ui,sans-serif;padding:10px 14px}
-textarea{min-height:190px;resize:vertical}
+textarea{min-height:250px;resize:vertical}
 button,.knop{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border:0;border-radius:999px;background:var(--act);color:#fff;font:600 18px "Instrument Sans","Tekst vervanger",system-ui,sans-serif;text-decoration:none;cursor:pointer}
 button:hover,.knop:hover{background:var(--act2)}
 .lijn{background:none;color:var(--ink);box-shadow:inset 0 0 0 2px var(--ink)}
@@ -269,7 +269,8 @@ button:hover,.knop:hover{background:var(--act2)}
 .kop{display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;align-items:center;margin-bottom:22px}
 .nieuw{background:var(--ink);color:var(--paper)}
 .twee{grid-template-columns:repeat(3,minmax(0,1fr));align-items:end}
-.twee button{grid-column:1/-1;justify-self:start}
+.twee .rij{grid-column:1/-1;margin:0}
+.label{display:inline-block;margin-left:8px;padding:2px 10px;border-radius:999px;background:var(--yel);font-size:15px;font-weight:600;vertical-align:2px}
 .accounts{margin-top:12px}
 .accounts>li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:center;padding:18px 0;border-top:1.5px solid rgba(31,28,20,.2)}
 .accounts b{font-size:20px;overflow-wrap:anywhere}
