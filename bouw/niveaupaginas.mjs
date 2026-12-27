@@ -65,7 +65,7 @@ ${b.vragen.map(([q, a]) => `          <li><details><summary>${esc(q.replace(/__/
         </ol>
         <p class="tip"><b>${b.ex ? 'Examentip' : 'Tip uit het boek'}:</b> ${esc(b.tip)}</p>
       </div>
-      <div class="koop"><p class="prijs">${euro(b.prijs)}<small>PDF per mail, na betaling</small></p><div class="knoppen"><a class="btn" href="/oefenboeken#${b.n.id}/${b.vak}" aria-label="Bestel ${esc(kop)}">Bestel dit boek</a><a class="btn lijn" href="/oefenboeken#${b.n.id}/${b.vak}/kijk" aria-label="Kijk binnen in ${esc(kop)}">Kijk binnen</a></div></div>
+      <div class="koop"><p class="prijs">${euro(b.prijs)}<small>PDF per mail, na betaling</small></p><div class="knoppen"><a class="btn" href="/oefenboeken#${b.n.id}/${b.vak}" aria-label="Bestel dit boek: ${esc(kop)}">Bestel dit boek</a><a class="btn lijn" href="/oefenboeken#${b.n.id}/${b.vak}/kijk" aria-label="Kijk binnen: ${esc(kop)}">Kijk binnen</a></div></div>
     </div>
   </article>`;
 }
