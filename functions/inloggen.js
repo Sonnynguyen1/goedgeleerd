@@ -18,8 +18,8 @@ ${fout ? `<p class="fout" role="alert">${esc(fout)}</p>` : ''}
 </section>
 <section class="blad">
 <h2>Nog geen account?</h2>
-<p>RekenWereld kost € 10 per maand. Je betaalt met een Tikkie en krijgt daarna een gebruikersnaam en wachtwoord.</p>
-<div class="rij"><a class="knop lijn klein" href="${esc(app('Hoi! Ik wil graag een account voor RekenWereld.'))}" target="_blank" rel="noopener">Account aanvragen</a></div>
+<p>Probeer RekenWereld 3 dagen gratis. Stuur een berichtje, dan krijg je een gebruikersnaam en wachtwoord. De proef stopt vanzelf. Daarna kost het € 10 per maand, met een Tikkie.</p>
+<div class="rij"><a class="knop lijn klein" href="${esc(app('Hoi! Ik wil RekenWereld graag 3 dagen gratis proberen.'))}" target="_blank" rel="noopener">3 dagen gratis proberen</a></div>
 </section>`, { status });
 }
 
